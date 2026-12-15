@@ -231,6 +231,14 @@ async function doSyncGarmin(days) {
     }
     for (const [day, load] of loadByDate) bucket(day).garminTrainingLoad = Math.round(load);
 
+    // VO2 max rides on the activities that update it; keep the day's latest value.
+    const vo2ByDate = new Map();
+    for (const a of [...activities].sort((x, y) => String(x.startTimeLocal).localeCompare(String(y.startTimeLocal)))) {
+      const v = valid(a.vO2MaxValue);
+      if (v && a.startTimeLocal) vo2ByDate.set(a.startTimeLocal.slice(0, 10), v);
+    }
+    for (const [day, v] of vo2ByDate) bucket(day).garminVo2Max = round1(v);
+
     let metricCount = 0;
     for (const [calendarDate, raw] of byDate) {
       const fields = Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== undefined));
@@ -258,6 +266,7 @@ async function doSyncGarmin(days) {
         anaerobicEffect: a.anaerobicTrainingEffect ?? null,
         avgPower: a.avgPower ?? null,
         elevationGainM: a.elevationGain ?? null,
+        vo2Max: valid(a.vO2MaxValue) ?? null,
       };
       await prisma.garminActivity.upsert({
         where: { garminId: String(a.activityId) },

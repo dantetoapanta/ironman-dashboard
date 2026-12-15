@@ -143,6 +143,7 @@ model DailyMetric {
   garminHrv          Float?
   garminStress       Float?
   garminSleepScore   Float?
+  garminVo2Max       Float?
 
   updatedAt          DateTime @updatedAt
 }
@@ -167,6 +168,7 @@ model GarminActivity {
   anaerobicEffect Float?
   avgPower        Float?
   elevationGainM  Float?
+  vo2Max          Float?
   createdAt       DateTime @default(now())
 }
 
