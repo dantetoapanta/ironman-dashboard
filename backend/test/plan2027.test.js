@@ -22,6 +22,14 @@ test("47 contiguous Mon-Sun weeks from Dec 14 2026 to Nov 7 2027", () => {
   });
 });
 
+test("the Ironmans are the A races; the marathon and half are preparation (B/C)", () => {
+  const pr = Object.fromEntries(cfg.RACES.map((r) => [r.key.split("-")[0] === "ironman" ? r.key : r.key.split("-")[0], r.priority]));
+  assert.equal(pr.clearwater, "B");
+  assert.equal(pr.gasparilla, "C");
+  assert.equal(pr["ironman-jacksonville-2027"], "A");
+  assert.equal(pr["ironman-florida-2027"], "A");
+});
+
 test("phases cover every week exactly once and the races sit in the right phases", () => {
   const covered = new Set();
   for (const p of plan.phases) for (let n = p.startWeek; n <= p.endWeek; n++) covered.add(n);

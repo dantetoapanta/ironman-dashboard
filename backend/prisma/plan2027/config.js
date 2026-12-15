@@ -22,10 +22,10 @@ const RACES = [
     location: "Clearwater, FL",
     locationKey: "clearwater",
     distance: "26.2 mi",
-    priority: "A",
+    priority: "B", // preparation for IRONMAN Jacksonville
     goals: { A: "2:45", B: "2:52", C: "2:58" },
     recommended: { A: "2:58", B: "3:01", C: "3:05 (PR vs 3:06)" },
-    notes: "Previous marathon: 3:06 with minimal prep. 2:45 needs a VDOT of ~59; current data supports ~53-54.",
+    notes: "PREPARATION race for IRONMAN Jacksonville: a big run-fitness block, raced at a realistic effort, not at any cost to the Ironman build. Previous marathon: 3:06 with minimal prep. 2:45 needs a VDOT of ~59; current data supports ~53-54.",
   },
   {
     key: "gasparilla-half-2027",
@@ -34,10 +34,10 @@ const RACES = [
     location: "Tampa, FL",
     locationKey: "tampa",
     distance: "13.1 mi",
-    priority: "B",
+    priority: "C", // preparation / fitness check, optional race
     goals: { A: "1:20" },
     recommended: { A: "1:25", B: "1:27" },
-    notes: "Go/no-go decision Thu Feb 11 (10 days out) based on marathon recovery: race it, or run it steady as a long run.",
+    notes: "PREPARATION race for IRONMAN Jacksonville. Go/no-go decision Thu Feb 11 (10 days out) based on marathon recovery: race it, or run it steady as a long run. If in doubt, run it steady: nothing here is worth a setback before the Ironman build.",
     decisionDate: utc(2027, 2, 11),
   },
   {

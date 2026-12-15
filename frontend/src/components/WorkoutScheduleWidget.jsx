@@ -65,7 +65,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
         </div>
       )}
       <p className="text-[10px] text-gray-600 mt-3">
-        Suggested times, fit around your class blocks — adjust as needed. Update your class schedule anytime in Settings.
+        Times come from your training plan, already fitted around your class blocks. Update your class schedule anytime in Settings.
       </p>
     </div>
   );

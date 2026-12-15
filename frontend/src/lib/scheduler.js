@@ -33,20 +33,43 @@ const DAY_START_MIN = 5 * 60; // 5:00 AM
 const DAY_END_MIN = 21.5 * 60; // 9:30 PM
 const BUFFER_MIN = 20;
 
-export function scheduleWorkouts(sessions, classBlocks) {
-  let cursor = DAY_START_MIN;
-  const results = [];
+// The 2027 plan stores its own start/end window on each session (details.window), already laid out
+// around the class schedule. Those are used as-is; sessions without one (the archived 70.3 plan)
+// are still placed greedily, and treat the planned windows as busy time.
+function plannedWindow(session) {
+  try {
+    const w = session.details ? JSON.parse(session.details).window : null;
+    if (w?.start && w?.end) return { startMin: timeToMinutes(w.start), endMin: timeToMinutes(w.end) };
+  } catch {
+    /* fall through to greedy placement */
+  }
+  return null;
+}
 
+export function scheduleWorkouts(sessions, classBlocks) {
+  const results = [];
+  const fixed = [];
+  const floating = [];
   for (const session of sessions) {
     if (session.discipline === "RACE") continue;
+    const w = plannedWindow(session);
+    if (w) {
+      fixed.push({ session, startMin: w.startMin, endMin: w.endMin, durationMin: w.endMin - w.startMin, tooLate: w.endMin > DAY_END_MIN });
+    } else floating.push(session);
+  }
+  results.push(...fixed);
+  const busy = [...classBlocks, ...fixed];
+
+  let cursor = DAY_START_MIN;
+  for (const session of floating) {
     const duration = estimateDurationMin(session);
 
     // Push past any class block that would overlap this session's window.
     let start = cursor;
-    let conflict = classBlocks.find((b) => start < b.endMin && start + duration > b.startMin);
+    let conflict = busy.find((b) => start < b.endMin && start + duration > b.startMin);
     while (conflict) {
       start = conflict.endMin + BUFFER_MIN;
-      conflict = classBlocks.find((b) => start < b.endMin && start + duration > b.startMin);
+      conflict = busy.find((b) => start < b.endMin && start + duration > b.startMin);
     }
 
     results.push({
@@ -59,7 +82,7 @@ export function scheduleWorkouts(sessions, classBlocks) {
     cursor = start + duration + BUFFER_MIN;
   }
 
-  return results;
+  return results.sort((a, b) => a.startMin - b.startMin);
 }
 
 // Merges scheduled workouts and class blocks into one chronological list for

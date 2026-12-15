@@ -59,7 +59,7 @@ export default function RaceCountdowns({ compact = false }) {
             className={`rounded-xl border p-3 ${isNext ? "border-usa-red/60 bg-usa-red/10" : "border-border bg-surface-2"} ${done ? "opacity-60" : ""}`}
           >
             <div className="flex items-baseline justify-between gap-2">
-              <div className="text-[10px] uppercase tracking-wider text-gray-500">{r.priority} race · {fmtUTC(r.date, { month: "short", day: "numeric", year: "numeric" })}</div>
+              <div className="text-[10px] uppercase tracking-wider text-gray-500">{r.priority === "A" ? "A race" : "Prep race"} · {fmtUTC(r.date, { month: "short", day: "numeric", year: "numeric" })}</div>
               {!done && <div className={`text-xl font-bold leading-none ${isNext ? "text-usa-red" : "text-white"}`}>{r.daysUntil}<span className="text-[10px] text-gray-500 ml-1">days</span></div>}
               {done && <div className="text-[10px] text-green-400 font-semibold">DONE</div>}
             </div>
