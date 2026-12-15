@@ -16,6 +16,9 @@ const weatherRouter = require("./routes/weather");
 const gearRouter = require("./routes/gear");
 const raceRouter = require("./routes/race");
 const integrationsRouter = require("./routes/integrations");
+const plansRouter = require("./routes/plans");
+const racesRouter = require("./routes/races");
+const compareRouter = require("./routes/compare");
 const { startAutoSync } = require("./lib/autoSync");
 
 const app = express();
@@ -33,6 +36,9 @@ app.use("/api/weather", weatherRouter);
 app.use("/api/gear", gearRouter);
 app.use("/api/race", raceRouter);
 app.use("/api/integrations", integrationsRouter);
+app.use("/api/plans", plansRouter);
+app.use("/api/races", racesRouter);
+app.use("/api/compare", compareRouter);
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 

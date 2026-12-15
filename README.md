@@ -100,3 +100,16 @@ This repo deploys as two Railway services in one project: the app (Express + bui
 ### Redeploys
 
 Every subsequent push to your connected branch redeploys automatically. Migrations run automatically via `npm start`; the seed step does not (and should not) re-run.
+
+
+## 2027 training plan (Clearwater Marathon → Gasparilla → IRONMAN Jacksonville → IRONMAN Florida)
+
+The plan lives in the database like the original 70.3 plan, but under a new `Plan` row. The old 21-week plan is kept as an
+ARCHIVED plan (`2026-703-florida`) and stays viewable: Timeline → "Plan:" selector, or `?plan=2026-703-florida` on `/api/weeks` and `/api/phases`.
+
+- Plan source (pure JS, no DB): `backend/prisma/plan2027/` (`config.js` goals/baselines/caps/class grid, `paces.js` pace & power math, `sessions.js` session builders, `weeks.js` the week table, `build.js` assembler)
+- Human-readable plan: `docs/TRAINING_PLAN_2027.md` (regenerate: `node backend/prisma/plan2027/report.js > docs/TRAINING_PLAN_2027.md`)
+- Load it: `cd backend && node prisma/seed-plan-2027.js --dry-run` first, then without the flag. Needs the migration `20261215120000_add_plans_and_races` applied (`npx prisma migrate deploy`). It refuses hosted/production DATABASE_URLs unless you pass `--i-have-reviewed-the-plan`. `--force` replaces the 2027 plan only; the archived plan is never touched.
+- Tests: `cd backend && npm test` (plan invariants: dates, race days, class-block collisions, volume caps, long rides, sodium rule, tapers).
+- New API: `/api/plans`, `/api/races`, `/api/races/next`, `/api/compare/weeks`, `/api/compare/week/:n` (planned vs Garmin actual), plus clearwater / jacksonville / panama-city-beach in `/api/weather/:location`.
+- Set a spring-2027 SIE exam date in `backend/prisma/plan2027/config.js` (`SIE_EXAM_DATE`) and re-load with `--force` to ease the week around it.

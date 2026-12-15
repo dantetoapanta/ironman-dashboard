@@ -8,6 +8,7 @@ import RaceDay from "./pages/RaceDay";
 import Templates from "./pages/Templates";
 import Settings from "./pages/Settings";
 import PrintFullPlan from "./pages/PrintFullPlan";
+import PlanVsActual from "./pages/PlanVsActual";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="today" element={<Dashboard />} />
           <Route path="timeline" element={<Timeline />} />
+          <Route path="plan-vs-actual" element={<PlanVsActual />} />
           <Route path="fitness" element={<FitnessTests />} />
           <Route path="race-day" element={<RaceDay />} />
           <Route path="templates" element={<Templates />} />

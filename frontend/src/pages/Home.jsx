@@ -9,6 +9,7 @@ import WeatherBoard from "../components/WeatherBoard";
 import WhoopWorkoutsWidget from "../components/WhoopWorkoutsWidget";
 import GarminActivitiesWidget from "../components/GarminActivitiesWidget";
 import WorkoutScheduleWidget from "../components/WorkoutScheduleWidget";
+import RaceCountdowns from "../components/RaceCountdowns";
 import { greeting } from "../lib/date";
 
 const ATHLETE_NAME = "Dante";
@@ -67,6 +68,8 @@ export default function Home() {
           </p>
         </div>
       </div>
+
+      <RaceCountdowns />
 
       <div className="grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] items-start">
         {/* Main column: today's workouts + recommendations, then trends right below — no lg:row-span so it flows tight regardless of sidebar height */}

@@ -1,10 +1,14 @@
+import { useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import { getNextRace } from "../api/client";
+import { fmtUTC } from "../lib/date";
 import StarIcon from "./StarIcon";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: "🏠", end: true },
   { to: "/today", label: "Today", icon: "📋" },
   { to: "/timeline", label: "Timeline", icon: "📈" },
+  { to: "/plan-vs-actual", label: "Plan vs Actual", icon: "⚖️" },
   { to: "/fitness", label: "Fitness", icon: "📊" },
   { to: "/race-day", label: "Race Day", icon: "🏁" },
   { to: "/templates", label: "Templates", icon: "🗂️" },
@@ -23,7 +27,17 @@ function mobileNavClass({ isActive }) {
   }`;
 }
 
+// Header title follows the next upcoming race (falls back to the original text if the races API is unavailable).
+function useNextRace() {
+  const [race, setRace] = useState(null);
+  useEffect(() => {
+    getNextRace().then(setRace).catch(() => {});
+  }, []);
+  return race;
+}
+
 export default function Layout() {
+  const next = useNextRace();
   return (
     <div className="min-h-svh flex flex-col bg-surface">
       <header className="no-print relative sticky top-0 z-20 border-b border-usa-blue/25 bg-surface/95 backdrop-blur overflow-hidden">
@@ -32,10 +46,22 @@ export default function Layout() {
           <div className="flex items-center gap-2.5 shrink-0">
             <StarIcon className="h-5 w-5 shrink-0 text-usa-white drop-shadow-[0_0_6px_rgba(59,130,246,0.6)]" />
             <div className="whitespace-nowrap">
-              <div className="text-sm font-bold tracking-tight text-white">
-                70.3 <span className="text-usa-red">FLORIDA</span> <span className="text-usa-blue">BUILD</span>
-              </div>
-              <div className="text-[11px] text-gray-500 hidden sm:block">Dec 13, 2026 · Haines City, FL</div>
+              {next ? (
+                <>
+                  <div className="text-sm font-bold tracking-tight text-white">
+                    <span className="text-usa-red">{next.name.toUpperCase()}</span>{" "}
+                    <span className="text-usa-blue">{next.daysUntil === 0 ? "TODAY" : `${next.daysUntil}D`}</span>
+                  </div>
+                  <div className="text-[11px] text-gray-500 hidden sm:block">{fmtUTC(next.date, { month: "short", day: "numeric", year: "numeric" })} · {next.location}</div>
+                </>
+              ) : (
+                <>
+                  <div className="text-sm font-bold tracking-tight text-white">
+                    70.3 <span className="text-usa-red">FLORIDA</span> <span className="text-usa-blue">BUILD</span>
+                  </div>
+                  <div className="text-[11px] text-gray-500 hidden sm:block">Dec 13, 2026 · Haines City, FL</div>
+                </>
+              )}
             </div>
           </div>
           <nav className="hidden lg:flex items-center gap-0.5 overflow-x-auto">

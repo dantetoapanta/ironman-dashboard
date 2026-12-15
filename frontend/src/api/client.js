@@ -2,15 +2,23 @@ import axios from "axios";
 
 const api = axios.create({ baseURL: "/api" });
 
-export const getWeeks = () => api.get("/weeks").then((r) => r.data);
+// `plan` is an optional plan key (e.g. "2026-703-florida" for the archived 70.3 plan); omitted = the ACTIVE plan.
+const planParams = (plan) => (plan ? { params: { plan } } : undefined);
+export const getWeeks = (plan) => api.get("/weeks", planParams(plan)).then((r) => r.data);
 export const getCurrentWeek = () => api.get("/weeks/current").then((r) => r.data);
-export const getWeek = (weekNumber) => api.get(`/weeks/${weekNumber}`).then((r) => r.data);
+export const getWeek = (weekNumber, plan) => api.get(`/weeks/${weekNumber}`, planParams(plan)).then((r) => r.data);
+
+export const getPlans = () => api.get("/plans").then((r) => r.data);
+export const getRaces = () => api.get("/races").then((r) => r.data);
+export const getNextRace = () => api.get("/races/next").then((r) => r.data);
+export const getCompareWeeks = (plan) => api.get("/compare/weeks", planParams(plan)).then((r) => r.data);
+export const getCompareWeek = (weekNumber, plan) => api.get(`/compare/week/${weekNumber}`, planParams(plan)).then((r) => r.data);
 
 export const getTodaySessions = (date) => api.get("/sessions/today", { params: date ? { date } : {} }).then((r) => r.data);
 export const setSessionCompletion = (sessionId, completed, notes) =>
   api.patch(`/sessions/${sessionId}/complete`, { completed, notes }).then((r) => r.data);
 
-export const getPhases = () => api.get("/phases").then((r) => r.data);
+export const getPhases = (plan) => api.get("/phases", planParams(plan)).then((r) => r.data);
 export const getPhaseTemplate = (order) => api.get(`/phases/${order}/template`).then((r) => r.data);
 
 export const getFitnessTests = (type) => api.get("/fitness-tests", { params: type ? { type } : {} }).then((r) => r.data);

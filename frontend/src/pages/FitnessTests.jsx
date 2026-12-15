@@ -9,18 +9,20 @@ const TEST_TYPES = [
   { value: "SWIM_TT", label: "Swim Time Trial (100y/100m)", unit: "sec_per_100y" },
   { value: "RUN_5K", label: "Run 5K Time Trial", unit: "sec" },
   { value: "RUN_TT", label: "Run Time Trial (other distance)", unit: "sec" },
+  { value: "RUN_THRESHOLD", label: "Run Threshold Pace (30-min TT)", unit: "sec_per_mi" },
+  { value: "SWIM_CSS", label: "Swim CSS (400 + 200 test)", unit: "sec_per_100y" },
 ];
 
 function fmtValue(type, value) {
   if (type === "FTP") return `${value}W`;
-  if (type === "SWIM_TT") {
+  if (type === "SWIM_TT" || type === "SWIM_CSS") {
     const m = Math.floor(value / 60);
     const s = Math.round(value % 60);
     return `${m}:${String(s).padStart(2, "0")}/100`;
   }
   const m = Math.floor(value / 60);
   const s = Math.round(value % 60);
-  return `${m}:${String(s).padStart(2, "0")}`;
+  return `${m}:${String(s).padStart(2, "0")}${type === "RUN_THRESHOLD" ? "/mi" : ""}`;
 }
 
 function emptyForm() {
@@ -86,7 +88,7 @@ export default function FitnessTests() {
         <input
           type="number"
           step="0.1"
-          placeholder={form.type === "FTP" ? "Watts" : "Seconds"}
+          placeholder={form.type === "FTP" ? "Watts" : form.type === "RUN_THRESHOLD" ? "Seconds per mile (6:30 = 390)" : form.type === "SWIM_CSS" ? "Seconds per 100y (1:40 = 100)" : "Seconds"}
           value={form.value}
           onChange={(e) => setForm({ ...form, value: e.target.value })}
           required
@@ -104,7 +106,7 @@ export default function FitnessTests() {
         </button>
       </form>
 
-      <div className="flex gap-1 bg-surface-2 border border-border rounded-lg p-1 w-fit">
+      <div className="flex flex-wrap gap-1 bg-surface-2 border border-border rounded-lg p-1 w-fit max-w-full">
         {TEST_TYPES.map((t) => (
           <button
             key={t.value}

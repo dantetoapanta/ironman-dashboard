@@ -65,6 +65,53 @@ function DetailBody({ discipline, details }) {
   return null;
 }
 
+const fmtClock = (hhmm) => {
+  if (!hhmm) return "";
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}${h < 12 ? "a" : "p"}`;
+};
+
+// Extras added by the 2027 plan: time window, numeric targets, fuel, strength focus, open-water safety.
+// Older sessions simply don't have these fields, so nothing renders for them.
+function PlanExtras({ details }) {
+  if (!details) return null;
+  const { targets, nutrition, strengthFocus, safety, overdistance, test } = details;
+  const chips = [
+    ["Pace", targets?.pace],
+    ["Power", targets?.power],
+    ["Speed", targets?.speed],
+    ["HR", targets?.hr],
+  ].filter(([, v]) => v);
+  if (!chips.length && !nutrition && !strengthFocus && !safety?.length && !overdistance && !test) return null;
+  return (
+    <div className="mt-2 space-y-1.5 text-xs">
+      {chips.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {chips.map(([k, v]) => (
+            <span key={k} className="rounded-md bg-surface-3 border border-border px-2 py-0.5 text-gray-200">
+              <span className="text-gray-500">{k}</span> {v}
+            </span>
+          ))}
+        </div>
+      )}
+      {strengthFocus && <div className="text-gray-300"><span className="text-gray-500">Focus:</span> {strengthFocus}</div>}
+      {nutrition?.sodiumMgPerHr > 0 && (
+        <div className="rounded-md border border-usa-blue/30 bg-usa-blue/10 px-2 py-1 text-gray-200">
+          <span className="font-semibold text-usa-blue">Fuel</span> {nutrition.sodiumMgPerHr} mg sodium/hr
+          {nutrition.carbsGPerHr ? ` · ${nutrition.carbsGPerHr} g carbs/hr` : ""}
+          {nutrition.fluidOzPerHr ? ` · ~${nutrition.fluidOzPerHr} oz fluid/hr` : ""}
+        </div>
+      )}
+      {test && <div className="text-usa-red font-semibold">Benchmark test: log the result on the Fitness page.</div>}
+      {safety?.length > 0 && (
+        <ul className="list-disc pl-4 text-gray-400 space-y-0.5">
+          {safety.map((x, i) => <li key={i}>{x}</li>)}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function SessionCard({ session, onChange, compact = false, readOnly = false }) {
   const meta = disciplineMeta(session.discipline);
   const details = parseDetails(session.details);
@@ -105,6 +152,11 @@ export default function SessionCard({ session, onChange, compact = false, readOn
             <span className={`text-[10px] font-bold uppercase tracking-wider ${meta.color}`}>
               {meta.icon} {meta.label}
             </span>
+            {details?.window && (
+              <span className="text-[10px] text-gray-400">
+                {fmtClock(details.window.start)}-{fmtClock(details.window.end)}
+              </span>
+            )}
             {(session.durationMin || session.distanceMi) && (
               <span className="text-[10px] text-gray-500">
                 {session.distanceMi ? `${session.distanceMi}mi` : ""}
@@ -118,6 +170,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
           </div>
           {!compact && <p className="text-xs text-gray-400 mt-1 leading-relaxed">{session.description}</p>}
           {!compact && <DetailBody discipline={session.discipline} details={details} />}
+          {!compact && <PlanExtras details={details} />}
         </div>
       </div>
     </div>

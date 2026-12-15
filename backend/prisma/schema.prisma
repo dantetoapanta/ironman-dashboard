@@ -7,29 +7,61 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// One of the 5 macro phases: Reconstruction, Base, Build, Peak, Taper
+// A training plan (one block of phases/weeks/sessions). Exactly one is ACTIVE;
+// finished plans are ARCHIVED, never deleted, so they stay viewable.
+model Plan {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique // e.g. "2026-703-florida", "2027-jax-fl"
+  name      String
+  startDate DateTime
+  endDate   DateTime
+  status    String   @default("ACTIVE") // ACTIVE | ARCHIVED
+  notes     String?
+  phases    Phase[]
+  weeks     Week[]
+  races     Race[]
+}
+
+// A phase of a plan (Reconstruction/Base/... or Marathon Build/Taper/...)
 model Phase {
   id          Int    @id @default(autoincrement())
-  order       Int    @unique // 1-5
+  planId      Int? // null only on pre-Plan databases; the migration backfills it
+  plan        Plan?  @relation(fields: [planId], references: [id])
+  order       Int // 1-n, unique within a plan
   name        String
+  kind        String? // RECOVERY | BASE | BUILD | PEAK | TAPER | RACE (used for colours/taper views)
   startWeek   Int
   endWeek     Int
   description String
   weeks       Week[]
+
+  @@unique([planId, order])
 }
 
 model Week {
-  id          Int       @id @default(autoincrement())
-  weekNumber  Int       @unique // 1-21
-  startDate   DateTime
-  endDate     DateTime
-  phaseId     Int
-  phase       Phase     @relation(fields: [phaseId], references: [id])
-  runMileage  Float?
-  bikeMileage Float?
-  swimYards   Int?
-  focus       String? // short blurb on the week's emphasis
-  sessions    Session[]
+  id            Int       @id @default(autoincrement())
+  planId        Int? // null only on pre-Plan databases; the migration backfills it
+  plan          Plan?     @relation(fields: [planId], references: [id])
+  weekNumber    Int // 1-n, unique within a plan
+  startDate     DateTime
+  endDate       DateTime
+  phaseId       Int
+  phase         Phase     @relation(fields: [phaseId], references: [id])
+  runMileage    Float?
+  bikeMileage   Float?
+  swimYards     Int?
+  focus         String? // short blurb on the week's emphasis
+  // Added for the 2027 plan (all optional, so older plans keep working):
+  kind          String? // build | recovery | taper | race | test | peak
+  bikeHours     Float?
+  longRunMi     Float?
+  longRideMi    Float?
+  strengthCount Int?
+  totalHours    Float?
+  provisional   Boolean   @default(false)
+  sessions      Session[]
+
+  @@unique([planId, weekNumber])
 }
 
 // A single planned session: RUN | BIKE | SWIM | LIFT
@@ -61,11 +93,31 @@ model Completion {
 // FTP tests, swim time trials, run time trials logged over the block
 model FitnessTest {
   id    Int      @id @default(autoincrement())
-  type  String // FTP | SWIM_TT | RUN_5K | RUN_TT | MARATHON
+  type  String // FTP | SWIM_TT | RUN_5K | RUN_TT | MARATHON | RUN_THRESHOLD (sec/mi)
   date  DateTime
   value Float // watts, seconds, or pace in seconds/unit depending on `unit`
   unit  String // "watts" | "sec_per_100y" | "sec" | "min_per_mi"
   notes String?
+}
+
+// A target race with the athlete's goals and a recommended (data-based) goal.
+model Race {
+  id           Int       @id @default(autoincrement())
+  planId       Int?
+  plan         Plan?     @relation(fields: [planId], references: [id])
+  key          String    @unique
+  name         String
+  date         DateTime
+  location     String
+  locationKey  String? // key into the weather route's LOCATIONS
+  distance     String?
+  priority     String    @default("A") // A | B | C
+  goals        String? // JSON {A,B,C}: what the athlete asked for
+  recommended  String? // JSON {A,B,C}: what the data supports
+  notes        String?
+  result       String? // JSON, filled after the race
+  decisionDate DateTime? // e.g. go/no-go date for Gasparilla
+  sortOrder    Int       @default(0)
 }
 
 model ScheduleProfile {

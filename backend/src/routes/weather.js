@@ -7,6 +7,10 @@ const LOCATIONS = {
   tampa: { name: "Tampa, FL", lat: 27.9506, lon: -82.4572, tz: "America/New_York" },
   "kansas-city": { name: "Kansas City, MO", lat: 39.0997, lon: -94.5786, tz: "America/Chicago" },
   "haines-city": { name: "Haines City, FL (Race Site)", lat: 28.1114, lon: -81.6321, tz: "America/New_York" },
+  // 2027 race sites
+  clearwater: { name: "Clearwater, FL (Marathon)", lat: 27.9659, lon: -82.8001, tz: "America/New_York" },
+  jacksonville: { name: "Jacksonville, FL (IRONMAN)", lat: 30.3322, lon: -81.6557, tz: "America/New_York" },
+  "panama-city-beach": { name: "Panama City Beach, FL (IRONMAN Florida)", lat: 30.1766, lon: -85.8055, tz: "America/Chicago" },
 };
 
 // Training base switches from Kansas City to Tampa on Aug 26, 2026 (school
@@ -51,3 +55,4 @@ router.get("/:location", async (req, res) => {
 });
 
 module.exports = router;
+module.exports.LOCATIONS = LOCATIONS;

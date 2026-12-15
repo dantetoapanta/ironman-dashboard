@@ -10,6 +10,7 @@ import {
   deleteGear,
 } from "../api/client";
 import { fmtUTC, calendarDaysUntil } from "../lib/date";
+import RaceCountdowns from "../components/RaceCountdowns";
 
 function RaceProfileCard({ profile, onSave }) {
   const [editing, setEditing] = useState(false);
@@ -250,6 +251,7 @@ export default function RaceDay() {
   return (
     <div className="space-y-5">
       <h1 className="text-xl font-bold text-white">Race Day</h1>
+      <RaceCountdowns />
       {profile && <RaceProfileCard profile={profile} onSave={setProfile} />}
       <div className="grid gap-5 md:grid-cols-2">
         <MorningTimeline events={events} onToggle={toggleEvent} />

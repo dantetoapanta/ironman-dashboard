@@ -107,7 +107,7 @@ export default function Dashboard() {
             <span className="text-usa-red">.</span>
           </h1>
           <div className="text-xs uppercase tracking-wider text-gray-500 mt-1">
-            {DAY_NAMES[new Date().getDay()]}, {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })} · Week {week.weekNumber} of 21 · {week.phase.name}
+            {DAY_NAMES[new Date().getDay()]}, {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })} · Week {week.weekNumber} of {week.totalWeeks || 21} · {week.phase.name}
           </div>
           {week.focus && <p className="text-sm text-gray-400 mt-1 max-w-xl">{week.focus}</p>}
         </div>

@@ -17,9 +17,31 @@ export function estimateDurationMin(session) {
 // Omaha cramp (a sodium deficiency, not a carb one) — scaled down for
 // shorter/cooler training sessions and up for hot/long ones. Tune the
 // constants below if these don't match how you actually respond.
+function plannedFuel(session) {
+  try {
+    return session.details ? JSON.parse(session.details).nutrition || null : null;
+  } catch {
+    return null;
+  }
+}
+
 function hydrationForSession(session, weather) {
   const minutes = estimateDurationMin(session);
   if (!minutes || minutes < 20) return null;
+
+  // The 2027 plan prescribes fuel per session (bike: 500-700 mg sodium/hr). When it does, use that
+  // instead of the generic weather-scaled estimate below, so the dashboard never contradicts the plan.
+  const fuel = plannedFuel(session);
+  if (fuel && fuel.sodiumMgPerHr != null) {
+    if (!fuel.sodiumMgPerHr) return null; // short easy session: no fuel needed
+    const hours = minutes / 60;
+    return {
+      sodiumMg: Math.round((fuel.sodiumMgPerHr * hours) / 25) * 25,
+      fluidOz: Math.round((fuel.fluidOzPerHr || 16) * hours),
+      rateMgPerHr: fuel.sodiumMgPerHr,
+      hours: Math.round(hours * 10) / 10,
+    };
+  }
 
   const tempF = weather?.daily?.temperature_2m_max?.[0] ?? 85;
   const humidity = weather?.daily?.relative_humidity_2m_mean?.[0] ?? 60;

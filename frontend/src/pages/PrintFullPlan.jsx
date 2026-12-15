@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getWeeks } from "../api/client";
+import { useSearchParams } from "react-router-dom";
+import { getWeeks, getPlans } from "../api/client";
 import SessionCard from "../components/SessionCard";
 import PrintButton from "../components/PrintButton";
 import { fmtUTC } from "../lib/date";
@@ -9,10 +10,14 @@ const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export default function PrintFullPlan() {
   const [weeks, setWeeks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [params] = useSearchParams();
+  const planKey = params.get("plan");
+  const [planName, setPlanName] = useState("");
 
   useEffect(() => {
-    getWeeks().then(setWeeks).finally(() => setLoading(false));
-  }, []);
+    getWeeks(planKey).then(setWeeks).finally(() => setLoading(false));
+    getPlans().then((ps) => setPlanName((ps.find((p) => (planKey ? p.key === planKey : p.status === "ACTIVE")) || {}).name || "")).catch(() => {});
+  }, [planKey]);
 
   if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading full plan...</div>;
 
@@ -20,8 +25,8 @@ export default function PrintFullPlan() {
     <div className="space-y-8">
       <div className="flex items-center justify-between no-print">
         <div>
-          <h1 className="text-xl font-bold text-white">Full 21-Week Plan</h1>
-          <p className="text-sm text-gray-400 mt-1">Printable view of the entire training block.</p>
+          <h1 className="text-xl font-bold text-white">Full {weeks.length}-Week Plan</h1>
+          <p className="text-sm text-gray-400 mt-1">{planName ? `${planName} — printable` : "Printable view of the entire training block."}</p>
         </div>
         <PrintButton label="Print Full Plan" />
       </div>
