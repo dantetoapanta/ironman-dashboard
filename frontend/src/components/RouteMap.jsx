@@ -15,8 +15,10 @@ export default function RouteMap({ polyline, color = "#ff4433", interactive = fa
     let map;
     let cancelled = false;
 
-    import("maplibre-gl").then((mod) => {
+    // The worker is bundled by Vite (?worker&url) so it ships with the build instead of being looked up at runtime.
+    Promise.all([import("maplibre-gl"), import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url")]).then(([mod, worker]) => {
       const maplibregl = mod.Map ? mod : mod.default;
+      maplibregl.setWorkerUrl(worker.default);
       if (cancelled || !el.current) return;
       map = new maplibregl.Map({
         container: el.current,
