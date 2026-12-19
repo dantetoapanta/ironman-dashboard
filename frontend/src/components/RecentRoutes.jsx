@@ -112,6 +112,7 @@ export default function RecentRoutes() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {routes.slice(0, 4).map((r, i) => <MapTile key={r.id} r={r} selected={i === selected} onSelect={() => setSelected(i)} />)}
         </div>
+        <p className="mt-2 text-[10px] text-gray-500">Map data © OpenStreetMap contributors · tiles by OpenFreeMap · © OpenMapTiles. Route start and end are trimmed for privacy.</p>
       </div>
     );
   }

@@ -123,25 +123,29 @@ body::after {
   scrollbar-color: rgb(148 163 184 / 0.25) transparent;
 }
 
-/* Leaflet maps: match the raven theme. */
+/* MapLibre route maps: match the raven theme. */
 .route-map {
   background: #0a0b0f;
   font-family: var(--font-sans);
 }
-.route-map .leaflet-tile-pane {
-  filter: invert(1) hue-rotate(195deg) saturate(0.7) brightness(1.2) contrast(0.95);
+.route-map .maplibregl-ctrl-attrib,
+.route-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgb(10 11 15 / 0.75);
+  color: #9db3cc;
+  font-size: 10px;
+  border-radius: 10px;
 }
-.route-map .leaflet-control-attribution {
-  background: rgb(10 11 15 / 0.7);
-  color: #7089a6;
-  font-size: 9px;
-}
-.route-map .leaflet-control-attribution a { color: #9db3cc; }
-.route-map .leaflet-bar a {
+.route-map .maplibregl-ctrl-attrib a { color: #b3d4f2; }
+/* Thumbnails: the credit line sits under the grid instead. */
+.route-map.map-thumb .maplibregl-ctrl-attrib { display: none; }
+.route-map .maplibregl-ctrl-attrib-button { filter: invert(1) opacity(0.8); }
+.route-map .maplibregl-ctrl-group {
   background: rgb(18 20 26 / 0.9);
-  color: #dbe6f3;
-  border-color: rgb(179 212 242 / 0.2);
+  border: 1px solid rgb(179 212 242 / 0.2);
+  box-shadow: none;
 }
+.route-map .maplibregl-ctrl-group button + button { border-top-color: rgb(179 212 242 / 0.15); }
+.route-map .maplibregl-ctrl-icon { filter: invert(1) opacity(0.8); }
 
 /* ───────────────────────── Components ───────────────────────── */
 

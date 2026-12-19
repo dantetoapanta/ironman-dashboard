@@ -1,43 +1,68 @@
 import { useEffect, useRef } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
 import { decodePolyline } from "../lib/polyline";
+import { mapStyle } from "../lib/mapStyle";
 
-// Real map tiles (OpenStreetMap data, darkened to match the theme) with the route drawn on top.
-// Thumbnails are static; pass `interactive` for a pan/zoom map.
+// Vector map styled in the app's palette (see lib/mapStyle.js) with the route drawn as a glowing line.
+// Thumbnails are static; pass `interactive` for a pan/zoom map. MapLibre loads lazily on first use.
 export default function RouteMap({ polyline, color = "#ff4433", interactive = false, className = "h-28" }) {
   const el = useRef(null);
 
   useEffect(() => {
     if (!el.current || !polyline) return undefined;
-    const pts = decodePolyline(polyline);
+    const pts = decodePolyline(polyline).map(([lat, lng]) => [lng, lat]); // GeoJSON order
     if (pts.length < 2) return undefined;
+    let map;
+    let cancelled = false;
 
-    const map = L.map(el.current, {
-      zoomControl: interactive,
-      dragging: interactive,
-      touchZoom: interactive,
-      doubleClickZoom: interactive,
-      scrollWheelZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      attributionControl: false,
+    import("maplibre-gl").then((mod) => {
+      const maplibregl = mod.Map ? mod : mod.default;
+      if (cancelled || !el.current) return;
+      map = new maplibregl.Map({
+        container: el.current,
+        style: mapStyle,
+        interactive,
+        attributionControl: false,
+        dragRotate: false,
+        pitchWithRotate: false,
+        scrollZoom: false,
+      });
+      // Thumbnails carry no control; the credit line sits under the grid (RecentRoutes). The big map keeps the standard (i) credit.
+      if (interactive) {
+        map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+      }
+
+      const bounds = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
+      map.fitBounds(bounds, { padding: interactive ? 44 : 16, duration: 0 });
+
+      map.on("load", () => {
+        map.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: pts } } });
+        map.addSource("ends", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [
+            { type: "Feature", properties: { end: 0 }, geometry: { type: "Point", coordinates: pts[0] } },
+            { type: "Feature", properties: { end: 1 }, geometry: { type: "Point", coordinates: pts[pts.length - 1] } },
+          ] },
+        });
+        const line = { "line-cap": "round", "line-join": "round" };
+        map.addLayer({ id: "route-glow", type: "line", source: "route", layout: line, paint: { "line-color": color, "line-width": 12, "line-opacity": 0.28, "line-blur": 6 } });
+        map.addLayer({ id: "route-casing", type: "line", source: "route", layout: line, paint: { "line-color": "#0a0b0f", "line-width": 6.5, "line-opacity": 0.9 } });
+        map.addLayer({ id: "route-line", type: "line", source: "route", layout: line, paint: { "line-color": color, "line-width": 3.5 } });
+        map.addLayer({ id: "route-ends", type: "circle", source: "ends", paint: {
+          "circle-radius": 5.5,
+          "circle-color": ["case", ["==", ["get", "end"], 0], "#ffffff", color],
+          "circle-stroke-color": ["case", ["==", ["get", "end"], 0], "#0a0b0f", "#ffffff"],
+          "circle-stroke-width": 2,
+        } });
+      });
     });
-    L.control.attribution({ prefix: false }).addTo(map);
-    // OpenStreetMap standard tiles (no key); index.css darkens them to match the theme.
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "© OpenStreetMap contributors",
-    }).addTo(map);
 
-    L.polyline(pts, { color, weight: 10, opacity: 0.22, lineCap: "round", lineJoin: "round" }).addTo(map); // glow
-    const line = L.polyline(pts, { color, weight: 3.5, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(map);
-    L.circleMarker(pts[0], { radius: 5, color: "#0a0b0f", weight: 2, fillColor: "#ffffff", fillOpacity: 1 }).addTo(map);
-    L.circleMarker(pts[pts.length - 1], { radius: 5, color: "#ffffff", weight: 2, fillColor: color, fillOpacity: 1 }).addTo(map);
-    map.fitBounds(line.getBounds(), { padding: [interactive ? 36 : 14, interactive ? 36 : 14] });
-
-    return () => map.remove();
+    return () => {
+      cancelled = true;
+      if (map) map.remove();
+    };
   }, [polyline, color, interactive]);
 
-  return <div ref={el} className={`route-map ${className}`} />;
+  return <div ref={el} className={`route-map ${interactive ? "" : "map-thumb"} ${className}`} />;
 }
