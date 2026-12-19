@@ -85,6 +85,17 @@ const getSleepSummaries = (start, end) =>
 const getHrvSummaries = (start, end) =>
   chunked(start, end, async (s, e) => (await apiGet(`/hrv-service/hrv/daily/${s}/${e}`)).hrvSummaries || []);
 
+// Original activity file (a zip holding the .fit) — the only place the personal API exposes GPS.
+async function downloadActivityFile(activityId) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const token = await getAccessToken(attempt === 1);
+    const resp = await fetch(`${BASE_URL}/download-service/files/activity/${activityId}`, { headers: { Accept: "*/*", Authorization: `Bearer ${token}` } });
+    if (resp.status === 401 && attempt === 0) continue;
+    if (!resp.ok) throw new Error(`Garmin file download ${activityId} failed: ${resp.status}`);
+    return Buffer.from(await resp.arrayBuffer());
+  }
+}
+
 async function getActivities(startDate, endDate) {
   const PAGE = 100;
   const all = [];
@@ -108,4 +119,5 @@ module.exports = {
   getSleepSummaries,
   getHrvSummaries,
   getActivities,
+  downloadActivityFile,
 };

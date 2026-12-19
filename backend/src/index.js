@@ -17,6 +17,7 @@ const gearRouter = require("./routes/gear");
 const raceRouter = require("./routes/race");
 const integrationsRouter = require("./routes/integrations");
 const plansRouter = require("./routes/plans");
+const activityRoutesRouter = require("./routes/activityRoutes");
 const racesRouter = require("./routes/races");
 const compareRouter = require("./routes/compare");
 const { startAutoSync } = require("./lib/autoSync");
@@ -37,6 +38,7 @@ app.use("/api/gear", gearRouter);
 app.use("/api/race", raceRouter);
 app.use("/api/integrations", integrationsRouter);
 app.use("/api/plans", plansRouter);
+app.use("/api/routes", activityRoutesRouter);
 app.use("/api/races", racesRouter);
 app.use("/api/compare", compareRouter);
 

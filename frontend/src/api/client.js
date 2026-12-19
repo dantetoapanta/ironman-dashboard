@@ -56,3 +56,5 @@ export const getWhoopWorkouts = (limit) =>
   api.get("/integrations/whoop/workouts", { params: { limit } }).then((r) => r.data);
 
 export default api;
+
+export const getRecentRoutes = (limit) => api.get("/routes/recent", { params: { limit } }).then((r) => r.data);

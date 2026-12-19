@@ -221,6 +221,10 @@ model GarminActivity {
   avgPower        Float?
   elevationGainM  Float?
   vo2Max          Float?
+  // GPS route for outdoor runs/rides, pulled from the activity's original FIT file: encoded polyline
+  // (precision 5, start/end trimmed for privacy). routeChecked stops re-downloading indoor activities.
+  routePolyline   String?
+  routeChecked    Boolean  @default(false)
   createdAt       DateTime @default(now())
 }
 
