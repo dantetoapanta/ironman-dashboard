@@ -6,7 +6,7 @@ export default function ReadinessBanner({ metrics, loading }) {
 
   if (!metrics.length) {
     return (
-      <div className="bg-surface-3 border border-border rounded-xl p-3 text-sm text-gray-500">
+      <div className="card p-4 text-sm text-gray-500">
         No Whoop data yet — connect it on the Fitness page to see readiness here.
       </div>
     );
@@ -19,8 +19,8 @@ export default function ReadinessBanner({ metrics, loading }) {
   const banner = readinessBanner(todayMetric?.whoopRecoveryScore ?? null);
 
   return (
-    <div className={`rounded-xl border ${banner.border} ${banner.bg} px-4 py-3`}>
-      <div className={`text-sm font-bold ${banner.text}`}>{banner.message}</div>
+    <div className={`card overflow-hidden border ${banner.border} ${banner.bg} px-5 py-4`}>
+      <div className={`display text-[15px] font-semibold ${banner.text}`}>{banner.message}</div>
       <div className="flex flex-wrap gap-4 mt-2 text-xs text-gray-300">
         <div>
           <span className="text-gray-500">Recovery: </span>

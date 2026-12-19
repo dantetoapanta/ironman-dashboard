@@ -4,26 +4,48 @@ import { getNextRace } from "../api/client";
 import { fmtUTC } from "../lib/date";
 import StarIcon from "./StarIcon";
 
+// Stroke icons (24px grid), drawn inline so there is no icon dependency.
+const ICONS = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  today: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 16l2 2 4-4",
+  timeline: "M3 3v18h18M7 15l4-4 3 3 5-6",
+  compare: "M18 20V10M12 20V4M6 20v-6",
+  fitness: "M22 12h-4l-3 9L9 3l-3 9H2",
+  race: "M5 22V4M5 4h13l-2.5 4L18 12H5",
+  templates: "m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5",
+  settings: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
+};
+
+function Icon({ name, className = "h-[18px] w-[18px]" }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}
+
 const NAV_ITEMS = [
-  { to: "/", label: "Home", icon: "🏠", end: true },
-  { to: "/today", label: "Today", icon: "📋" },
-  { to: "/timeline", label: "Timeline", icon: "📈" },
-  { to: "/plan-vs-actual", label: "Plan vs Actual", icon: "⚖️" },
-  { to: "/fitness", label: "Fitness", icon: "📊" },
-  { to: "/race-day", label: "Race Day", icon: "🏁" },
-  { to: "/templates", label: "Templates", icon: "🗂️" },
-  { to: "/settings", label: "Settings", icon: "⚙️" },
+  { to: "/", label: "Home", icon: "home", end: true },
+  { to: "/today", label: "Today", icon: "today" },
+  { to: "/timeline", label: "Timeline", icon: "timeline" },
+  { to: "/plan-vs-actual", label: "Plan vs Actual", icon: "compare" },
+  { to: "/fitness", label: "Fitness", icon: "fitness" },
+  { to: "/race-day", label: "Race Day", icon: "race" },
+  { to: "/templates", label: "Templates", icon: "templates" },
+  { to: "/settings", label: "Settings", icon: "settings" },
 ];
 
 function navClass({ isActive }) {
-  return `flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-    isActive ? "bg-surface-3 text-usa-red" : "text-gray-400 hover:text-white hover:bg-surface-2"
+  return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all duration-200 ${
+    isActive
+      ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(179,212,242,0.25)] [&_svg]:text-usa-red"
+      : "text-gray-400 hover:text-white hover:bg-white/5"
   }`;
 }
 
 function mobileNavClass({ isActive }) {
-  return `flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] ${
-    isActive ? "text-usa-red" : "text-gray-500"
+  return `flex min-w-[54px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[9.5px] font-medium transition-colors ${
+    isActive ? "text-white bg-white/10 [&_svg]:text-usa-red" : "text-gray-500"
   }`;
 }
 
@@ -39,51 +61,57 @@ function useNextRace() {
 export default function Layout() {
   const next = useNextRace();
   return (
-    <div className="min-h-svh flex flex-col bg-surface">
-      <header className="no-print relative sticky top-0 z-20 border-b border-usa-blue/25 bg-surface/95 backdrop-blur overflow-hidden">
-        <div className="hero-glow" />
-        <div className="relative mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 shrink-0">
-            <StarIcon className="h-5 w-5 shrink-0 text-usa-white drop-shadow-[0_0_6px_rgba(59,130,246,0.6)]" />
-            <div className="whitespace-nowrap">
+    <div className="min-h-svh flex flex-col">
+      <header className="no-print sticky top-0 z-30 bg-surface/70 backdrop-blur-xl">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-white/15 to-white/[0.03] ring-1 ring-powder/30 shadow-glow-blue">
+              <StarIcon className="h-4 w-4 text-powder" />
+            </div>
+            <div className="whitespace-nowrap leading-tight">
               {next ? (
                 <>
-                  <div className="text-sm font-bold tracking-tight text-white">
-                    <span className="text-usa-red">{next.name.toUpperCase()}</span>{" "}
-                    <span className="text-usa-blue">{next.daysUntil === 0 ? "TODAY" : `${next.daysUntil}D`}</span>
+                  <div className="display text-[15px] font-semibold text-white">
+                    {next.name}
+                    <span className="ml-2 rounded-full bg-usa-red/15 px-2 py-0.5 text-[11px] font-semibold text-usa-red align-middle">
+                      {next.daysUntil === 0 ? "TODAY" : `${next.daysUntil} days`}
+                    </span>
                   </div>
-                  <div className="text-[11px] text-gray-500 hidden sm:block">{fmtUTC(next.date, { month: "short", day: "numeric", year: "numeric" })} · {next.location}</div>
+                  <div className="text-[11px] text-gray-500 hidden sm:block">
+                    {fmtUTC(next.date, { month: "short", day: "numeric", year: "numeric" })} · {next.location}
+                  </div>
                 </>
               ) : (
                 <>
-                  <div className="text-sm font-bold tracking-tight text-white">
-                    70.3 <span className="text-usa-red">FLORIDA</span> <span className="text-usa-blue">BUILD</span>
+                  <div className="display text-[15px] font-semibold text-white">
+                    70.3 <span className="text-usa-red">Florida</span> Build
                   </div>
                   <div className="text-[11px] text-gray-500 hidden sm:block">Dec 13, 2026 · Haines City, FL</div>
                 </>
               )}
             </div>
           </div>
-          <nav className="hidden lg:flex items-center gap-0.5 overflow-x-auto">
+          <nav className="hidden lg:flex items-center gap-0.5 rounded-full border border-white/[0.07] bg-white/[0.03] p-1">
             {NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navClass}>
-                <span>{item.icon}</span>
+                <Icon name={item.icon} className="h-4 w-4" />
                 <span>{item.label}</span>
               </NavLink>
             ))}
           </nav>
         </div>
+        <div className="flag-line" />
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-4 pb-20 lg:pb-8">
+      <main className="page flex-1 mx-auto w-full max-w-6xl px-4 py-6 pb-28 lg:pb-12">
         <Outlet />
       </main>
 
-      <nav className="no-print lg:hidden fixed bottom-0 inset-x-0 z-20 flex border-t border-usa-blue/25 bg-surface-2/95 backdrop-blur overflow-x-auto">
+      <nav className="no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-white/10 bg-surface-2/80 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavClass}>
-            <span className="text-base">{item.icon}</span>
-            <span>{item.label}</span>
+            <Icon name={item.icon} />
+            <span>{item.label.replace("Plan vs Actual", "Plan")}</span>
           </NavLink>
         ))}
       </nav>

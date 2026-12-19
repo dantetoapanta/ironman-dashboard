@@ -40,7 +40,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
   return (
     <div className={`rounded-xl border p-4 space-y-3 ${isActive ? "border-usa-red bg-usa-red/5" : "border-border bg-surface-2"}`}>
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold text-white">{form.name}</h2>
+        <h2 className="display font-semibold text-white">{form.name}</h2>
         {isActive && <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-red text-white rounded-full px-2 py-0.5">Active Now</span>}
       </div>
 
@@ -138,7 +138,7 @@ export default function Settings() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-white">Schedule Profiles</h1>
+        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Schedule Profiles</h1>
         <p className="text-sm text-gray-400 mt-1">
           The app auto-detects School Year vs. Summer/Break based on today's date and each profile's date range. Update these each semester.
         </p>

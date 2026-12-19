@@ -25,7 +25,7 @@ export default function PrintFullPlan() {
     <div className="space-y-8">
       <div className="flex items-center justify-between no-print">
         <div>
-          <h1 className="text-xl font-bold text-white">Full {weeks.length}-Week Plan</h1>
+          <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Full {weeks.length}-Week Plan</h1>
           <p className="text-sm text-gray-400 mt-1">{planName ? `${planName} — printable` : "Printable view of the entire training block."}</p>
         </div>
         <PrintButton label="Print Full Plan" />
@@ -34,7 +34,7 @@ export default function PrintFullPlan() {
       {weeks.map((week) => (
         <div key={week.id} className="break-inside-avoid">
           <div className="border-b border-border pb-1 mb-2">
-            <h2 className="font-bold text-white">
+            <h2 className="display font-bold text-white">
               Week {week.weekNumber} · {week.phase.name}
             </h2>
             <p className="text-xs text-gray-500">

@@ -2,14 +2,22 @@ import { useEffect, useState } from "react";
 import { getRaces, getWeather } from "../api/client";
 import { fmtUTC } from "../lib/date";
 
-function Goal({ goals, recommended }) {
+function Goal({ goals, recommended, pill = false }) {
   const a = goals?.A;
   const rec = recommended?.A;
   if (!a && !rec) return null;
+  if (pill) {
+    return (
+      <>
+        {a && <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-gray-300">Goal <b className="text-white">{a}</b></span>}
+        {rec && a !== rec && <span className="rounded-full border border-powder/25 bg-powder/10 px-3 py-1 text-gray-300">Data says <b className="text-powder">{rec}</b></span>}
+      </>
+    );
+  }
   return (
-    <div className="text-[11px] text-gray-400 mt-1">
-      {a && <span>Goal <span className="text-white font-semibold">{a}</span></span>}
-      {a && rec && a !== rec && <span> · data says <span className="text-usa-blue font-semibold">{rec}</span></span>}
+    <div className="mt-2 text-[11px] text-gray-400">
+      {a && <span>Goal <span className="font-semibold text-white">{a}</span></span>}
+      {a && rec && a !== rec && <span> · data says <span className="font-semibold text-powder">{rec}</span></span>}
     </div>
   );
 }
@@ -24,7 +32,7 @@ function RaceForecast({ race }) {
   const day = w?.daily?.time?.findIndex((t) => t === new Date(race.date).toISOString().slice(0, 10));
   if (!w || day == null || day < 0) return null;
   return (
-    <div className="text-[11px] text-gray-300 mt-1">
+    <div className="mt-3 text-xs text-gray-400">
       Race-day forecast: {Math.round(w.daily.temperature_2m_max[day])}° / {Math.round(w.daily.temperature_2m_min[day])}°F
     </div>
   );
@@ -48,37 +56,75 @@ export default function RaceCountdowns({ compact = false }) {
     ) : null;
   }
 
+  const prep = (r) => r.priority !== "A";
+  const hero = next;
+  const rest = races.filter((r) => !hero || r.key !== hero.key);
+
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      {races.map((r) => {
-        const done = r.daysUntil < 0;
-        const isNext = next && r.key === next.key;
-        return (
-          <div
-            key={r.key}
-            className={`rounded-xl border p-3 ${isNext ? "border-usa-red/60 bg-usa-red/10" : "border-border bg-surface-2"} ${done ? "opacity-60" : ""}`}
-          >
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="text-[10px] uppercase tracking-wider text-gray-500">{r.priority === "A" ? "A race" : "Prep race"} · {fmtUTC(r.date, { month: "short", day: "numeric", year: "numeric" })}</div>
-              {!done && <div className={`text-xl font-bold leading-none ${isNext ? "text-usa-red" : "text-white"}`}>{r.daysUntil}<span className="text-[10px] text-gray-500 ml-1">days</span></div>}
-              {done && <div className="text-[10px] text-green-400 font-semibold">DONE</div>}
-            </div>
-            <div className="text-sm font-semibold text-white mt-1">{r.name}</div>
-            <div className="text-[11px] text-gray-500">{r.location}</div>
-            {done && r.result ? (
-              <div className="text-[11px] text-gray-300 mt-1">
-                Swim {r.result.swim} · Bike {r.result.bike} · Run {r.result.run}
+    <div className="space-y-3">
+      {hero && (
+        <div className="card relative overflow-hidden p-5 sm:p-7">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-usa-red/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 -bottom-32 h-72 w-72 rounded-full bg-powder/10 blur-3xl" />
+          <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <div className="min-w-0">
+              <div className="eyebrow !text-usa-red">
+                Next up · {prep(hero) ? "Prep race" : "A race"} · {fmtUTC(hero.date, { month: "short", day: "numeric", year: "numeric" })}
               </div>
-            ) : (
-              <Goal goals={r.goals} recommended={r.recommended} />
-            )}
-            {r.decisionInDays != null && r.decisionInDays >= 0 && (
-              <div className="text-[11px] text-yellow-300 mt-1">Go/no-go call in {r.decisionInDays} days ({fmtUTC(r.decisionDate, { month: "short", day: "numeric" })})</div>
-            )}
-            {isNext && <RaceForecast race={r} />}
+              <h2 className="display mt-2 text-3xl sm:text-4xl font-semibold text-white leading-tight">{hero.name}</h2>
+              <div className="mt-1 text-sm text-gray-400">{hero.location}</div>
+              <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
+                <Goal goals={hero.goals} recommended={hero.recommended} pill />
+                {hero.decisionInDays != null && hero.decisionInDays >= 0 && (
+                  <span className="rounded-full border border-usa-red/30 bg-usa-red/10 px-3 py-1 text-usa-red">
+                    Go/no-go in {hero.decisionInDays} days · {fmtUTC(hero.decisionDate, { month: "short", day: "numeric" })}
+                  </span>
+                )}
+              </div>
+              <RaceForecast race={hero} />
+            </div>
+            <div className="text-right">
+              <div className="num text-7xl sm:text-8xl font-semibold leading-none gradient-text">{hero.daysUntil}</div>
+              <div className="eyebrow mt-2">days to go</div>
+            </div>
           </div>
-        );
-      })}
+        </div>
+      )}
+
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {rest.map((r) => {
+          const done = r.daysUntil < 0;
+          return (
+            <div key={r.key} className={`card card-hover p-4 ${done ? "opacity-60" : ""}`}>
+              <div className="flex items-start justify-between gap-2">
+                <div className="eyebrow !text-[10px]">
+                  {prep(r) ? "Prep" : "A race"} · {fmtUTC(r.date, { month: "short", day: "numeric" })}
+                </div>
+                {done ? (
+                  <span className="rounded-full bg-powder/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-powder">DONE</span>
+                ) : (
+                  <div className="num text-2xl font-semibold leading-none text-white">
+                    {r.daysUntil}
+                    <span className="ml-1 text-[10px] font-medium text-gray-500">days</span>
+                  </div>
+                )}
+              </div>
+              <div className="display mt-3 text-[15px] font-semibold leading-snug text-white">{r.name}</div>
+              <div className="text-xs text-gray-500">{r.location}</div>
+              {done && r.result ? (
+                <div className="mt-2 text-[11px] text-gray-300">
+                  Swim {r.result.swim} · Bike {r.result.bike} · Run {r.result.run}
+                </div>
+              ) : (
+                <Goal goals={r.goals} recommended={r.recommended} />
+              )}
+              {r.decisionInDays != null && r.decisionInDays >= 0 && (
+                <div className="mt-1.5 text-[11px] text-usa-red">Go/no-go in {r.decisionInDays} days ({fmtUTC(r.decisionDate, { month: "short", day: "numeric" })})</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

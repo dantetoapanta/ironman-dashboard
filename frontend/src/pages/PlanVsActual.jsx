@@ -70,7 +70,7 @@ export default function PlanVsActual() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Plan vs Actual</h1>
+        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Plan vs Actual</h1>
         <p className="text-sm text-gray-400 mt-1">
           What the plan asked for next to what your Garmin recorded (Kickr rides arrive through Garmin; duplicate trainer-app rides are merged). Weeks still ahead show the plan only.
         </p>
@@ -84,7 +84,7 @@ export default function PlanVsActual() {
             ["Bike hours", `${Math.round(totals.aBike * 10) / 10} / ${Math.round(totals.pBike * 10) / 10}`],
             ["Run adherence", totals.pRun ? `${Math.round((totals.aRun / totals.pRun) * 100)}%` : "—"],
           ].map(([k, v]) => (
-            <div key={k} className="bg-surface-2 border border-border rounded-xl py-2">
+            <div key={k} className="card py-2">
               <div className="text-white font-bold">{v}</div>
               <div className="text-[10px] uppercase text-gray-500">{k}</div>
             </div>
@@ -132,12 +132,12 @@ export default function PlanVsActual() {
 
       {detail && (
         <div className="space-y-2">
-          <h2 className="text-sm font-semibold text-white">
+          <h2 className="display text-sm font-semibold text-white">
             Week {detail.weekNumber} · {fmtUTC(detail.startDate, { month: "short", day: "numeric" })} – {fmtUTC(detail.endDate, { month: "short", day: "numeric" })}
           </h2>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {detail.days.map((d) => (
-              <div key={d.date} className="bg-surface-2 border border-border rounded-xl p-3">
+              <div key={d.date} className="card p-3">
                 <div className="text-[11px] text-gray-500 mb-1">{DAY[d.dayOfWeek]} {fmtUTC(d.date, { month: "short", day: "numeric" })}</div>
                 {d.rows.length === 0 && <div className="text-xs text-gray-600">Rest</div>}
                 {d.rows.map((row) => {
@@ -146,7 +146,7 @@ export default function PlanVsActual() {
                   return (
                     <div key={row.discipline} className="text-xs py-1 border-t border-border/50 first:border-t-0">
                       <div className="flex items-center justify-between">
-                        <span className={`font-bold uppercase text-[10px] ${meta.color}`}>{meta.icon} {meta.label}</span>
+                        <span className={`font-bold uppercase text-[10px] ${meta.color}`}>{meta.label}</span>
                         <span className={`text-[10px] font-semibold ${st.cls}`}>{st.label}</span>
                       </div>
                       {row.planned && <div className="text-gray-400">Plan: {row.planned.titles.join(" + ")} · {row.planned.minutes}min{row.planned.miles ? ` · ${row.planned.miles}mi` : ""}</div>}

@@ -52,7 +52,7 @@ export default function Timeline() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold text-white">{totalWeeks}-Week Plan Timeline</h1>
+          <h1 className="display text-2xl sm:text-3xl font-semibold text-white">{totalWeeks}-Week Plan Timeline</h1>
           <p className="text-sm text-gray-400 mt-1">
             {plan?.name || "Training plan"}
             {startDate && ` · ${fmtUTC(startDate, { month: "short", day: "numeric", year: "numeric" })} → ${fmtUTC(endDate, { month: "short", day: "numeric", year: "numeric" })}`}
@@ -78,7 +78,7 @@ export default function Timeline() {
           to={planKey ? `/print/full-plan?plan=${planKey}` : "/print/full-plan"}
           className="no-print shrink-0 bg-surface-3 border border-border text-gray-200 text-xs font-medium rounded-lg px-3 py-1.5 hover:bg-surface-2"
         >
-          🖨️ Export Full Plan
+          Export Full Plan
         </Link>
       </div>
 
@@ -100,12 +100,12 @@ export default function Timeline() {
           })}
         </div>
         {raceMarkers.map((r) => (
-          <div key={r.key} className="absolute bottom-0 top-5 w-px bg-yellow-400/80" style={{ left: `${r.pct}%` }} title={`${r.name} · ${fmtUTC(r.date, { month: "short", day: "numeric" })}`}>
-            <div className="absolute -top-5 -translate-x-1/2 text-[9px] font-bold text-yellow-300 whitespace-nowrap">🏁 {r.name.replace("IRONMAN ", "IM ").replace("Publix ", "").replace(" Marathon", " Mar").replace(" Half Marathon", " Half")}</div>
+          <div key={r.key} className="absolute bottom-0 top-5 w-px bg-usa-red/80" style={{ left: `${r.pct}%` }} title={`${r.name} · ${fmtUTC(r.date, { month: "short", day: "numeric" })}`}>
+            <div className="absolute -top-5 -translate-x-1/2 text-[9px] font-bold text-usa-red whitespace-nowrap">{r.name.replace("IRONMAN ", "IM ").replace("Publix ", "").replace(" Marathon", " Mar").replace(" Half Marathon", " Half")}</div>
           </div>
         ))}
         {todayPct != null && (
-          <div className="absolute bottom-0 top-5 w-0.5 bg-usa-red shadow-[0_0_8px_rgba(239,68,68,0.8)]" style={{ left: `${todayPct}%` }} title="Today">
+          <div className="absolute bottom-0 top-5 w-0.5 bg-usa-red shadow-[0_0_8px_rgba(255,68,51,0.8)]" style={{ left: `${todayPct}%` }} title="Today">
             <div className="absolute top-full mt-0.5 -translate-x-1/2 text-[10px] font-bold text-white bg-usa-red px-1.5 py-0.5 rounded whitespace-nowrap">TODAY</div>
           </div>
         )}
@@ -125,10 +125,10 @@ export default function Timeline() {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {phases.map((phase) => (
-          <div key={phase.id} className="rounded-xl border border-border bg-surface-2 p-4">
+          <div key={phase.id} className="card p-4">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: phaseColor(phase) }} />
-              <h2 className="font-semibold text-white text-sm">{phase.name}</h2>
+              <h2 className="display font-semibold text-white text-sm">{phase.name}</h2>
               <span className="text-[11px] text-gray-500 ml-auto">Weeks {phase.startWeek}-{phase.endWeek}</span>
             </div>
             <p className="text-xs text-gray-400 mt-2 leading-relaxed">{phase.description}</p>
@@ -137,7 +137,7 @@ export default function Timeline() {
       </div>
 
       <div>
-        <h2 className="text-sm font-semibold text-white mb-2">Weekly volume</h2>
+        <h2 className="display text-sm font-semibold text-white mb-2">Weekly volume</h2>
         {provisionalFrom && (
           <p className="text-[11px] text-yellow-300/90 mb-2">Weeks {provisionalFrom}+ are provisional: the fall 2027 class schedule and the Jacksonville result will reshape them.</p>
         )}

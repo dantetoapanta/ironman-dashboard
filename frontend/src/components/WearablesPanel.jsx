@@ -44,8 +44,8 @@ function WhoopCard({ status, onChange }) {
 
   if (!status.configured) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
-        <h3 className="font-semibold text-white text-sm mb-1">Whoop</h3>
+      <div className="card p-4">
+        <h3 className="display font-semibold text-white text-sm mb-1">Whoop</h3>
         <p className="text-xs text-gray-500">
           Not configured yet. Register an app at{" "}
           <a href="https://developer.whoop.com" target="_blank" rel="noreferrer" className="text-usa-blue underline">
@@ -58,9 +58,9 @@ function WhoopCard({ status, onChange }) {
   }
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
+    <div className="card p-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-white text-sm">Whoop</h3>
+        <h3 className="display font-semibold text-white text-sm">Whoop</h3>
         {status.connected ? (
           <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-white rounded-full px-2 py-0.5">Connected</span>
         ) : (
@@ -119,8 +119,8 @@ function GarminCard({ status, onChange }) {
 
   if (!status.configured) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
-        <h3 className="font-semibold text-white text-sm mb-1">Garmin</h3>
+      <div className="card p-4">
+        <h3 className="display font-semibold text-white text-sm mb-1">Garmin</h3>
         <p className="text-xs text-gray-500">
           Not configured yet. Create a personal API key at{" "}
           <a href="https://connect.garmin.com/app/settings/personalApiToken" target="_blank" rel="noreferrer" className="text-usa-blue underline">
@@ -133,9 +133,9 @@ function GarminCard({ status, onChange }) {
   }
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
+    <div className="card p-4">
       <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-white text-sm">Garmin</h3>
+        <h3 className="display font-semibold text-white text-sm">Garmin</h3>
         <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-white rounded-full px-2 py-0.5">Connected</span>
       </div>
       <p className="text-xs text-gray-500 mt-1">
@@ -166,15 +166,15 @@ function RecoveryTrendChart({ metrics }) {
   }));
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4 h-56">
-      <h3 className="font-semibold text-white text-sm mb-2">7-Day Recovery Trend</h3>
+    <div className="card p-4 h-56">
+      <h3 className="display font-semibold text-white text-sm mb-2">7-Day Recovery Trend</h3>
       <ResponsiveContainer width="100%" height="85%">
         <LineChart data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
           <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
           <YAxis stroke="#6b7280" fontSize={11} domain={[0, 100]} />
-          <Tooltip contentStyle={{ background: "#1a1c26", border: "1px solid #2c2e3a", fontSize: 12 }} />
-          <Line type="monotone" dataKey="recovery" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} />
+          <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} />
+          <Line type="monotone" dataKey="recovery" stroke="#b3d4f2" strokeWidth={2} dot={{ r: 4 }} />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -251,7 +251,7 @@ export default function WearablesPanel() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-bold text-white">Wearables</h2>
+        <h2 className="display text-lg font-bold text-white">Wearables</h2>
         <p className="text-sm text-gray-400 mt-1">Recovery, sleep, and strain from Whoop; steps, body battery, stress, and training load from Garmin. Both sync automatically every 15 minutes; Sync Now forces one. Table shows the last 30 days.</p>
       </div>
 

@@ -18,12 +18,12 @@ function ComplianceRing({ pct }) {
   const offset = c - (pct / 100) * c;
   return (
     <svg width={size} height={size} className="shrink-0">
-      <circle cx={size / 2} cy={size / 2} r={r} stroke="#2c2e3a" strokeWidth={stroke} fill="none" />
+      <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(179,212,242,0.1)" strokeWidth={stroke} fill="none" />
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
-        stroke="#3b82f6"
+        stroke="#b3d4f2"
         strokeWidth={stroke}
         fill="none"
         strokeDasharray={c}
@@ -102,7 +102,7 @@ export default function Dashboard() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="display text-2xl sm:text-3xl font-semibold text-white">
             {greeting(ATHLETE_NAME)}
             <span className="text-usa-red">.</span>
           </h1>
@@ -111,7 +111,7 @@ export default function Dashboard() {
           </div>
           {week.focus && <p className="text-sm text-gray-400 mt-1 max-w-xl">{week.focus}</p>}
         </div>
-        <div className="flex items-center gap-3 bg-surface-2 border border-usa-blue/25 rounded-xl px-4 py-2">
+        <div className="flex items-center gap-3 card px-4 py-2">
           <ComplianceRing pct={week.completionPct} />
           <div className="text-xs text-gray-400">
             <div className="text-white font-semibold">{week.completedCount}/{week.totalCount}</div>

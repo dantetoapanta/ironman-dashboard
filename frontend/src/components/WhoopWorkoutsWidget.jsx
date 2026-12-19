@@ -1,26 +1,6 @@
 import { useEffect, useState } from "react";
 import { getWhoopWorkouts } from "../api/client";
-
-const SPORT_ICON = {
-  running: "🏃",
-  cycling: "🚴",
-  swimming: "🏊",
-  weightlifting: "🏋️",
-  walking: "🚶",
-  hiking: "🥾",
-  rowing: "🚣",
-  yoga: "🧘",
-  jumping_rope: "🪢",
-  functional_fitness: "🏋️",
-  soccer: "⚽",
-  basketball: "🏀",
-  golf: "⛳",
-};
-
-function sportIcon(sportName) {
-  if (!sportName) return "💪";
-  return SPORT_ICON[sportName.toLowerCase().replace(/\s+/g, "_")] || "💪";
-}
+import SportBadge from "./SportBadge";
 
 function sportLabel(sportName) {
   if (!sportName) return "Activity";
@@ -40,15 +20,15 @@ export default function WhoopWorkoutsWidget() {
 
   if (loading) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
+      <div className="card p-4">
         <div className="text-sm text-gray-500">Loading Whoop activities...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
-      <h3 className="font-semibold text-white text-sm mb-3">Whoop Activities</h3>
+    <div className="card p-4">
+      <h3 className="display font-semibold text-white text-sm mb-3">Whoop Activities</h3>
       {workouts.length === 0 ? (
         <div className="text-sm text-gray-500">
           No logged Whoop activities synced yet. If you've connected Whoop before this feature was added, disconnect and reconnect on the Fitness page to grant workout access, then hit Sync Now.
@@ -56,8 +36,8 @@ export default function WhoopWorkoutsWidget() {
       ) : (
         <div className="space-y-2">
           {workouts.map((w) => (
-            <div key={w.id} className="flex items-center gap-3 bg-surface-3 rounded-lg px-3 py-2">
-              <span className="text-xl shrink-0">{sportIcon(w.sportName)}</span>
+            <div key={w.id} className="flex items-center gap-3 inset px-3 py-2.5">
+              <SportBadge sport={w.sportName} />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium text-white">{sportLabel(w.sportName)}</div>
                 <div className="text-[11px] text-gray-500">

@@ -4,15 +4,15 @@ import { fmtUTC } from "../lib/date";
 function TrendChart({ title, data, dataKey, color, unit = "", domain }) {
   const points = data.filter((d) => d[dataKey] != null);
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4 h-72">
-      <h3 className="font-semibold text-white text-sm mb-2">{title}</h3>
+    <div className="card p-4 h-72">
+      <h3 className="display font-semibold text-white text-sm mb-2">{title}</h3>
       {points.length >= 2 ? (
         <ResponsiveContainer width="100%" height="88%">
           <LineChart data={points} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
             <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
             <YAxis stroke="#6b7280" fontSize={11} domain={domain} unit={unit} />
-            <Tooltip contentStyle={{ background: "#1a1c26", border: "1px solid #2c2e3a", fontSize: 12 }} formatter={(v) => [`${v}${unit}`, title]} />
+            <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} formatter={(v) => [`${v}${unit}`, title]} />
             <Line type="monotone" dataKey={dataKey} stroke={color} strokeWidth={2} dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
@@ -43,10 +43,10 @@ export default function ReadinessCharts({ metrics, loading }) {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <TrendChart title="Recovery" data={trendData} dataKey="recovery" color="#22c55e" unit="%" domain={[0, 100]} />
-      <TrendChart title="Strain" data={trendData} dataKey="strain" color="#3b82f6" domain={[0, 21]} />
-      <TrendChart title="HRV" data={trendData} dataKey="hrv" color="#e5e7eb" unit="ms" domain={["auto", "auto"]} />
-      <TrendChart title="Sleep Score" data={trendData} dataKey="sleep" color="#a78bfa" unit="%" domain={[0, 100]} />
+      <TrendChart title="Recovery" data={trendData} dataKey="recovery" color="#b3d4f2" unit="%" domain={[0, 100]} />
+      <TrendChart title="Strain" data={trendData} dataKey="strain" color="#ff4433" domain={[0, 21]} />
+      <TrendChart title="HRV" data={trendData} dataKey="hrv" color="#f1f6fc" unit="ms" domain={["auto", "auto"]} />
+      <TrendChart title="Sleep Score" data={trendData} dataKey="sleep" color="#8794ad" unit="%" domain={[0, 100]} />
     </div>
   );
 }

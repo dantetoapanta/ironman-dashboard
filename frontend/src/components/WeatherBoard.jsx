@@ -5,14 +5,14 @@ const DAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export default function WeatherBoard({ weather, loading }) {
   if (loading) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
+      <div className="card p-4">
         <div className="text-sm text-gray-500">Loading weather...</div>
       </div>
     );
   }
   if (!weather?.current) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
+      <div className="card p-4">
         <div className="text-sm text-gray-500">Weather unavailable right now.</div>
       </div>
     );
@@ -21,9 +21,9 @@ export default function WeatherBoard({ weather, loading }) {
   const days = (weather.daily?.time || []).slice(0, 5);
 
   return (
-    <div className="bg-surface-2 border border-usa-blue/25 rounded-xl p-4 space-y-3">
+    <div className="card p-4 space-y-3">
       <div className="flex items-baseline justify-between">
-        <h2 className="font-semibold text-white text-sm">{weather.location}</h2>
+        <h2 className="display font-semibold text-white text-sm">{weather.location}</h2>
         <span className="text-[10px] uppercase tracking-wider text-gray-500">{weather.reason}</span>
       </div>
 

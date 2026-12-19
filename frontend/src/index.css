@@ -1,64 +1,222 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
 
+/* ───────────────────────── Design tokens ─────────────────────────
+   Raven-black base, powder-blue secondary, poppy red as the single pop of colour,
+   one display face (Space Grotesk) for headings/numbers, Inter for text. */
 @theme {
-  --color-run: #ef4444;
-  --color-bike: #3b82f6;
-  --color-swim: #f8fafc;
-  --color-lift: #1e3a8a;
-  --color-race: #dc2626;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
 
-  --color-usa-red: #ef4444;
-  --color-usa-blue: #3b82f6;
-  --color-usa-white: #f8fafc;
+  /* Palette: raven black (base) · powder blue (secondary) · poppy red (pop).
+     The usa-* names are kept so existing classes keep working: usa-red = poppy, usa-blue = powder. */
+  --color-raven: #0a0b0f;
+  --color-powder: #b3d4f2;
+  --color-poppy: #ff4433;
 
-  --color-surface: #060607;
-  --color-surface-2: #0e0f12;
-  --color-surface-3: #17181d;
-  --color-border: #2a2b30;
+  --color-run: #ff4433;
+  --color-bike: #b3d4f2;
+  --color-swim: #f1f6fc;
+  --color-lift: #8794ad;
+  --color-race: #ff4433;
+
+  --color-usa-red: #ff4433;
+  --color-usa-blue: #b3d4f2;
+  --color-usa-white: #f1f6fc;
+
+  --color-surface: #0a0b0f;
+  --color-surface-2: #12141a;
+  --color-surface-3: #1b1e27;
+  --color-border: rgb(179 212 242 / 0.14);
+
+  --shadow-glow-red: 0 0 40px -8px rgb(255 68 51 / 0.5);
+  --shadow-glow-blue: 0 0 40px -8px rgb(179 212 242 / 0.4);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px -16px rgb(0 0 0 / 0.7);
+
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   background: var(--color-surface);
-  color: #e5e7eb;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #d5dbe6;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fixed ambient backdrop: red/blue aurora + a faint star field. Sits behind everything. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(1000px 560px at 10% -10%, rgb(179 212 242 / 0.13), transparent 62%),
+    radial-gradient(700px 420px at 98% -8%, rgb(255 68 51 / 0.10), transparent 62%),
+    radial-gradient(800px 500px at 50% 115%, rgb(179 212 242 / 0.05), transparent 60%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1px 1px at 78% 12%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 34% 62%, rgb(255 255 255 / 0.3), transparent),
+    radial-gradient(1px 1px at 88% 72%, rgb(255 255 255 / 0.4), transparent),
+    radial-gradient(1px 1px at 55% 34%, rgb(255 255 255 / 0.35), transparent),
+    radial-gradient(1px 1px at 6% 86%, rgb(255 255 255 / 0.4), transparent);
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
 }
 
 #root {
   min-height: 100svh;
 }
 
-.hero-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
+::selection {
+  background: rgb(179 212 242 / 0.3);
+  color: #fff;
 }
 
-.hero-glow::before {
-  content: "";
-  position: absolute;
-  top: -40%;
-  left: 15%;
-  width: 90%;
-  height: 100%;
-  background: radial-gradient(ellipse 55% 50% at 50% 0%, rgba(59, 130, 246, 0.14), transparent 70%);
+:focus-visible {
+  outline: 2px solid rgb(179 212 242 / 0.8);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
 
-.hero-glow::after {
+/* Slim, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.25) transparent;
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+
+/* Glass card: the single surface style used across the app. */
+.card {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018)),
+    rgb(18 20 26 / 0.7);
+  border: 1px solid rgb(179 212 242 / 0.12);
+  border-radius: 1.15rem;
+  box-shadow: var(--shadow-card);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-hover:hover {
+  border-color: rgb(179 212 242 / 0.32);
+  transform: translateY(-2px);
+}
+
+/* Softer inset panel for things nested inside a card. */
+.inset {
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(148 163 184 / 0.1);
+  border-radius: 0.8rem;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Small uppercase label that sits above headings and stats. */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(148 163 184 / 0.85);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 0%, #b3d4f2 70%, #8fbfe8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Section heading: eyebrow with a flag-coloured tick. */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e6ebf7;
+}
+
+.section-title::before {
   content: "";
-  position: absolute;
-  top: -40%;
-  right: 15%;
-  width: 90%;
-  height: 100%;
-  background: radial-gradient(ellipse 55% 50% at 50% 0%, rgba(239, 68, 68, 0.14), transparent 70%);
+  width: 3px;
+  height: 0.95rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--color-poppy), var(--color-powder));
+}
+
+/* Powder → poppy → powder hairline. */
+.flag-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(179 212 242 / 0.55), rgb(255 68 51 / 0.8) 50%, rgb(179 212 242 / 0.55), transparent);
+}
+
+/* Staggered entrance for whatever a page renders at its top level. */
+.page > div > * {
+  animation: var(--animate-rise);
+}
+.page > div > *:nth-child(1) { animation-delay: 0ms; }
+.page > div > *:nth-child(2) { animation-delay: 70ms; }
+.page > div > *:nth-child(3) { animation-delay: 140ms; }
+.page > div > *:nth-child(4) { animation-delay: 210ms; }
+.page > div > *:nth-child(5) { animation-delay: 280ms; }
+.page > div > *:nth-child(n + 6) { animation-delay: 340ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {
@@ -68,5 +226,14 @@ body {
   body {
     background: white;
     color: black;
+  }
+  body::before,
+  body::after {
+    display: none;
+  }
+  .card {
+    background: white;
+    box-shadow: none;
+    backdrop-filter: none;
   }
 }

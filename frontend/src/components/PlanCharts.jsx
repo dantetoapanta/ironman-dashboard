@@ -2,14 +2,14 @@ import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, Refere
 import { fmtUTC } from "../lib/date";
 import { weekColor, WEEK_KIND_COLORS } from "../lib/planKinds";
 
-const TOOLTIP = { background: "#1a1c26", border: "1px solid #2c2e3a", fontSize: 12 };
+const TOOLTIP = { background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 };
 const label = (w) => `W${w.weekNumber}`;
 
 function Card({ title, subtitle, children, height = "h-72" }) {
   return (
-    <div className={`bg-surface-2 border border-border rounded-xl p-4 ${height} flex flex-col`}>
+    <div className={`card p-4 ${height} flex flex-col`}>
       <div className="mb-2">
-        <h3 className="font-semibold text-white text-sm">{title}</h3>
+        <h3 className="display font-semibold text-white text-sm">{title}</h3>
         {subtitle && <p className="text-[11px] text-gray-500">{subtitle}</p>}
       </div>
       <div className="flex-1 min-h-0">{children}</div>
@@ -44,18 +44,18 @@ export function WeeklyVolumeChart({ weeks, actualByWeek, races = [] }) {
     .map((r) => weeks.find((w) => new Date(r.date) >= new Date(w.startDate) && new Date(r.date) <= new Date(w.endDate)))
     .filter(Boolean);
   return (
-    <Card title="Weekly run mileage" subtitle="Bars = plan (colour = week type). Line = recorded on your watch. Gold lines = races." height="h-80">
+    <Card title="Weekly run mileage" subtitle="Bars = plan (colour = week type). Line = recorded on your watch. Red dashed lines = races." height="h-80">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
           <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
           <YAxis stroke="#6b7280" fontSize={11} unit=" mi" />
           <Tooltip contentStyle={TOOLTIP} labelFormatter={(_, p) => (p?.[0] ? `${p[0].payload.wk} · ${p[0].payload.date} · ${p[0].payload.kind}` : "")} />
           <Bar dataKey="planned" name="Planned" radius={[2, 2, 0, 0]}>
             {data.map((d) => <Cell key={d.wk} fill={weekColor(d.kind)} />)}
           </Bar>
-          <Line dataKey="actual" name="Actual" stroke="#22c55e" strokeWidth={2} dot={{ r: 2 }} connectNulls={false} />
-          {raceWeeks.map((w) => <ReferenceLine key={w.weekNumber} x={label(w)} stroke="#fbbf24" strokeDasharray="3 3" />)}
+          <Line dataKey="actual" name="Actual" stroke="#ffffff" strokeWidth={2} dot={{ r: 2 }} connectNulls={false} />
+          {raceWeeks.map((w) => <ReferenceLine key={w.weekNumber} x={label(w)} stroke="#ff4433" strokeDasharray="3 3" />)}
         </ComposedChart>
       </ResponsiveContainer>
     </Card>
@@ -72,18 +72,18 @@ export function BikeSwimChart({ weeks, actualByWeek }) {
     actualSwimK: actualByWeek?.[w.weekNumber] ? Math.round(actualByWeek[w.weekNumber].swimYd / 100) / 10 : null,
   }));
   return (
-    <Card title="Weekly bike hours & swim volume" subtitle="Bike hours (blue bars, left) and swim thousands of yards (white line, right)" height="h-80">
+    <Card title="Weekly bike hours & swim volume" subtitle="Bike hours (powder-blue bars, left), recorded bike hours (white line), swim thousands of yards (grey line, right)" height="h-80">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 5, right: 0, left: -15, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
           <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
           <YAxis yAxisId="l" stroke="#6b7280" fontSize={11} unit="h" />
           <YAxis yAxisId="r" orientation="right" stroke="#6b7280" fontSize={11} unit="k" />
           <Tooltip contentStyle={TOOLTIP} />
           <Legend wrapperStyle={{ fontSize: 11 }} />
-          <Bar yAxisId="l" dataKey="bikeH" name="Bike h (plan)" fill="#3b82f6" radius={[2, 2, 0, 0]} />
-          <Line yAxisId="l" dataKey="actualBikeH" name="Bike h (actual)" stroke="#22c55e" strokeWidth={2} dot={false} />
-          <Line yAxisId="r" dataKey="swimK" name="Swim k-yd (plan)" stroke="#f8fafc" strokeWidth={2} dot={false} />
+          <Bar yAxisId="l" dataKey="bikeH" name="Bike h (plan)" fill="#b3d4f2" radius={[2, 2, 0, 0]} />
+          <Line yAxisId="l" dataKey="actualBikeH" name="Bike h (actual)" stroke="#ffffff" strokeWidth={2} dot={false} />
+          <Line yAxisId="r" dataKey="swimK" name="Swim k-yd (plan)" stroke="#8794ad" strokeWidth={2} dot={false} />
         </ComposedChart>
       </ResponsiveContainer>
     </Card>
@@ -97,11 +97,11 @@ export function HoursChart({ weeks }) {
     <Card title="Planned training hours per week" subtitle="Includes swim, bike, run and strength. Dashed line = 20 h ceiling.">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
           <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
           <YAxis stroke="#6b7280" fontSize={11} unit="h" />
           <Tooltip contentStyle={TOOLTIP} />
-          <ReferenceLine y={20} stroke="#fbbf24" strokeDasharray="4 4" />
+          <ReferenceLine y={20} stroke="#ff4433" strokeDasharray="4 4" />
           <Bar dataKey="hours" name="Hours" radius={[2, 2, 0, 0]}>
             {data.map((d) => <Cell key={d.wk} fill={weekColor(d.kind)} />)}
           </Bar>
@@ -124,7 +124,7 @@ export function TaperView({ weeks }) {
   if (!panels.length) return null;
   return (
     <div>
-      <h2 className="text-sm font-semibold text-white mb-2">Taper views</h2>
+      <h2 className="display text-sm font-semibold text-white mb-2">Taper views</h2>
       <p className="text-[11px] text-gray-500 mb-2">Weekly hours as a % of the highest week in the build before each race. The race week itself includes the race.</p>
       <div className="grid gap-4 md:grid-cols-3">
         {panels.map((t) => {
@@ -141,14 +141,14 @@ export function TaperView({ weeks }) {
             <Card key={t.key} title={t.title} subtitle={`Wk ${t.from}-${t.to}`} height="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
                   <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} />
                   <YAxis stroke="#6b7280" fontSize={10} unit="%" domain={[0, 110]} />
                   <Tooltip contentStyle={TOOLTIP} />
                   <Bar dataKey="pct" name="Hours % of peak" radius={[2, 2, 0, 0]}>
                     {data.map((d) => <Cell key={d.wk} fill={weekColor(d.kind)} />)}
                   </Bar>
-                  <Line dataKey="runPct" name="Run mi % of peak" stroke="#22c55e" />
+                  <Line dataKey="runPct" name="Run mi % of peak" stroke="#ffffff" />
                 </ComposedChart>
               </ResponsiveContainer>
             </Card>

@@ -1,9 +1,9 @@
 export const DISCIPLINE_META = {
-  RUN: { label: "Run", color: "text-run", bg: "bg-run/15", border: "border-run/40", icon: "🏃" },
-  BIKE: { label: "Bike", color: "text-bike", bg: "bg-bike/15", border: "border-bike/40", icon: "🚴" },
-  SWIM: { label: "Swim", color: "text-swim", bg: "bg-swim/15", border: "border-swim/40", icon: "🏊" },
-  LIFT: { label: "Strength", color: "text-lift", bg: "bg-lift/15", border: "border-lift/40", icon: "🏋️" },
-  RACE: { label: "Race Day", color: "text-race", bg: "bg-race/15", border: "border-race/40", icon: "🏁" },
+  RUN: { label: "Run", color: "text-run", dot: "bg-run", bg: "bg-run/[0.06]", border: "border-run/25", icon: "" },
+  BIKE: { label: "Bike", color: "text-bike", dot: "bg-bike", bg: "bg-bike/[0.06]", border: "border-bike/25", icon: "" },
+  SWIM: { label: "Swim", color: "text-swim", dot: "bg-swim", bg: "bg-swim/[0.06]", border: "border-swim/25", icon: "" },
+  LIFT: { label: "Strength", color: "text-lift", dot: "bg-lift", bg: "bg-lift/[0.06]", border: "border-lift/25", icon: "" },
+  RACE: { label: "Race Day", color: "text-race", dot: "bg-race", bg: "bg-race/[0.06]", border: "border-race/25", icon: "" },
 };
 
 export function disciplineMeta(discipline) {

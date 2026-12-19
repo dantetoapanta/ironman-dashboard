@@ -65,11 +65,11 @@ export default function FitnessTests() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Fitness Test Tracker</h1>
+        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Fitness Test Tracker</h1>
         <p className="text-sm text-gray-400 mt-1">Log FTP tests, swim time trials, and run time trials to track fitness across the block.</p>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-surface-2 border border-border rounded-xl p-4">
+      <form onSubmit={handleSubmit} className="grid grid-cols-2 sm:grid-cols-5 gap-2 card p-4">
         <select
           value={form.type}
           onChange={(e) => setForm({ ...form, type: e.target.value })}
@@ -119,14 +119,14 @@ export default function FitnessTests() {
       </div>
 
       {!loading && chartData.length > 1 && (
-        <div className="bg-surface-2 border border-border rounded-xl p-4 h-64">
+        <div className="card p-4 h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#2c2e3a" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
               <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
               <YAxis stroke="#6b7280" fontSize={11} domain={["auto", "auto"]} />
-              <Tooltip contentStyle={{ background: "#1a1c26", border: "1px solid #2c2e3a", fontSize: 12 }} />
-              <Line type="monotone" dataKey="value" stroke="#3b82f6" strokeWidth={2} dot={{ r: 4 }} />
+              <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} />
+              <Line type="monotone" dataKey="value" stroke="#b3d4f2" strokeWidth={2} dot={{ r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>

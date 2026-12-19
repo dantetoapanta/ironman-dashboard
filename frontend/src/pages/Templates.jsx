@@ -39,7 +39,7 @@ export default function Templates() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-white">Phase Template Library</h1>
+        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Phase Template Library</h1>
         <p className="text-sm text-gray-400 mt-1">Reference view of the standard weekly structure for each phase of the block.</p>
       </div>
 
@@ -56,9 +56,9 @@ export default function Templates() {
       </div>
 
       {template && (
-        <div className="bg-surface-2 border border-border rounded-xl p-4">
+        <div className="card p-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="font-semibold text-white">{template.phase.name}</h2>
+            <h2 className="display font-semibold text-white">{template.phase.name}</h2>
             <span className="text-xs text-gray-500">Weeks {template.phase.startWeek}-{template.phase.endWeek} · shown: Week {template.templateWeek.weekNumber}</span>
           </div>
           <p className="text-xs text-gray-400 mt-1">{template.phase.description}</p>

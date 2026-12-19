@@ -27,10 +27,10 @@ function RaceProfileCard({ profile, onSave }) {
   const splits = form.splitGoals || {};
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4 space-y-4">
+    <div className="card p-4 space-y-4">
       <div className="flex items-start justify-between">
         <div>
-          <h2 className="text-lg font-bold text-white">{profile.raceName}</h2>
+          <h2 className="display text-lg font-bold text-white">{profile.raceName}</h2>
           <p className="text-sm text-gray-400">{profile.location} · {fmtUTC(profile.raceDate, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</p>
           <p className="text-xs text-usa-red font-semibold mt-1">{calendarDaysUntil(profile.raceDate)} days to go</p>
         </div>
@@ -131,8 +131,8 @@ function RaceProfileCard({ profile, onSave }) {
 
 function MorningTimeline({ events, onToggle }) {
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
-      <h2 className="text-sm font-semibold text-white mb-3">Race Morning Timeline</h2>
+    <div className="card p-4">
+      <h2 className="display text-sm font-semibold text-white mb-3">Race Morning Timeline</h2>
       <div className="space-y-1">
         {events.map((e) => (
           <label key={e.id} className={`flex items-start gap-3 py-1.5 px-1 rounded-lg cursor-pointer ${e.done ? "opacity-50" : ""}`}>
@@ -163,9 +163,9 @@ function GearChecklist({ items, onToggle, onAdd, onDelete }) {
   const packedCount = items.filter((i) => i.packed).length;
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
+    <div className="card p-4">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-white">Gear Checklist</h2>
+        <h2 className="display text-sm font-semibold text-white">Gear Checklist</h2>
         <span className="text-xs text-gray-500">{packedCount}/{items.length} packed</span>
       </div>
       <div className="space-y-4">
@@ -250,7 +250,7 @@ export default function RaceDay() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-bold text-white">Race Day</h1>
+      <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Race Day</h1>
       <RaceCountdowns />
       {profile && <RaceProfileCard profile={profile} onSave={setProfile} />}
       <div className="grid gap-5 md:grid-cols-2">

@@ -1,12 +1,12 @@
 // Phase colours by `kind` (set on every phase of the 2027 plan). The archived 70.3 plan
 // has no kind on old rows, so its phases fall back to colouring by name.
 export const KIND_COLORS = {
-  RECOVERY: "#93c5fd",
-  BASE: "#3b82f6",
-  BUILD: "#ef4444",
-  PEAK: "#b91c1c",
-  TAPER: "#f8fafc",
-  RACE: "#fbbf24",
+  RECOVERY: "#5c7a99",
+  BASE: "#b3d4f2",
+  BUILD: "#ff8a7a",
+  PEAK: "#ff4433",
+  TAPER: "#f1f6fc",
+  RACE: "#ffd7d0",
 };
 
 const NAME_FALLBACK = { Reconstruction: "RECOVERY", Base: "BASE", Build: "BUILD", Peak: "PEAK", Taper: "TAPER" };
@@ -18,11 +18,11 @@ export function phaseColor(phase) {
 
 // Week kinds (build/recovery/taper/race/test/peak) for the volume bars.
 export const WEEK_KIND_COLORS = {
-  build: "#ef4444",
-  peak: "#b91c1c",
-  recovery: "#93c5fd",
-  taper: "#f8fafc",
-  race: "#fbbf24",
-  test: "#3b82f6",
+  build: "#ff8a7a",
+  peak: "#ff4433",
+  recovery: "#5c7a99",
+  taper: "#f1f6fc",
+  race: "#ffd7d0",
+  test: "#b3d4f2",
 };
 export const weekColor = (kind) => WEEK_KIND_COLORS[kind] || "#6b7280";

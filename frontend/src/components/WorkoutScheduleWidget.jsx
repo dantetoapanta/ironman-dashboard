@@ -16,7 +16,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
 
   if (loading) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
+      <div className="card p-4">
         <div className="text-sm text-gray-500">Loading today's schedule...</div>
       </div>
     );
@@ -26,9 +26,9 @@ export default function WorkoutScheduleWidget({ sessions }) {
   const timeline = buildDayTimeline(relevantSessions, profile);
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
+    <div className="card p-4">
       <div className="flex items-baseline justify-between mb-3">
-        <h3 className="font-semibold text-white text-sm">Today's Schedule</h3>
+        <h3 className="display font-semibold text-white text-sm">Today's Schedule</h3>
         <span className="text-[10px] uppercase tracking-wider text-gray-500">{profile?.name || "No profile"}</span>
       </div>
 
@@ -40,7 +40,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
             if (item.type === "class") {
               return (
                 <div key={i} className="flex items-center gap-3 bg-surface-3/60 rounded-lg px-3 py-2 text-gray-400">
-                  <span className="text-base shrink-0">🎓</span>
+                  <span className="h-2 w-2 rounded-full shrink-0 bg-gray-600" />
                   <div className="text-xs font-medium whitespace-nowrap w-28 shrink-0">
                     {formatMinutes(item.startMin)} – {formatMinutes(item.endMin)}
                   </div>
@@ -51,7 +51,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
             const meta = disciplineMeta(item.session.discipline);
             return (
               <div key={i} className={`flex items-center gap-3 rounded-lg px-3 py-2 border ${meta.border} ${meta.bg}`}>
-                <span className="text-base shrink-0">{meta.icon}</span>
+                <span className={`h-2 w-2 rounded-full shrink-0 ${meta.dot}`} />
                 <div className="text-xs font-medium text-white whitespace-nowrap w-28 shrink-0">
                   {formatMinutes(item.startMin)} – {formatMinutes(item.endMin)}
                 </div>

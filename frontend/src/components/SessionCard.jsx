@@ -88,7 +88,7 @@ function PlanExtras({ details }) {
       {chips.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {chips.map(([k, v]) => (
-            <span key={k} className="rounded-md bg-surface-3 border border-border px-2 py-0.5 text-gray-200">
+            <span key={k} className="rounded-full bg-white/[0.05] border border-white/10 px-2.5 py-0.5 text-gray-200">
               <span className="text-gray-500">{k}</span> {v}
             </span>
           ))}
@@ -96,7 +96,7 @@ function PlanExtras({ details }) {
       )}
       {strengthFocus && <div className="text-gray-300"><span className="text-gray-500">Focus:</span> {strengthFocus}</div>}
       {nutrition?.sodiumMgPerHr > 0 && (
-        <div className="rounded-md border border-usa-blue/30 bg-usa-blue/10 px-2 py-1 text-gray-200">
+        <div className="rounded-lg border border-powder/25 bg-powder/[0.07] px-2.5 py-1.5 text-gray-200">
           <span className="font-semibold text-usa-blue">Fuel</span> {nutrition.sodiumMgPerHr} mg sodium/hr
           {nutrition.carbsGPerHr ? ` · ${nutrition.carbsGPerHr} g carbs/hr` : ""}
           {nutrition.fluidOzPerHr ? ` · ~${nutrition.fluidOzPerHr} oz fluid/hr` : ""}
@@ -132,16 +132,17 @@ export default function SessionCard({ session, onChange, compact = false, readOn
 
   return (
     <div
-      className={`rounded-xl border ${meta.border} ${meta.bg} p-3 ${completed ? "opacity-60" : ""} transition-opacity`}
+      className={`card card-hover overflow-hidden border ${meta.border} ${meta.bg} p-4 pl-5 ${completed ? "opacity-55" : ""}`}
     >
+      <span className={`absolute inset-y-0 left-0 w-1 ${meta.dot}`} aria-hidden="true" />
       <div className="flex items-start gap-3">
         {!isRace && (
           <button
             onClick={toggle}
             disabled={busy}
             aria-label={completed ? "Mark incomplete" : "Mark complete"}
-            className={`mt-0.5 h-5 w-5 shrink-0 rounded-full border-2 flex items-center justify-center text-[10px] ${
-              completed ? "bg-green-500 border-green-500 text-black" : "border-gray-500 text-transparent"
+            className={`mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all hover:scale-110 ${
+              completed ? "bg-powder border-powder text-raven shadow-glow-blue" : "border-gray-500 text-transparent hover:border-powder"
             }`}
           >
             ✓
@@ -149,9 +150,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`text-[10px] font-bold uppercase tracking-wider ${meta.color}`}>
-              {meta.icon} {meta.label}
-            </span>
+            <span className={`eyebrow !text-[10px] ${meta.color}`}>{meta.label}</span>
             {details?.window && (
               <span className="text-[10px] text-gray-400">
                 {fmtClock(details.window.start)}-{fmtClock(details.window.end)}
@@ -165,10 +164,10 @@ export default function SessionCard({ session, onChange, compact = false, readOn
               </span>
             )}
           </div>
-          <div className={`font-semibold text-sm text-white mt-0.5 ${completed ? "line-through" : ""}`}>
+          <div className={`display font-semibold text-[15px] text-white mt-0.5 ${completed ? "line-through decoration-gray-500" : ""}`}>
             {session.title}
           </div>
-          {!compact && <p className="text-xs text-gray-400 mt-1 leading-relaxed">{session.description}</p>}
+          {!compact && <p className="text-[13px] text-gray-400 mt-1.5 leading-relaxed">{session.description}</p>}
           {!compact && <DetailBody discipline={session.discipline} details={details} />}
           {!compact && <PlanExtras details={details} />}
         </div>

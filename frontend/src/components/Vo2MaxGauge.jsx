@@ -4,11 +4,11 @@ import { NORM_LABEL, ordinal, vo2Percentile } from "../lib/vo2Norms";
 
 // USA palette from index.css: blue = the measurement, red = the personal-best marker,
 // white = the "you are here" dot and numbers.
-const BLUE = "#3b82f6";
-const RED = "#ef4444";
-const WHITE = "#f8fafc";
-const TRACK = "#2a2b30";
-const CARD_BG = "#0e0f12";
+const BLUE = "#b3d4f2";
+const RED = "#ff4433";
+const WHITE = "#f1f6fc";
+const TRACK = "#242834";
+const CARD_BG = "#12141a";
 const DAY = 86400000;
 const EMPTY_MESSAGE =
   "No VO2 max yet. Run a Garmin sync (Fitness page). It appears once your watch has updated it on a qualifying run or ride.";
@@ -49,7 +49,7 @@ const gArc = (v) => {
 
 const focusRing = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-usa-blue";
 const chipCls = "inline-flex items-center gap-1.5 rounded-md bg-surface-3 px-2 py-1 text-xs text-gray-200";
-const shell = "w-full bg-surface-2 border border-border rounded-xl p-4";
+const shell = "w-full card p-4";
 const Label = () => <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">VO2 Max</h3>;
 
 function GaugeTrack({ children, label }) {

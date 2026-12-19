@@ -1,24 +1,8 @@
+import SportBadge from "./SportBadge";
 import { useEffect, useState } from "react";
 import { getGarminActivities } from "../api/client";
 import { fmtUTC } from "../lib/date";
 
-const TYPE_ICON = {
-  running: "🏃",
-  track_running: "🏃",
-  treadmill_running: "🏃",
-  trail_running: "🏃",
-  cycling: "🚴",
-  road_biking: "🚴",
-  indoor_cycling: "🚴",
-  virtual_ride: "🚴",
-  mountain_biking: "🚵",
-  lap_swimming: "🏊",
-  open_water_swimming: "🏊",
-  strength_training: "🏋️",
-  walking: "🚶",
-  hiking: "🥾",
-  yoga: "🧘",
-};
 
 const METERS_PER_MILE = 1609.344;
 
@@ -62,15 +46,15 @@ export default function GarminActivitiesWidget() {
 
   if (loading) {
     return (
-      <div className="bg-surface-2 border border-border rounded-xl p-4">
+      <div className="card p-4">
         <div className="text-sm text-gray-500">Loading Garmin activities...</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-surface-2 border border-border rounded-xl p-4">
-      <h3 className="font-semibold text-white text-sm mb-3">Garmin Activities</h3>
+    <div className="card p-4">
+      <h3 className="display font-semibold text-white text-sm mb-3">Garmin Activities</h3>
       {activities.length === 0 ? (
         <div className="text-sm text-gray-500">No Garmin activities synced yet. Hit Sync Now in the Garmin card on the Fitness page.</div>
       ) : (
@@ -86,8 +70,8 @@ export default function GarminActivitiesWidget() {
               a.avgHr != null ? `${Math.round(a.avgHr)} avg HR` : null,
             ].filter(Boolean);
             return (
-              <div key={a.id} className="flex items-center gap-3 bg-surface-3 rounded-lg px-3 py-2">
-                <span className="text-xl shrink-0">{TYPE_ICON[a.typeKey] || "💪"}</span>
+              <div key={a.id} className="flex items-center gap-3 inset px-3 py-2.5">
+                <SportBadge sport={a.typeKey} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-medium text-white">{typeLabel(a.typeKey)}</div>
                   <div className="text-[11px] text-gray-500">{parts.join(" · ")}</div>

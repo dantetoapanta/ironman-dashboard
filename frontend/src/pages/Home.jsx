@@ -59,13 +59,11 @@ export default function Home() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <div className="eyebrow">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</div>
+          <h1 className="display mt-1 text-3xl sm:text-4xl font-semibold text-white">
             {greeting(ATHLETE_NAME)}
             <span className="text-usa-red">.</span>
           </h1>
-          <p className="text-sm text-gray-400 mt-1">
-            The full view — built for a bigger screen. The Today tab has the same checklist, streamlined for your phone.
-          </p>
         </div>
       </div>
 
@@ -74,7 +72,7 @@ export default function Home() {
       <div className="grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] items-start">
         {/* Main column: today's workouts + recommendations, then trends right below — no lg:row-span so it flows tight regardless of sidebar height */}
         <div className="lg:col-span-2 lg:row-start-1 space-y-4">
-          <h2 className="text-sm font-semibold text-white uppercase tracking-wider">Today's Training</h2>
+          <h2 className="section-title">Today's Training</h2>
           {loading ? (
             <div className="text-sm text-gray-500">Loading today's plan...</div>
           ) : (
@@ -99,7 +97,7 @@ export default function Home() {
         </div>
 
         <div className="lg:col-span-2 lg:row-start-2">
-          <h2 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Readiness Trends</h2>
+          <h2 className="section-title mb-3">Readiness Trends</h2>
           <ReadinessCharts metrics={metrics} loading={metricsLoading} />
         </div>
       </div>
