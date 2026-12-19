@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation, useOutlet } from "react-router-dom";
 import { getNextRace } from "../api/client";
 import { fmtUTC } from "../lib/date";
 import StarIcon from "./StarIcon";
@@ -58,10 +58,59 @@ function useNextRace() {
   return race;
 }
 
+function navIndex(pathname) {
+  return NAV_ITEMS.findIndex((i) => (i.end ? pathname === i.to : pathname === i.to || pathname.startsWith(`${i.to}/`)));
+}
+
+// Slides the new page in from the side the tab sits on (right when moving to a later tab, left for an earlier one)
+// while the old page slides out the other way. Tabs outside the nav (print view) just swap.
+function PageTransition() {
+  const { pathname } = useLocation();
+  const outlet = useOutlet();
+  const lastOutlet = useRef(outlet);
+  const [state, setState] = useState({ path: pathname, prev: null, dir: 0, initial: true });
+
+  if (pathname !== state.path) {
+    const from = navIndex(state.path);
+    const to = navIndex(pathname);
+    const dir = from < 0 || to < 0 || from === to ? 0 : to > from ? 1 : -1;
+    setState({ path: pathname, prev: dir ? lastOutlet.current : null, dir, initial: false });
+  }
+
+  useEffect(() => {
+    lastOutlet.current = outlet;
+  });
+
+  useEffect(() => {
+    if (state.initial) return undefined;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (!state.prev) return undefined;
+    const t = setTimeout(() => setState((s) => ({ ...s, prev: null })), 520);
+    return () => clearTimeout(t);
+  }, [state.path, state.prev, state.initial]);
+
+  return (
+    <div className="page-stage">
+      {state.prev && (
+        <div key={`out-${state.path}`} className="page-pane pane-exit" style={{ "--dir": state.dir }} aria-hidden="true" inert>
+          {state.prev}
+        </div>
+      )}
+      <div
+        key={state.path}
+        className={`page-pane ${state.initial ? "pane-first" : state.dir ? "pane-enter" : ""}`}
+        style={{ "--dir": state.dir }}
+      >
+        {outlet}
+      </div>
+    </div>
+  );
+}
+
 export default function Layout() {
   const next = useNextRace();
   return (
-    <div className="min-h-svh flex flex-col">
+    <div className="min-h-svh flex flex-col overflow-x-clip">
       <header className="no-print sticky top-0 z-30 bg-gradient-to-r from-powder/[0.14] via-surface/80 to-usa-red/[0.22] backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 shrink-0">
@@ -104,7 +153,7 @@ export default function Layout() {
       </header>
 
       <main className="page flex-1 mx-auto w-full max-w-6xl px-4 py-6 pb-28 lg:pb-12">
-        <Outlet />
+        <PageTransition />
       </main>
 
       <nav className="no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-powder/25 bg-surface-2/85 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
