@@ -134,7 +134,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
     <div
       className={`card card-hover overflow-hidden border ${meta.border} ${meta.bg} p-4 pl-5 ${completed ? "opacity-55" : ""}`}
     >
-      <span className={`absolute inset-y-0 left-0 w-1 ${meta.dot}`} aria-hidden="true" />
+      <span className={`absolute inset-y-0 left-0 w-1.5 ${meta.dot}`} aria-hidden="true" />
       <div className="flex items-start gap-3">
         {!isRace && (
           <button
@@ -142,7 +142,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
             disabled={busy}
             aria-label={completed ? "Mark incomplete" : "Mark complete"}
             className={`mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all hover:scale-110 ${
-              completed ? "bg-powder border-powder text-raven shadow-glow-blue" : "border-gray-500 text-transparent hover:border-powder"
+              completed ? "bg-usa-red border-usa-red text-white shadow-glow-red" : "border-gray-500 text-transparent hover:border-usa-red"
             }`}
           >
             ✓

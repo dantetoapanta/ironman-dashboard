@@ -10,6 +10,8 @@ import WhoopWorkoutsWidget from "../components/WhoopWorkoutsWidget";
 import GarminActivitiesWidget from "../components/GarminActivitiesWidget";
 import WorkoutScheduleWidget from "../components/WorkoutScheduleWidget";
 import RaceCountdowns from "../components/RaceCountdowns";
+import WeeklyRings from "../components/WeeklyRings";
+import RecentRoutes from "../components/RecentRoutes";
 import { greeting } from "../lib/date";
 
 const ATHLETE_NAME = "Dante";
@@ -96,8 +98,10 @@ export default function Home() {
           <GarminActivitiesWidget />
         </div>
 
-        <div className="lg:col-span-2 lg:row-start-2">
-          <h2 className="section-title mb-3">Readiness Trends</h2>
+        <div className="lg:col-span-2 lg:row-start-2 space-y-4">
+          <WeeklyRings />
+          <RecentRoutes />
+          <h2 className="section-title">Readiness Trends</h2>
           <ReadinessCharts metrics={metrics} loading={metricsLoading} />
         </div>
       </div>

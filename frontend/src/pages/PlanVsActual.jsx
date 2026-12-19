@@ -3,6 +3,8 @@ import { getCompareWeek, getCompareWeeks } from "../api/client";
 import { fmtUTC, localTodayAsUTCDate } from "../lib/date";
 import { disciplineMeta } from "../lib/discipline";
 import { BikeSwimChart, KindLegend, WeeklyVolumeChart } from "../components/PlanCharts";
+import WeeklyRings from "../components/WeeklyRings";
+import ProgressChart from "../components/ProgressChart";
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const STATUS = {
@@ -58,7 +60,7 @@ export default function PlanVsActual() {
   );
   const actualByWeek = useMemo(() => Object.fromEntries(rows.filter((r) => r.actual && (r.complete || r.actual.count)).map((r) => [r.weekNumber, r.actual])), [rows]);
 
-  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading plan vs actual...</div>;
+  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading weekly recap...</div>;
   if (!rows.length) return <div className="text-gray-500 text-sm py-12 text-center">No active plan to compare.</div>;
 
   const completed = rows.filter((r) => r.complete);
@@ -70,11 +72,14 @@ export default function PlanVsActual() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Plan vs Actual</h1>
+        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Weekly Recap</h1>
         <p className="text-sm text-gray-400 mt-1">
           What the plan asked for next to what your Garmin recorded (Kickr rides arrive through Garmin; duplicate trainer-app rides are merged). Weeks still ahead show the plan only.
         </p>
       </div>
+
+      <WeeklyRings rows={rows} />
+      <ProgressChart rows={rows} />
 
       {completed.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">

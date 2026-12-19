@@ -54,6 +54,25 @@ router.get("/weeks", async (req, res) => {
   res.json(out);
 });
 
+// Calendar-week (Mon-Sun) totals for the last N weeks ending with the current one, independent of
+// any plan. Feeds the Weekly Recap progress chart.
+router.get("/history", async (req, res) => {
+  const n = Math.min(Math.max(Number(req.query.weeks) || 16, 1), 52);
+  const today = todayUTCMidnight();
+  const monday = new Date(today.getTime() - ((today.getUTCDay() + 6) % 7) * 86400000);
+  const first = new Date(monday.getTime() - (n - 1) * 7 * 86400000);
+  const last = new Date(monday.getTime() + 6 * 86400000);
+  const all = await activitiesBetween(first, last);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const start = new Date(first.getTime() + i * 7 * 86400000);
+    const end = new Date(start.getTime() + 6 * 86400000);
+    const acts = all.filter((a) => localDay(a) >= iso(start) && localDay(a) <= iso(end));
+    out.push({ startDate: iso(start), endDate: iso(end), current: i === n - 1, actual: summarize(acts) });
+  }
+  res.json(out);
+});
+
 // Day-by-day for one week: each planned session next to what was recorded that day.
 router.get("/week/:weekNumber", async (req, res) => {
   const plan = await resolvePlan(req.query.plan);

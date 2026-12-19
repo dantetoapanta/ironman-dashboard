@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
@@ -18,7 +18,8 @@ function App() {
           <Route index element={<Home />} />
           <Route path="today" element={<Dashboard />} />
           <Route path="timeline" element={<Timeline />} />
-          <Route path="plan-vs-actual" element={<PlanVsActual />} />
+          <Route path="weekly-recap" element={<PlanVsActual />} />
+          <Route path="plan-vs-actual" element={<Navigate to="/weekly-recap" replace />} />
           <Route path="fitness" element={<FitnessTests />} />
           <Route path="race-day" element={<RaceDay />} />
           <Route path="templates" element={<Templates />} />

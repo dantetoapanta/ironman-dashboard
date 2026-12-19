@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { to: "/", label: "Home", icon: "home", end: true },
   { to: "/today", label: "Today", icon: "today" },
   { to: "/timeline", label: "Timeline", icon: "timeline" },
-  { to: "/plan-vs-actual", label: "Plan vs Actual", icon: "compare" },
+  { to: "/weekly-recap", label: "Weekly Recap", icon: "compare" },
   { to: "/fitness", label: "Fitness", icon: "fitness" },
   { to: "/race-day", label: "Race Day", icon: "race" },
   { to: "/templates", label: "Templates", icon: "templates" },
@@ -62,7 +62,7 @@ export default function Layout() {
   const next = useNextRace();
   return (
     <div className="min-h-svh flex flex-col">
-      <header className="no-print sticky top-0 z-30 bg-gradient-to-b from-powder/[0.12] to-surface/80 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 bg-gradient-to-r from-powder/[0.14] via-surface/80 to-usa-red/[0.22] backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 shrink-0">
             <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-usa-red to-[#c4271a] ring-1 ring-white/20 shadow-glow-red">
@@ -111,7 +111,7 @@ export default function Layout() {
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavClass}>
             <Icon name={item.icon} />
-            <span>{item.label.replace("Plan vs Actual", "Plan")}</span>
+            <span>{item.label.replace("Weekly Recap", "Recap")}</span>
           </NavLink>
         ))}
       </nav>

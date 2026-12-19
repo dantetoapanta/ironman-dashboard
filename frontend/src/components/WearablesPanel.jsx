@@ -76,7 +76,7 @@ function WhoopCard({ status, onChange }) {
             <button
               onClick={handleSync}
               disabled={syncing}
-              className="bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
+              className="bg-usa-red text-white shadow-glow-red font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
             >
               {syncing ? "Syncing..." : "Sync Now"}
             </button>
@@ -90,7 +90,7 @@ function WhoopCard({ status, onChange }) {
       ) : (
         <a
           href="/api/integrations/whoop/connect"
-          className="mt-3 inline-block bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5"
+          className="mt-3 inline-block bg-usa-red text-white shadow-glow-red font-semibold text-xs rounded-lg px-3 py-1.5"
         >
           Connect Whoop
         </a>
@@ -145,7 +145,7 @@ function GarminCard({ status, onChange }) {
         <button
           onClick={handleSync}
           disabled={syncing}
-          className="bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
+          className="bg-usa-red text-white shadow-glow-red font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
         >
           {syncing ? "Syncing..." : "Sync Now"}
         </button>

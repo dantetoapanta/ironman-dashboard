@@ -12,6 +12,7 @@ export const getPlans = () => api.get("/plans").then((r) => r.data);
 export const getRaces = () => api.get("/races").then((r) => r.data);
 export const getNextRace = () => api.get("/races/next").then((r) => r.data);
 export const getCompareWeeks = (plan) => api.get("/compare/weeks", planParams(plan)).then((r) => r.data);
+export const getCompareHistory = (weeks) => api.get("/compare/history", { params: { weeks } }).then((r) => r.data);
 export const getCompareWeek = (weekNumber, plan) => api.get(`/compare/week/${weekNumber}`, planParams(plan)).then((r) => r.data);
 
 export const getTodaySessions = (date) => api.get("/sessions/today", { params: date ? { date } : {} }).then((r) => r.data);

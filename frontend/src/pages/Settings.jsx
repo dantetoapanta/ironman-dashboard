@@ -106,7 +106,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
       </div>
 
       {dirty && (
-        <button onClick={save} className="bg-usa-blue text-raven font-semibold text-sm rounded-lg px-4 py-1.5">
+        <button onClick={save} className="bg-usa-red text-white shadow-glow-red font-semibold text-sm rounded-lg px-4 py-1.5">
           Save Changes
         </button>
       )}
