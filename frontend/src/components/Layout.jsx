@@ -38,14 +38,14 @@ const NAV_ITEMS = [
 function navClass({ isActive }) {
   return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all duration-200 ${
     isActive
-      ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(179,212,242,0.25)] [&_svg]:text-usa-red"
-      : "text-gray-400 hover:text-white hover:bg-white/5"
+      ? "bg-powder text-raven font-semibold shadow-glow-blue [&_svg]:text-usa-red"
+      : "text-gray-300 hover:text-white hover:bg-powder/10"
   }`;
 }
 
 function mobileNavClass({ isActive }) {
   return `flex min-w-[54px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[9.5px] font-medium transition-colors ${
-    isActive ? "text-white bg-white/10 [&_svg]:text-usa-red" : "text-gray-500"
+    isActive ? "text-raven bg-powder font-semibold [&_svg]:text-usa-red" : "text-gray-400"
   }`;
 }
 
@@ -62,18 +62,18 @@ export default function Layout() {
   const next = useNextRace();
   return (
     <div className="min-h-svh flex flex-col">
-      <header className="no-print sticky top-0 z-30 bg-surface/70 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-30 bg-gradient-to-b from-powder/[0.12] to-surface/80 backdrop-blur-xl">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 shrink-0">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-white/15 to-white/[0.03] ring-1 ring-powder/30 shadow-glow-blue">
-              <StarIcon className="h-4 w-4 text-powder" />
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-usa-red to-[#c4271a] ring-1 ring-white/20 shadow-glow-red">
+              <StarIcon className="h-4 w-4 text-white" />
             </div>
             <div className="whitespace-nowrap leading-tight">
               {next ? (
                 <>
                   <div className="display text-[15px] font-semibold text-white">
                     {next.name}
-                    <span className="ml-2 rounded-full bg-usa-red/15 px-2 py-0.5 text-[11px] font-semibold text-usa-red align-middle">
+                    <span className="ml-2 rounded-full bg-usa-red px-2 py-0.5 text-[11px] font-semibold text-white align-middle">
                       {next.daysUntil === 0 ? "TODAY" : `${next.daysUntil} days`}
                     </span>
                   </div>
@@ -91,7 +91,7 @@ export default function Layout() {
               )}
             </div>
           </div>
-          <nav className="hidden lg:flex items-center gap-0.5 rounded-full border border-white/[0.07] bg-white/[0.03] p-1">
+          <nav className="hidden lg:flex items-center gap-0.5 rounded-full border border-powder/25 bg-powder/[0.07] p-1">
             {NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navClass}>
                 <Icon name={item.icon} className="h-4 w-4" />
@@ -107,7 +107,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <nav className="no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-white/10 bg-surface-2/80 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+      <nav className="no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-powder/25 bg-surface-2/85 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
         {NAV_ITEMS.map((item) => (
           <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavClass}>
             <Icon name={item.icon} />

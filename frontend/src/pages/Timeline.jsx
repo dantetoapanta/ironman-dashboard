@@ -52,7 +52,7 @@ export default function Timeline() {
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h1 className="display text-2xl sm:text-3xl font-semibold text-white">{totalWeeks}-Week Plan Timeline</h1>
+          <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">{totalWeeks}-Week Plan Timeline</h1>
           <p className="text-sm text-gray-400 mt-1">
             {plan?.name || "Training plan"}
             {startDate && ` · ${fmtUTC(startDate, { month: "short", day: "numeric", year: "numeric" })} → ${fmtUTC(endDate, { month: "short", day: "numeric", year: "numeric" })}`}

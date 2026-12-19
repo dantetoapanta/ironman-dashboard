@@ -106,7 +106,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
       </div>
 
       {dirty && (
-        <button onClick={save} className="bg-usa-blue text-white font-semibold text-sm rounded-lg px-4 py-1.5">
+        <button onClick={save} className="bg-usa-blue text-raven font-semibold text-sm rounded-lg px-4 py-1.5">
           Save Changes
         </button>
       )}
@@ -138,7 +138,7 @@ export default function Settings() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Schedule Profiles</h1>
+        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Schedule Profiles</h1>
         <p className="text-sm text-gray-400 mt-1">
           The app auto-detects School Year vs. Summer/Break based on today's date and each profile's date range. Update these each semester.
         </p>

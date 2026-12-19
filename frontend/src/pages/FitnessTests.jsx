@@ -65,7 +65,7 @@ export default function FitnessTests() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Fitness Test Tracker</h1>
+        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Fitness Test Tracker</h1>
         <p className="text-sm text-gray-400 mt-1">Log FTP tests, swim time trials, and run time trials to track fitness across the block.</p>
       </div>
 
@@ -101,7 +101,7 @@ export default function FitnessTests() {
           onChange={(e) => setForm({ ...form, notes: e.target.value })}
           className="col-span-2 sm:col-span-1 bg-surface-3 border border-border rounded-lg px-2 py-1.5 text-sm text-white"
         />
-        <button type="submit" className="bg-usa-blue text-white font-semibold text-sm rounded-lg px-3 py-1.5 hover:brightness-110">
+        <button type="submit" className="bg-usa-blue text-raven font-semibold text-sm rounded-lg px-3 py-1.5 hover:brightness-110">
           Log Test
         </button>
       </form>

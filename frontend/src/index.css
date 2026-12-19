@@ -25,6 +25,13 @@
   --color-usa-blue: #b3d4f2;
   --color-usa-white: #f1f6fc;
 
+  /* Blue-tinted neutrals so even "grey" text and lines read as powder blue. */
+  --color-gray-200: #dbe6f3;
+  --color-gray-300: #c3d3e6;
+  --color-gray-400: #9db3cc;
+  --color-gray-500: #7089a6;
+  --color-gray-600: #4d6280;
+
   --color-surface: #0a0b0f;
   --color-surface-2: #12141a;
   --color-surface-3: #1b1e27;
@@ -72,9 +79,10 @@ body::before {
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(1000px 560px at 10% -10%, rgb(179 212 242 / 0.13), transparent 62%),
-    radial-gradient(700px 420px at 98% -8%, rgb(255 68 51 / 0.10), transparent 62%),
-    radial-gradient(800px 500px at 50% 115%, rgb(179 212 242 / 0.05), transparent 60%);
+    radial-gradient(1100px 620px at 8% -12%, rgb(179 212 242 / 0.26), transparent 62%),
+    radial-gradient(800px 480px at 100% -6%, rgb(255 68 51 / 0.22), transparent 62%),
+    radial-gradient(900px 560px at 85% 110%, rgb(179 212 242 / 0.12), transparent 60%),
+    radial-gradient(700px 420px at 0% 100%, rgb(255 68 51 / 0.08), transparent 60%);
 }
 
 body::after {
@@ -121,9 +129,9 @@ body::after {
 .card {
   position: relative;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018)),
-    rgb(18 20 26 / 0.7);
-  border: 1px solid rgb(179 212 242 / 0.12);
+    linear-gradient(180deg, rgb(179 212 242 / 0.09), rgb(179 212 242 / 0.02)),
+    rgb(14 18 26 / 0.72);
+  border: 1px solid rgb(179 212 242 / 0.2);
   border-radius: 1.15rem;
   box-shadow: var(--shadow-card);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -131,15 +139,26 @@ body::after {
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Top sheen: a powder-blue hairline across the top edge of every card. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 1.2rem auto 1.2rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(179 212 242 / 0.7), transparent);
+  pointer-events: none;
+}
+
 .card-hover:hover {
-  border-color: rgb(179 212 242 / 0.32);
+  border-color: rgb(255 68 51 / 0.55);
+  box-shadow: var(--shadow-card), 0 0 28px -8px rgb(255 68 51 / 0.4);
   transform: translateY(-2px);
 }
 
 /* Softer inset panel for things nested inside a card. */
 .inset {
-  background: rgb(255 255 255 / 0.035);
-  border: 1px solid rgb(148 163 184 / 0.1);
+  background: rgb(179 212 242 / 0.06);
+  border: 1px solid rgb(179 212 242 / 0.14);
   border-radius: 0.8rem;
 }
 
@@ -161,11 +180,11 @@ body::after {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(148 163 184 / 0.85);
+  color: var(--color-powder);
 }
 
 .gradient-text {
-  background: linear-gradient(100deg, #ffffff 0%, #b3d4f2 70%, #8fbfe8 100%);
+  background: linear-gradient(100deg, #ffffff 0%, #b3d4f2 55%, #7fb6e6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -181,20 +200,20 @@ body::after {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #e6ebf7;
+  color: var(--color-powder);
 }
 
 .section-title::before {
   content: "";
-  width: 3px;
-  height: 0.95rem;
+  width: 4px;
+  height: 1.1rem;
   border-radius: 3px;
   background: linear-gradient(180deg, var(--color-poppy), var(--color-powder));
 }
 
 /* Powder → poppy → powder hairline. */
 .flag-line {
-  height: 1px;
+  height: 2px;
   background: linear-gradient(90deg, transparent, rgb(179 212 242 / 0.55), rgb(255 68 51 / 0.8) 50%, rgb(179 212 242 / 0.55), transparent);
 }
 

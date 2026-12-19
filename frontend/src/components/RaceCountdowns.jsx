@@ -63,15 +63,16 @@ export default function RaceCountdowns({ compact = false }) {
   return (
     <div className="space-y-3">
       {hero && (
-        <div className="card relative overflow-hidden p-5 sm:p-7">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-usa-red/15 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 -bottom-32 h-72 w-72 rounded-full bg-powder/10 blur-3xl" />
+        <div className="card relative overflow-hidden border-powder/30 bg-gradient-to-br from-powder/[0.34] via-powder/[0.04] to-usa-red/[0.28] p-5 sm:p-7">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-usa-red via-white to-powder" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-usa-red/30 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 -bottom-32 h-80 w-80 rounded-full bg-powder/25 blur-3xl" />
           <div className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div className="min-w-0">
               <div className="eyebrow !text-usa-red">
                 Next up · {prep(hero) ? "Prep race" : "A race"} · {fmtUTC(hero.date, { month: "short", day: "numeric", year: "numeric" })}
               </div>
-              <h2 className="display mt-2 text-3xl sm:text-4xl font-semibold text-white leading-tight">{hero.name}</h2>
+              <h2 className="display mt-2 text-3xl sm:text-5xl font-semibold text-white leading-tight">{hero.name}</h2>
               <div className="mt-1 text-sm text-gray-400">{hero.location}</div>
               <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
                 <Goal goals={hero.goals} recommended={hero.recommended} pill />
@@ -85,7 +86,7 @@ export default function RaceCountdowns({ compact = false }) {
             </div>
             <div className="text-right">
               <div className="num text-7xl sm:text-8xl font-semibold leading-none gradient-text">{hero.daysUntil}</div>
-              <div className="eyebrow mt-2">days to go</div>
+              <div className="eyebrow mt-2 !text-usa-red">days to go</div>
             </div>
           </div>
         </div>
@@ -95,15 +96,15 @@ export default function RaceCountdowns({ compact = false }) {
         {rest.map((r) => {
           const done = r.daysUntil < 0;
           return (
-            <div key={r.key} className={`card card-hover p-4 ${done ? "opacity-60" : ""}`}>
+            <div key={r.key} className={`card card-hover p-4 ${prep(r) ? "" : "border-usa-red/35 bg-gradient-to-br from-usa-red/[0.10] to-transparent"} ${done ? "opacity-60" : ""}`}>
               <div className="flex items-start justify-between gap-2">
-                <div className="eyebrow !text-[10px]">
+                <div className={`eyebrow !text-[10px] ${prep(r) ? "" : "!text-usa-red"}`}>
                   {prep(r) ? "Prep" : "A race"} · {fmtUTC(r.date, { month: "short", day: "numeric" })}
                 </div>
                 {done ? (
                   <span className="rounded-full bg-powder/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-powder">DONE</span>
                 ) : (
-                  <div className="num text-2xl font-semibold leading-none text-white">
+                  <div className={`num text-3xl font-semibold leading-none ${prep(r) ? "text-powder" : "text-usa-red"}`}>
                     {r.daysUntil}
                     <span className="ml-1 text-[10px] font-medium text-gray-500">days</span>
                   </div>

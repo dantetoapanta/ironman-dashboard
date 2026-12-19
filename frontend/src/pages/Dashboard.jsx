@@ -102,7 +102,7 @@ export default function Dashboard() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="display text-2xl sm:text-3xl font-semibold text-white">
+          <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">
             {greeting(ATHLETE_NAME)}
             <span className="text-usa-red">.</span>
           </h1>

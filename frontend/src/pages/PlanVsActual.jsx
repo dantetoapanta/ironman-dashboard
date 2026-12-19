@@ -70,7 +70,7 @@ export default function PlanVsActual() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Plan vs Actual</h1>
+        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Plan vs Actual</h1>
         <p className="text-sm text-gray-400 mt-1">
           What the plan asked for next to what your Garmin recorded (Kickr rides arrive through Garmin; duplicate trainer-app rides are merged). Weeks still ahead show the plan only.
         </p>

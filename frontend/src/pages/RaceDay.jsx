@@ -120,7 +120,7 @@ function RaceProfileCard({ profile, onSave }) {
               onChange={(e) => setForm({ ...form, courseNotes: e.target.value })}
             />
           </div>
-          <button onClick={save} className="bg-usa-blue text-white font-semibold text-sm rounded-lg px-4 py-1.5">
+          <button onClick={save} className="bg-usa-blue text-raven font-semibold text-sm rounded-lg px-4 py-1.5">
             Save
           </button>
         </div>
@@ -204,7 +204,7 @@ function GearChecklist({ items, onToggle, onAdd, onDelete }) {
           placeholder="Add item..."
           className="flex-1 bg-surface-3 border border-border rounded-lg px-2 py-1.5 text-xs text-white"
         />
-        <button className="bg-usa-blue text-white font-semibold text-xs rounded-lg px-3 py-1.5">Add</button>
+        <button className="bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5">Add</button>
       </form>
     </div>
   );
@@ -250,7 +250,7 @@ export default function RaceDay() {
 
   return (
     <div className="space-y-5">
-      <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Race Day</h1>
+      <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Race Day</h1>
       <RaceCountdowns />
       {profile && <RaceProfileCard profile={profile} onSave={setProfile} />}
       <div className="grid gap-5 md:grid-cols-2">

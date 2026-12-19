@@ -39,7 +39,7 @@ export default function Templates() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="display text-2xl sm:text-3xl font-semibold text-white">Phase Template Library</h1>
+        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Phase Template Library</h1>
         <p className="text-sm text-gray-400 mt-1">Reference view of the standard weekly structure for each phase of the block.</p>
       </div>
 

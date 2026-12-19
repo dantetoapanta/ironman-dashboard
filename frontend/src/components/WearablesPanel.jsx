@@ -62,7 +62,7 @@ function WhoopCard({ status, onChange }) {
       <div className="flex items-center justify-between">
         <h3 className="display font-semibold text-white text-sm">Whoop</h3>
         {status.connected ? (
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-white rounded-full px-2 py-0.5">Connected</span>
+          <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
         ) : (
           <span className="text-[10px] font-bold uppercase tracking-wider bg-surface-3 text-gray-400 rounded-full px-2 py-0.5">Not Connected</span>
         )}
@@ -76,7 +76,7 @@ function WhoopCard({ status, onChange }) {
             <button
               onClick={handleSync}
               disabled={syncing}
-              className="bg-usa-blue text-white font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
+              className="bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
             >
               {syncing ? "Syncing..." : "Sync Now"}
             </button>
@@ -90,7 +90,7 @@ function WhoopCard({ status, onChange }) {
       ) : (
         <a
           href="/api/integrations/whoop/connect"
-          className="mt-3 inline-block bg-usa-blue text-white font-semibold text-xs rounded-lg px-3 py-1.5"
+          className="mt-3 inline-block bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5"
         >
           Connect Whoop
         </a>
@@ -136,7 +136,7 @@ function GarminCard({ status, onChange }) {
     <div className="card p-4">
       <div className="flex items-center justify-between">
         <h3 className="display font-semibold text-white text-sm">Garmin</h3>
-        <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-white rounded-full px-2 py-0.5">Connected</span>
+        <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
       </div>
       <p className="text-xs text-gray-500 mt-1">
         {status.lastSyncedAt ? `Last synced ${fmtSynced(status.lastSyncedAt)}` : "Never synced"}
@@ -145,7 +145,7 @@ function GarminCard({ status, onChange }) {
         <button
           onClick={handleSync}
           disabled={syncing}
-          className="bg-usa-blue text-white font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
+          className="bg-usa-blue text-raven font-semibold text-xs rounded-lg px-3 py-1.5 disabled:opacity-50"
         >
           {syncing ? "Syncing..." : "Sync Now"}
         </button>
