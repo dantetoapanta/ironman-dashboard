@@ -16,7 +16,7 @@ function Goal({ goals, recommended, pill = false }) {
     );
   }
   return (
-    <div className="mt-2 text-[11px] text-gray-400">
+    <div className="mt-2 text-xs text-gray-400">
       {a && <span>Goal <span className="font-semibold text-white">{a}</span></span>}
       {a && rec && a !== rec && <span> · data says <span className="font-semibold text-powder">{rec}</span></span>}
     </div>
@@ -101,29 +101,29 @@ export default function RaceCountdowns({ compact = false }) {
           return (
             <div key={r.key} className={`card card-hover min-w-[74%] snap-start p-4 sm:min-w-0 ${done ? "order-last sm:order-none" : ""} ${prep(r) ? "" : "border-usa-red/35 bg-gradient-to-br from-usa-red/[0.10] to-transparent"} ${done ? "opacity-60" : ""}`}>
               <div className="flex items-start justify-between gap-2">
-                <div className={`eyebrow !text-[10px] ${prep(r) ? "" : "!text-usa-red"}`}>
+                <div className={`eyebrow !text-[11px] ${prep(r) ? "" : "!text-usa-red"}`}>
                   {prep(r) ? "Prep" : "A race"} · {fmtUTC(r.date, { month: "short", day: "numeric" })}
                 </div>
                 {done ? (
-                  <span className="rounded-full bg-powder/15 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-powder">DONE</span>
+                  <span className="rounded-full bg-powder/15 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-powder">DONE</span>
                 ) : (
                   <div className={`num text-3xl font-semibold leading-none ${prep(r) ? "text-powder" : "text-usa-red"}`}>
                     {r.daysUntil}
-                    <span className="ml-1 text-[10px] font-medium text-gray-500">days</span>
+                    <span className="ml-1 text-xs font-medium text-gray-500">days</span>
                   </div>
                 )}
               </div>
               <div className="display mt-3 text-[15px] font-semibold leading-snug text-white">{r.name}</div>
               <div className="text-xs text-gray-500">{r.location}</div>
               {done && r.result ? (
-                <div className="mt-2 text-[11px] text-gray-300">
+                <div className="mt-2 text-xs text-gray-300">
                   Swim {r.result.swim} · Bike {r.result.bike} · Run {r.result.run}
                 </div>
               ) : (
                 <Goal goals={r.goals} recommended={r.recommended} />
               )}
               {r.decisionInDays != null && r.decisionInDays >= 0 && (
-                <div className="mt-1.5 text-[11px] text-usa-red">Go/no-go in {r.decisionInDays} days ({fmtUTC(r.decisionDate, { month: "short", day: "numeric" })})</div>
+                <div className="mt-1.5 text-xs text-usa-red">Go/no-go in {r.decisionInDays} days ({fmtUTC(r.decisionDate, { month: "short", day: "numeric" })})</div>
               )}
             </div>
           );

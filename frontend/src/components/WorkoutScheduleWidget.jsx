@@ -26,7 +26,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
     <div className="card p-4">
       <div className="flex items-baseline justify-between mb-3">
         <h3 className="display font-semibold text-white text-sm">Today's Schedule</h3>
-        <span className="text-[10px] uppercase tracking-wider text-gray-500">{profile?.name || "No profile"}</span>
+        <span className="text-[11px] uppercase tracking-wider text-gray-500">{profile?.name || "No profile"}</span>
       </div>
 
       {timeline.length === 0 ? (
@@ -54,14 +54,14 @@ export default function WorkoutScheduleWidget({ sessions }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-medium text-white truncate">{item.session.title}</div>
-                  {item.tooLate && <div className="text-[10px] text-yellow-400">Runs later than usual today — plan accordingly.</div>}
+                  {item.tooLate && <div className="text-xs text-yellow-400">Runs later than usual today — plan accordingly.</div>}
                 </div>
               </div>
             );
           })}
         </div>
       )}
-      <p className="text-[10px] text-gray-600 mt-3">
+      <p className="text-xs text-gray-500 mt-3">
         Times come from your training plan, already fitted around your class blocks. Update your class schedule anytime in Settings.
       </p>
     </div>

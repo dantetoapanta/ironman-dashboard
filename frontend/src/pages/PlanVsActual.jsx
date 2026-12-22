@@ -23,12 +23,12 @@ function pct(actual, planned) {
 }
 
 function Cell({ planned, actual, unit, future }) {
-  if (future || actual == null) return <span className="text-gray-600">{planned ?? "—"}{planned != null && unit}</span>;
+  if (future || actual == null) return <span className="text-gray-500">{planned ?? "—"}{planned != null && unit}</span>;
   const p = pct(actual, planned);
   const color = p == null ? "text-gray-300" : p >= 90 ? "text-green-400" : p >= 70 ? "text-yellow-300" : "text-red-400";
   return (
     <span>
-      <span className={color}>{actual}{unit}</span> <span className="text-gray-600">/ {planned ?? "—"}{unit}</span>
+      <span className={color}>{actual}{unit}</span> <span className="text-gray-500">/ {planned ?? "—"}{unit}</span>
     </span>
   );
 }
@@ -93,7 +93,7 @@ export default function PlanVsActual() {
           ].map(([k, v]) => (
             <div key={k} className="card py-2">
               <div className="text-white font-bold">{v}</div>
-              <div className="text-[10px] uppercase text-gray-500">{k}</div>
+              <div className="text-[11px] uppercase text-gray-500">{k}</div>
             </div>
           ))}
         </div>
@@ -164,7 +164,7 @@ export default function PlanVsActual() {
                   ["Strength", r.planned.strength, r.actual?.lifts],
                 ].map(([label, planned, actual]) => (
                   <div key={label}>
-                    <div className="text-[11px] text-gray-400">{label}</div>
+                    <div className="text-xs text-gray-400">{label}</div>
                     <Cell planned={planned} actual={actual} unit="" future={future} />
                   </div>
                 ))}
@@ -182,16 +182,16 @@ export default function PlanVsActual() {
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {detail.days.map((d) => (
               <div key={d.date} className="card p-3">
-                <div className="text-[11px] text-gray-500 mb-1">{DAY[d.dayOfWeek]} {fmtUTC(d.date, { month: "short", day: "numeric" })}</div>
-                {d.rows.length === 0 && <div className="text-xs text-gray-600">Rest</div>}
+                <div className="text-xs text-gray-500 mb-1">{DAY[d.dayOfWeek]} {fmtUTC(d.date, { month: "short", day: "numeric" })}</div>
+                {d.rows.length === 0 && <div className="text-xs text-gray-500">Rest</div>}
                 {d.rows.map((row) => {
                   const meta = disciplineMeta(row.discipline);
                   const st = STATUS[row.status] || STATUS.upcoming;
                   return (
                     <div key={row.discipline} className="text-xs py-1 border-t border-border/50 first:border-t-0">
                       <div className="flex items-center justify-between">
-                        <span className={`font-bold uppercase text-[10px] ${meta.color}`}>{meta.label}</span>
-                        <span className={`text-[10px] font-semibold ${st.cls}`}>{st.label}</span>
+                        <span className={`font-bold uppercase text-[11px] ${meta.color}`}>{meta.label}</span>
+                        <span className={`text-xs font-semibold ${st.cls}`}>{st.label}</span>
                       </div>
                       {row.planned && <div className="text-gray-400">Plan: {row.planned.titles.join(" + ")} · {row.planned.minutes}min{row.planned.miles ? ` · ${row.planned.miles}mi` : ""}</div>}
                       {row.actual && (

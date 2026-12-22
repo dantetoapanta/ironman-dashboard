@@ -44,7 +44,7 @@ function navClass({ isActive }) {
 }
 
 function mobileNavClass({ isActive }) {
-  return `flex min-w-[58px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10.5px] font-medium transition-[color,background-color,transform] duration-150 active:scale-[0.95] ${
+  return `flex min-w-[58px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition-[color,background-color,transform] duration-150 active:scale-[0.95] ${
     isActive ? "text-raven bg-powder font-semibold [&_svg]:text-usa-red" : "text-gray-400"
   }`;
 }

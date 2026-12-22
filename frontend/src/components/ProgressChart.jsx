@@ -90,8 +90,8 @@ export default function ProgressChart({ rows }) {
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" vertical={false} />
-            <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={2} />
-            <YAxis stroke="#6b7280" fontSize={11} width={44} tickFormatter={(v) => (kind === "swim" ? `${Math.round(v / 1000)}k` : v)} />
+            <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} interval={2} />
+            <YAxis stroke="#8aa1bd" fontSize={11} width={44} tickFormatter={(v) => (kind === "swim" ? `${Math.round(v / 1000)}k` : v)} />
             <Tooltip contentStyle={TOOLTIP} formatter={(v, n) => [`${fmt(kind, v)} ${d.unit}`, n === "plan" ? "Plan (projected)" : "Actual"]} />
             <Line type="monotone" dataKey="plan" name="plan" stroke="#9db3cc" strokeWidth={2} strokeDasharray="5 5" dot={false} connectNulls />
             <Area type="monotone" dataKey="actual" name="actual" stroke={d.color} strokeWidth={2.5} fill={`url(#${gid})`} connectNulls={false} dot={false} />
@@ -105,7 +105,7 @@ export default function ProgressChart({ rows }) {
           <div className="h-24">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekly} margin={{ left: 0, right: 8 }}>
-                <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} />
+                <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} />
                 <Tooltip contentStyle={TOOLTIP} cursor={{ fill: "rgba(179,212,242,0.06)" }} formatter={(v) => [`${fmt(kind, v)} ${d.unit}`, "Actual"]} />
                 <Bar dataKey="actual" fill={d.color} radius={[4, 4, 0, 0]} />
               </BarChart>

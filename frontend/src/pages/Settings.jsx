@@ -42,7 +42,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
     <div className={`min-w-0 rounded-xl border p-4 space-y-3 ${isActive ? "border-usa-red bg-usa-red/5" : "border-border bg-surface-2"}`}>
       <div className="flex items-center justify-between">
         <h2 className="display font-semibold text-white">{form.name}</h2>
-        {isActive && <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-red text-white rounded-full px-2 py-0.5">Active Now</span>}
+        {isActive && <span className="text-[11px] font-bold uppercase tracking-wider bg-usa-red text-white rounded-full px-2 py-0.5">Active Now</span>}
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -86,7 +86,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
                 onChange={(e) => updateBlock(i, "start", e.target.value)}
                 className="bg-surface-3 border border-border rounded-lg px-1.5 py-1 text-xs text-white"
               />
-              <span className="text-gray-600 text-xs">–</span>
+              <span className="text-gray-500 text-xs">–</span>
               <input
                 type="time"
                 value={b.end}

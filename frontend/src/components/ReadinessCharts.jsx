@@ -11,14 +11,14 @@ function TrendChart({ title, data, dataKey, color, unit = "", domain }) {
         <ResponsiveContainer width="100%" height="88%">
           <LineChart data={points} margin={{ top: 5, right: 10, left: -10, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-            <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
-            <YAxis stroke="#6b7280" fontSize={11} domain={domain} unit={unit} />
+            <XAxis dataKey="date" stroke="#8aa1bd" fontSize={11} />
+            <YAxis stroke="#8aa1bd" fontSize={11} domain={domain} unit={unit} />
             <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} formatter={(v) => [`${v}${unit}`, title]} />
             <Line type="monotone" dataKey={dataKey} stroke={color} strokeWidth={2} dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
       ) : (
-        <div className="h-full flex items-center justify-center text-sm text-gray-600">Not enough synced data yet</div>
+        <div className="h-full flex items-center justify-center text-sm text-gray-500">Not enough synced data yet</div>
       )}
     </div>
   );

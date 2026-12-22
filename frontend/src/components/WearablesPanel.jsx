@@ -62,9 +62,9 @@ function WhoopCard({ status, onChange }) {
       <div className="flex items-center justify-between">
         <h3 className="display font-semibold text-white text-sm">Whoop</h3>
         {status.connected ? (
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
         ) : (
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-surface-3 text-gray-400 rounded-full px-2 py-0.5">Not Connected</span>
+          <span className="text-[11px] font-bold uppercase tracking-wider bg-surface-3 text-gray-400 rounded-full px-2 py-0.5">Not Connected</span>
         )}
       </div>
       {status.connected ? (
@@ -136,7 +136,7 @@ function GarminCard({ status, onChange }) {
     <div className="card p-4">
       <div className="flex items-center justify-between">
         <h3 className="display font-semibold text-white text-sm">Garmin</h3>
-        <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
+        <span className="text-[11px] font-bold uppercase tracking-wider bg-usa-blue text-raven rounded-full px-2 py-0.5">Connected</span>
       </div>
       <p className="text-xs text-gray-500 mt-1">
         {status.lastSyncedAt ? `Last synced ${fmtSynced(status.lastSyncedAt)}` : "Never synced"}
@@ -171,8 +171,8 @@ function RecoveryTrendChart({ metrics }) {
       <ResponsiveContainer width="100%" height="85%">
         <LineChart data={chartData}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-          <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
-          <YAxis stroke="#6b7280" fontSize={11} domain={[0, 100]} />
+          <XAxis dataKey="date" stroke="#8aa1bd" fontSize={11} />
+          <YAxis stroke="#8aa1bd" fontSize={11} domain={[0, 100]} />
           <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} />
           <Line type="monotone" dataKey="recovery" stroke="#b3d4f2" strokeWidth={2} dot={{ r: 4 }} />
         </LineChart>

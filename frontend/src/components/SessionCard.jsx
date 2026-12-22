@@ -150,7 +150,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
             onClick={toggle}
             disabled={busy}
             aria-label={completed ? "Mark incomplete" : "Mark complete"}
-            className={`tap mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all hover:scale-110 ${
+            className={`tap mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-xs font-bold transition-all hover:scale-110 ${
               completed ? "bg-usa-red border-usa-red text-white shadow-glow-red" : "border-gray-500 text-transparent hover:border-usa-red"
             }`}
           >
@@ -159,14 +159,14 @@ export default function SessionCard({ session, onChange, compact = false, readOn
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className={`eyebrow !text-[10px] ${meta.color}`}>{meta.label}</span>
+            <span className={`eyebrow !text-[11px] ${meta.color}`}>{meta.label}</span>
             {details?.window && (
-              <span className="text-[10px] text-gray-400">
+              <span className="text-xs text-gray-400">
                 {fmtClock(details.window.start)}-{fmtClock(details.window.end)}
               </span>
             )}
             {(session.durationMin || session.distanceMi) && (
-              <span className="text-[10px] text-gray-500">
+              <span className="text-xs text-gray-500">
                 {session.distanceMi ? `${session.distanceMi}mi` : ""}
                 {session.distanceMi && session.durationMin ? " · " : ""}
                 {session.durationMin ? `${session.durationMin}min` : ""}

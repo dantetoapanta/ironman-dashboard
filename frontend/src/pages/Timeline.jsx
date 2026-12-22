@@ -97,14 +97,14 @@ export default function Timeline() {
                 title={`${phase.name} · weeks ${phase.startWeek}-${phase.endWeek}`}
               >
                 <div className={`text-[10px] font-bold text-white truncate max-w-full ${narrow ? "max-sm:hidden" : ""}`}>{phase.name}</div>
-                <div className={`text-[9px] text-gray-400 ${narrow ? "max-sm:hidden" : ""}`}>Wk {phase.startWeek}-{phase.endWeek}</div>
+                <div className={`text-[10px] text-gray-400 ${narrow ? "max-sm:hidden" : ""}`}>Wk {phase.startWeek}-{phase.endWeek}</div>
               </div>
             );
           })}
         </div>
         {raceMarkers.map((r) => (
           <div key={r.key} className="absolute bottom-0 top-5 w-px bg-usa-red/80" style={{ left: `${r.pct}%` }} title={`${r.name} · ${fmtUTC(r.date, { month: "short", day: "numeric" })}`}>
-            <div className={`absolute -top-5 -translate-x-1/2 text-[9px] font-bold text-usa-red whitespace-nowrap ${r.priority === "A" ? "" : "max-sm:hidden"}`}>{r.name.replace("IRONMAN ", "IM ").replace("Publix ", "").replace(" Marathon", " Mar").replace(" Half Marathon", " Half")}</div>
+            <div className={`absolute -top-5 -translate-x-1/2 text-[10px] font-bold text-usa-red whitespace-nowrap ${r.priority === "A" ? "" : "max-sm:hidden"}`}>{r.name.replace("IRONMAN ", "IM ").replace("Publix ", "").replace(" Marathon", " Mar").replace(" Half Marathon", " Half")}</div>
           </div>
         ))}
         {todayPct != null && (
@@ -132,7 +132,7 @@ export default function Timeline() {
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: phaseColor(phase) }} />
               <h2 className="display font-semibold text-white text-sm">{phase.name}</h2>
-              <span className="text-[11px] text-gray-500 ml-auto">Weeks {phase.startWeek}-{phase.endWeek}</span>
+              <span className="text-xs text-gray-500 ml-auto">Weeks {phase.startWeek}-{phase.endWeek}</span>
             </div>
             <p className="text-xs text-gray-400 mt-2 leading-relaxed">{phase.description}</p>
           </div>
@@ -152,7 +152,7 @@ export default function Timeline() {
           )}
         </div>
         {provisionalFrom && (
-          <p className="text-[11px] text-yellow-300/90 mb-2">Weeks {provisionalFrom}+ are provisional: the fall 2027 class schedule and the Jacksonville result will reshape them.</p>
+          <p className="text-xs text-yellow-300/90 mb-2">Weeks {provisionalFrom}+ are provisional: the fall 2027 class schedule and the Jacksonville result will reshape them.</p>
         )}
         <ScrollTable>
           <table className="sticky-first w-full text-xs border-collapse min-w-[700px]">
@@ -175,7 +175,7 @@ export default function Timeline() {
                 return (
                   <tr key={w.id} id={isToday ? "current-week-row" : undefined} className={`border-b border-border/50 ${isToday ? "bg-surface-3" : ""}`}>
                     <td className="py-1.5 pr-3 text-white font-medium">{w.weekNumber}</td>
-                    <td className="py-1.5 pr-3 text-gray-400">{w.phaseName}{w.kind ? <span className="text-gray-600"> · {w.kind}</span> : null}</td>
+                    <td className="py-1.5 pr-3 text-gray-400">{w.phaseName}{w.kind ? <span className="text-gray-500"> · {w.kind}</span> : null}</td>
                     <td className="py-1.5 pr-3 text-gray-300">{w.runMileage}</td>
                     {has2027Columns && <td className="py-1.5 pr-3 text-gray-300">{w.longRunMi ?? ""}</td>}
                     <td className="py-1.5 pr-3 text-gray-300">{w.bikeMileage}</td>

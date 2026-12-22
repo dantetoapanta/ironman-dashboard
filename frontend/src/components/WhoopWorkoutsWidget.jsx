@@ -37,7 +37,7 @@ export default function WhoopWorkoutsWidget() {
               <SportBadge sport={w.sportName} />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-medium text-white">{sportLabel(w.sportName)}</div>
-                <div className="text-[11px] text-gray-500">
+                <div className="text-xs text-gray-500">
                   {new Date(w.start).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · {w.durationMin}min
                   {w.avgHr != null ? ` · ${Math.round(w.avgHr)} avg HR` : ""}
                   {w.kilojoule != null ? ` · ${Math.round(w.kilojoule * 0.239)} cal` : ""}
@@ -46,7 +46,7 @@ export default function WhoopWorkoutsWidget() {
               {w.strain != null && (
                 <div className="text-right shrink-0">
                   <div className="text-sm font-bold text-usa-blue">{Math.round(w.strain * 10) / 10}</div>
-                  <div className="text-[10px] text-gray-500">strain</div>
+                  <div className="text-xs text-gray-500">strain</div>
                 </div>
               )}
             </div>

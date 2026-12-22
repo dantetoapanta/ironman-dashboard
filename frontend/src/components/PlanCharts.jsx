@@ -10,7 +10,7 @@ function Card({ title, subtitle, children, height = "h-72" }) {
     <div className={`card p-4 ${height} flex flex-col`}>
       <div className="mb-2">
         <h3 className="display font-semibold text-white text-sm">{title}</h3>
-        {subtitle && <p className="text-[11px] text-gray-500">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-gray-500">{subtitle}</p>}
       </div>
       <div className="flex-1 min-h-0">{children}</div>
     </div>
@@ -19,7 +19,7 @@ function Card({ title, subtitle, children, height = "h-72" }) {
 
 export function KindLegend() {
   return (
-    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-gray-400">
+    <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-gray-400">
       {Object.entries(WEEK_KIND_COLORS).map(([k, c]) => (
         <span key={k} className="flex items-center gap-1">
           <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: c }} />
@@ -48,8 +48,8 @@ export function WeeklyVolumeChart({ weeks, actualByWeek, races = [] }) {
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-          <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
-          <YAxis stroke="#6b7280" fontSize={11} unit=" mi" />
+          <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} interval={3} />
+          <YAxis stroke="#8aa1bd" fontSize={11} unit=" mi" />
           <Tooltip contentStyle={TOOLTIP} labelFormatter={(_, p) => (p?.[0] ? `${p[0].payload.wk} · ${p[0].payload.date} · ${p[0].payload.kind}` : "")} />
           <Bar dataKey="planned" name="Planned" radius={[2, 2, 0, 0]}>
             {data.map((d) => <Cell key={d.wk} fill={weekColor(d.kind)} />)}
@@ -76,9 +76,9 @@ export function BikeSwimChart({ weeks, actualByWeek }) {
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 5, right: 0, left: -15, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-          <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
-          <YAxis yAxisId="l" stroke="#6b7280" fontSize={11} unit="h" />
-          <YAxis yAxisId="r" orientation="right" stroke="#6b7280" fontSize={11} unit="k" />
+          <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} interval={3} />
+          <YAxis yAxisId="l" stroke="#8aa1bd" fontSize={11} unit="h" />
+          <YAxis yAxisId="r" orientation="right" stroke="#8aa1bd" fontSize={11} unit="k" />
           <Tooltip contentStyle={TOOLTIP} />
           <Legend wrapperStyle={{ fontSize: 11 }} />
           <Bar yAxisId="l" dataKey="bikeH" name="Bike h (plan)" fill="#b3d4f2" radius={[2, 2, 0, 0]} />
@@ -98,8 +98,8 @@ export function HoursChart({ weeks }) {
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-          <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} interval={3} />
-          <YAxis stroke="#6b7280" fontSize={11} unit="h" />
+          <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} interval={3} />
+          <YAxis stroke="#8aa1bd" fontSize={11} unit="h" />
           <Tooltip contentStyle={TOOLTIP} />
           <ReferenceLine y={20} stroke="#ff4433" strokeDasharray="4 4" />
           <Bar dataKey="hours" name="Hours" radius={[2, 2, 0, 0]}>
@@ -125,7 +125,7 @@ export function TaperView({ weeks }) {
   return (
     <div>
       <h2 className="display text-sm font-semibold text-white mb-2">Taper views</h2>
-      <p className="text-[11px] text-gray-500 mb-2">Weekly hours as a % of the highest week in the build before each race. The race week itself includes the race.</p>
+      <p className="text-xs text-gray-500 mb-2">Weekly hours as a % of the highest week in the build before each race. The race week itself includes the race.</p>
       <div className="grid gap-4 md:grid-cols-3">
         {panels.map((t) => {
           const slice = [];
@@ -142,8 +142,8 @@ export function TaperView({ weeks }) {
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={data} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-                  <XAxis dataKey="wk" stroke="#6b7280" fontSize={10} />
-                  <YAxis stroke="#6b7280" fontSize={10} unit="%" domain={[0, 110]} />
+                  <XAxis dataKey="wk" stroke="#8aa1bd" fontSize={11} />
+                  <YAxis stroke="#8aa1bd" fontSize={11} unit="%" domain={[0, 110]} />
                   <Tooltip contentStyle={TOOLTIP} />
                   <Bar dataKey="pct" name="Hours % of peak" radius={[2, 2, 0, 0]}>
                     {data.map((d) => <Cell key={d.wk} fill={weekColor(d.kind)} />)}

@@ -19,7 +19,7 @@ export default function WeatherBoard({ weather, loading }) {
     <div className="card p-4 space-y-3">
       <div className="flex items-baseline justify-between">
         <h2 className="display font-semibold text-white text-sm">{weather.location}</h2>
-        <span className="text-[10px] uppercase tracking-wider text-gray-500">{weather.reason}</span>
+        <span className="text-[11px] uppercase tracking-wider text-gray-500">{weather.reason}</span>
       </div>
 
       <div className="flex items-center gap-3">
@@ -39,10 +39,10 @@ export default function WeatherBoard({ weather, loading }) {
           const lo = weather.daily.temperature_2m_min[i];
           return (
             <div key={dateStr} className="text-center">
-              <div className="text-[10px] text-gray-500 uppercase">{i === 0 ? "Today" : DAY_ABBR[d.getDay()]}</div>
+              <div className="text-[11px] text-gray-500 uppercase">{i === 0 ? "Today" : DAY_ABBR[d.getDay()]}</div>
               <div className="text-base">{weatherIcon(weather.daily.weather_code[i])}</div>
-              <div className="text-[11px] text-white font-medium">{Math.round(hi)}°</div>
-              <div className="text-[10px] text-gray-500">{Math.round(lo)}°</div>
+              <div className="text-xs text-white font-medium">{Math.round(hi)}°</div>
+              <div className="text-xs text-gray-500">{Math.round(lo)}°</div>
             </div>
           );
         })}

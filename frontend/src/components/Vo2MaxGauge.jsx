@@ -57,8 +57,8 @@ function GaugeTrack({ children, label }) {
   return (
     <svg viewBox="0 0 220 136" className="mx-auto mt-3 block w-full max-w-[260px]" role="img" aria-label={label}>
       <path d={gArc(G.max)} fill="none" stroke={TRACK} strokeWidth="14" strokeLinecap="round" />
-      <text x={G.cx - G.r} y="130" textAnchor="middle" fontSize="10" fill="#6b7280">{G.min}</text>
-      <text x={G.cx + G.r} y="130" textAnchor="middle" fontSize="10" fill="#6b7280">{G.max}</text>
+      <text x={G.cx - G.r} y="130" textAnchor="middle" fontSize="11" fill="#8aa1bd">{G.min}</text>
+      <text x={G.cx + G.r} y="130" textAnchor="middle" fontSize="11" fill="#8aa1bd">{G.max}</text>
       {children}
     </svg>
   );
@@ -82,7 +82,7 @@ function Percentile({ value }) {
           <span className="text-2xl font-bold tabular-nums text-white">{headline}</span>
           <span className="text-xs text-gray-400">percentile</span>
         </div>
-        <span className="text-[10px] uppercase tracking-wide text-gray-500">vs {NORM_LABEL}</span>
+        <span className="text-[11px] uppercase tracking-wide text-gray-500">vs {NORM_LABEL}</span>
       </div>
       <div
         className="relative mt-2 h-2 rounded-full"
@@ -96,13 +96,13 @@ function Percentile({ value }) {
           style={{ left: `${pct.p}%`, background: WHITE, borderColor: CARD_BG }}
         />
       </div>
-      <div className="mt-1 flex justify-between text-[10px] text-gray-500" aria-hidden="true">
+      <div className="mt-1 flex justify-between text-xs text-gray-500" aria-hidden="true">
         <span>0</span>
         <span>50th</span>
         <span>100</span>
       </div>
       <p className="mt-2 text-xs text-gray-400">{detail}</p>
-      <details className="mt-1 text-[11px] text-gray-500">
+      <details className="mt-1 text-xs text-gray-500">
         <summary className={`cursor-pointer select-none rounded hover:text-gray-300 ${focusRing}`}>About this comparison</summary>
         <p className="mt-1 leading-snug">
           Percentiles come from the FRIEND Registry (2022): lab-tested treadmill VO2 max in healthy US adults. It is not a worldwide
@@ -123,7 +123,7 @@ function DataDetails({ pts, bestT }) {
       <div className="mt-2 max-h-40 overflow-y-auto">
         <table className="w-full text-left">
           <caption className="sr-only">VO2 max readings in ml/kg/min, newest first</caption>
-          <thead className="sticky top-0 bg-surface-2 text-[10px] uppercase tracking-wide text-gray-500">
+          <thead className="sticky top-0 bg-surface-2 text-[11px] uppercase tracking-wide text-gray-500">
             <tr>
               <th scope="col" className="py-1 pr-2 font-medium">Date</th>
               <th scope="col" className="py-1 pr-2 font-medium">VO2 max</th>
@@ -156,7 +156,7 @@ export function Vo2Gauge({ readings }) {
         <Label />
         <GaugeTrack label="Empty VO2 max gauge, no readings yet">
           <text x={G.cx} y="100" textAnchor="middle" fontSize="40" fontWeight="700" fill="#4b5563">–</text>
-          <text x={G.cx} y="118" textAnchor="middle" fontSize="10" fill="#6b7280">ml/kg/min</text>
+          <text x={G.cx} y="118" textAnchor="middle" fontSize="11" fill="#8aa1bd">ml/kg/min</text>
         </GaugeTrack>
         <p className="mt-2 text-center text-sm text-gray-500">{EMPTY_MESSAGE}</p>
       </div>
@@ -196,7 +196,7 @@ export function Vo2Gauge({ readings }) {
       <div className="flex items-start justify-between gap-3">
         <Label />
         {s.isBest && s.n > 1 && (
-          <span className="rounded-full border border-red-500/40 bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-300">
+          <span className="rounded-full border border-red-500/40 bg-red-500/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-red-300">
             ★ Personal best
           </span>
         )}
@@ -208,7 +208,7 @@ export function Vo2Gauge({ readings }) {
         ))}
         <path d={gArc(s.latest.value)} fill="none" stroke={BLUE} strokeWidth="14" strokeLinecap="round" />
         <text x={G.cx} y="100" textAnchor="middle" fontSize="40" fontWeight="700" fill={WHITE} style={{ fontVariantNumeric: "tabular-nums" }}>{fmt(s.latest.value)}</text>
-        <text x={G.cx} y="118" textAnchor="middle" fontSize="10" fill="#9ca3af">ml/kg/min</text>
+        <text x={G.cx} y="118" textAnchor="middle" fontSize="11" fill="#9ca3af">ml/kg/min</text>
 
         {showBest && (
           <g {...markerProps("best", `Personal best ${fmt(s.best.value)} on ${longDate(s.best.date)}`)}>

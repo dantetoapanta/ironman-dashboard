@@ -36,12 +36,12 @@ function MapTile({ r, selected, onSelect }) {
         <RouteMap polyline={r.polyline} color={COLOR[r.kind]} className="h-28 pointer-events-none" />
         <div className="absolute bottom-2 right-3 z-[500] rounded-md bg-surface/70 px-2 py-0.5 backdrop-blur">
           <span className="num text-lg font-semibold text-white">{(r.meters / MI).toFixed(1)}</span>
-          <span className="ml-1 text-[10px] text-gray-300">mi</span>
+          <span className="ml-1 text-xs text-gray-300">mi</span>
         </div>
       </div>
       <div className="p-3">
         <div className="truncate text-sm font-semibold text-white">{r.name}</div>
-        <div className="mt-0.5 text-[11px] text-gray-400">{stats(r)}</div>
+        <div className="mt-0.5 text-xs text-gray-400">{stats(r)}</div>
       </div>
     </button>
   );
@@ -65,7 +65,7 @@ function PlainTile({ r }) {
       </div>
       <div className="p-3">
         <div className="truncate text-sm font-semibold text-white">{r.name || (r.kind === "run" ? "Run" : "Ride")}</div>
-        <div className="mt-0.5 text-[11px] text-gray-400">{stats(r)}</div>
+        <div className="mt-0.5 text-xs text-gray-400">{stats(r)}</div>
       </div>
     </div>
   );
@@ -103,17 +103,17 @@ export default function RecentRoutes() {
               <div className="display truncate text-lg font-semibold text-white">{big.name}</div>
             </div>
             <div className="flex gap-5 text-right">
-              <div><div className="num text-2xl font-semibold text-white">{(big.meters / MI).toFixed(1)}<span className="ml-1 text-xs text-gray-400">mi</span></div><div className="eyebrow !text-[9px]">Distance</div></div>
-              <div><div className="num text-2xl font-semibold text-white">{fmtDur(big.sec)}</div><div className="eyebrow !text-[9px]">Time</div></div>
-              {big.kind === "run" && <div><div className="num text-2xl font-semibold text-white">{paceOf(big.sec, big.meters).replace("/mi", "")}</div><div className="eyebrow !text-[9px]">Pace /mi</div></div>}
-              {big.climbM != null && <div><div className="num text-2xl font-semibold text-white">{Math.round(big.climbM * 3.281)}<span className="ml-1 text-xs text-gray-400">ft</span></div><div className="eyebrow !text-[9px]">Climb</div></div>}
+              <div><div className="num text-2xl font-semibold text-white">{(big.meters / MI).toFixed(1)}<span className="ml-1 text-xs text-gray-400">mi</span></div><div className="eyebrow !text-[11px]">Distance</div></div>
+              <div><div className="num text-2xl font-semibold text-white">{fmtDur(big.sec)}</div><div className="eyebrow !text-[11px]">Time</div></div>
+              {big.kind === "run" && <div><div className="num text-2xl font-semibold text-white">{paceOf(big.sec, big.meters).replace("/mi", "")}</div><div className="eyebrow !text-[11px]">Pace /mi</div></div>}
+              {big.climbM != null && <div><div className="num text-2xl font-semibold text-white">{Math.round(big.climbM * 3.281)}<span className="ml-1 text-xs text-gray-400">ft</span></div><div className="eyebrow !text-[11px]">Climb</div></div>}
             </div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {routes.slice(0, 4).map((r, i) => <MapTile key={r.id} r={r} selected={i === selected} onSelect={() => setSelected(i)} />)}
         </div>
-        <p className="mt-2 text-[10px] text-gray-500">Map data © OpenStreetMap contributors · tiles by OpenFreeMap · © OpenMapTiles. Route start and end are trimmed for privacy.</p>
+        <p className="mt-2 text-xs text-gray-500">Map data © OpenStreetMap contributors · tiles by OpenFreeMap · © OpenMapTiles. Route start and end are trimmed for privacy.</p>
       </div>
     );
   }

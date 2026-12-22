@@ -123,8 +123,8 @@ export default function FitnessTests() {
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(179,212,242,0.1)" />
-              <XAxis dataKey="date" stroke="#6b7280" fontSize={11} />
-              <YAxis stroke="#6b7280" fontSize={11} domain={["auto", "auto"]} />
+              <XAxis dataKey="date" stroke="#8aa1bd" fontSize={11} />
+              <YAxis stroke="#8aa1bd" fontSize={11} domain={["auto", "auto"]} />
               <Tooltip contentStyle={{ background: "#12141a", border: "1px solid rgba(179,212,242,0.22)", fontSize: 12 }} />
               <Line type="monotone" dataKey="value" stroke="#b3d4f2" strokeWidth={2} dot={{ r: 4 }} />
             </LineChart>

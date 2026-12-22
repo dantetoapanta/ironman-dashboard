@@ -71,12 +71,12 @@ export default function GarminActivitiesWidget() {
                 <SportBadge sport={a.typeKey} />
                 <div className="min-w-0 flex-1">
                   <div className="text-sm font-medium text-white">{typeLabel(a.typeKey)}</div>
-                  <div className="text-[11px] text-gray-500">{parts.join(" · ")}</div>
+                  <div className="text-xs text-gray-500">{parts.join(" · ")}</div>
                 </div>
                 {a.trainingLoad != null && (
                   <div className="text-right shrink-0">
                     <div className="text-sm font-bold text-usa-red">{Math.round(a.trainingLoad)}</div>
-                    <div className="text-[10px] text-gray-500">load</div>
+                    <div className="text-xs text-gray-500">load</div>
                   </div>
                 )}
               </div>

@@ -32,10 +32,10 @@ function Ring({ kind, actual, planned }) {
             strokeDasharray={`${Math.min(pct - 1, 1) * c} ${c}`} transform="rotate(-90 55 55)" />
         )}
         <text x="55" y="54" textAnchor="middle" className="num" fill="#fff" fontSize="22" fontWeight="600">{shown}</text>
-        <text x="55" y="70" textAnchor="middle" fill="#9db3cc" fontSize="10">{d.unit}</text>
+        <text x="55" y="70" textAnchor="middle" fill="#9db3cc" fontSize="11">{d.unit}</text>
       </svg>
       <div className="eyebrow mt-1" style={{ color: kind === "run" ? "#ff4433" : undefined }}>{d.label}</div>
-      <div className="text-[11px] text-gray-400">
+      <div className="text-xs text-gray-400">
         {planned ? `${Math.round(pct * 100)}% of ${Math.round(planned).toLocaleString()} ${d.unit}` : "no plan"}
       </div>
     </div>
@@ -59,14 +59,14 @@ export default function WeeklyRings({ rows: given }) {
     <div className="card p-5">
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="section-title">This week</h2>
-        <div className="text-[11px] text-gray-400">Week {w.weekNumber} · {w.phase}</div>
+        <div className="text-xs text-gray-400">Week {w.weekNumber} · {w.phase}</div>
       </div>
       <div className="grid grid-cols-3 gap-2">
         <Ring kind="swim" actual={a.swimYd} planned={w.planned.swimYd} />
         <Ring kind="bike" actual={a.bikeMi} planned={w.planned.bikeMi} />
         <Ring kind="run" actual={a.runMi} planned={w.planned.runMi} />
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">Rings fill toward this week's plan. A white second lap means you've gone past it.</p>
+      <p className="mt-3 text-xs text-gray-500">Rings fill toward this week's plan. A white second lap means you've gone past it.</p>
     </div>
   );
 }

@@ -43,15 +43,15 @@ function RaceProfileCard({ profile, onSave }) {
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="bg-surface-3 rounded-lg py-2">
           <div className="text-swim font-bold text-sm">{profile.swimDistance}</div>
-          <div className="text-[10px] text-gray-500 uppercase">Swim</div>
+          <div className="text-[11px] text-gray-500 uppercase">Swim</div>
         </div>
         <div className="bg-surface-3 rounded-lg py-2">
           <div className="text-bike font-bold text-sm">{profile.bikeDistance}</div>
-          <div className="text-[10px] text-gray-500 uppercase">Bike</div>
+          <div className="text-[11px] text-gray-500 uppercase">Bike</div>
         </div>
         <div className="bg-surface-3 rounded-lg py-2">
           <div className="text-run font-bold text-sm">{profile.runDistance}</div>
-          <div className="text-[10px] text-gray-500 uppercase">Run</div>
+          <div className="text-[11px] text-gray-500 uppercase">Run</div>
         </div>
       </div>
 
@@ -63,7 +63,7 @@ function RaceProfileCard({ profile, onSave }) {
               {["swim", "t1", "bike", "t2", "run", "total"].map((k) => (
                 <div key={k} className="bg-surface-3 rounded-lg py-1.5 text-center">
                   <div className="text-white font-semibold">{splits[k] || "—"}</div>
-                  <div className="text-gray-500 uppercase text-[10px]">{k}</div>
+                  <div className="text-gray-500 uppercase text-[11px]">{k}</div>
                 </div>
               ))}
             </div>
