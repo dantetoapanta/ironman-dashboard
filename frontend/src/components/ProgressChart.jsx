@@ -72,7 +72,7 @@ export default function ProgressChart({ rows }) {
             <button
               key={k}
               onClick={() => setKind(k)}
-              className={`rounded-full px-4 py-1.5 sm:px-3.5 sm:py-1 text-xs font-semibold transition-all ${kind === k ? "bg-powder text-raven shadow-glow-blue" : "text-gray-300 hover:text-white"}`}
+              className={`rounded-full px-4 py-1.5 sm:px-3.5 sm:py-1 text-xs font-semibold transition-[color,background-color,box-shadow] duration-200 ${kind === k ? "bg-powder text-raven shadow-glow-blue" : "text-gray-300 hover:text-white"}`}
             >
               {v.label}
             </button>

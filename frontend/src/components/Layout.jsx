@@ -36,7 +36,7 @@ const NAV_ITEMS = [
 ];
 
 function navClass({ isActive }) {
-  return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all duration-200 active:scale-[0.97] ${
+  return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-[color,background-color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] ${
     isActive
       ? "bg-powder text-raven font-semibold shadow-glow-blue [&_svg]:text-usa-red"
       : "text-gray-300 hover:text-white hover:bg-powder/10"
