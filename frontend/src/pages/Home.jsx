@@ -17,7 +17,6 @@ import { greeting } from "../lib/date";
 const ATHLETE_NAME = "Dante";
 
 export default function Home() {
-  const [week, setWeek] = useState(null);
   const [todaySessions, setTodaySessions] = useState([]);
   const [metrics, setMetrics] = useState([]);
   const [vo2Metrics, setVo2Metrics] = useState([]);
@@ -28,10 +27,7 @@ export default function Home() {
 
   useEffect(() => {
     Promise.all([getCurrentWeek(), getTodaySessions()])
-      .then(([w, t]) => {
-        setWeek(w);
-        setTodaySessions(t);
-      })
+      .then(([, t]) => setTodaySessions(t))
       .finally(() => setLoading(false));
 
     const end = new Date().toISOString().slice(0, 10);
@@ -57,9 +53,12 @@ export default function Home() {
     setTodaySessions((prev) => prev.map((s) => (s.id === sessionId ? { ...s, completion } : s)));
   }
 
+  // On phones every block is a direct child of one single-column grid (the wrappers use `contents`) so `order-*`
+  // can put today's work first: greeting, readiness, today's training, week rings, races, routes, then the rest.
+  // From lg up the wrappers become the normal 3-column layout again.
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="grid grid-cols-1 gap-4 lg:block lg:space-y-5">
+      <div className="order-1 lg:order-none flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="eyebrow !text-usa-red">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</div>
           <h1 className="display gradient-text mt-1 text-4xl sm:text-5xl font-semibold">
@@ -69,11 +68,17 @@ export default function Home() {
         </div>
       </div>
 
-      <RaceCountdowns />
+      <div className="order-2 lg:hidden">
+        <ReadinessBanner metrics={metrics} loading={metricsLoading} />
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] items-start">
-        {/* Main column: today's workouts + recommendations, then trends right below — no lg:row-span so it flows tight regardless of sidebar height */}
-        <div className="lg:col-span-2 lg:row-start-1 space-y-4">
+      <div className="order-5 lg:order-none">
+        <RaceCountdowns />
+      </div>
+
+      <div className="contents lg:grid lg:gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:items-start">
+        {/* Main column: today's workouts + recommendations. */}
+        <div className="order-3 lg:order-none lg:col-span-2 lg:row-start-1 space-y-4">
           <h2 className="section-title">Today's Training</h2>
           {loading ? (
             <div className="text-sm text-gray-500">Loading today's plan...</div>
@@ -89,20 +94,28 @@ export default function Home() {
           )}
         </div>
 
-        {/* Sidebar: readiness, weather, whoop + garmin activities — spans both rows; row 2 is 1fr so any extra sidebar height lands below the trends, never between the sections */}
-        <div className="lg:col-span-1 lg:row-start-1 lg:row-span-2 space-y-4">
-          <ReadinessBanner metrics={metrics} loading={metricsLoading} />
+        {/* Sidebar: readiness (desktop only; phones show it at the top), VO2, weather, whoop + garmin activities. */}
+        <div className="order-7 lg:order-none lg:col-span-1 lg:row-start-1 lg:row-span-2 space-y-4">
+          <div className="hidden lg:block">
+            <ReadinessBanner metrics={metrics} loading={metricsLoading} />
+          </div>
           <Vo2MaxGauge rows={vo2Metrics} loading={metricsLoading} />
           <WeatherBoard weather={weather} loading={weatherLoading} />
           <WhoopWorkoutsWidget />
           <GarminActivitiesWidget />
         </div>
 
-        <div className="lg:col-span-2 lg:row-start-2 space-y-4">
-          <WeeklyRings />
-          <RecentRoutes />
-          <h2 className="section-title">Readiness Trends</h2>
-          <ReadinessCharts metrics={metrics} loading={metricsLoading} />
+        <div className="contents lg:block lg:col-span-2 lg:row-start-2 lg:space-y-4">
+          <div className="order-4 lg:order-none">
+            <WeeklyRings />
+          </div>
+          <div className="order-6 lg:order-none">
+            <RecentRoutes />
+          </div>
+          <div className="order-8 lg:order-none space-y-4">
+            <h2 className="section-title">Readiness Trends</h2>
+            <ReadinessCharts metrics={metrics} loading={metricsLoading} />
+          </div>
         </div>
       </div>
     </div>
