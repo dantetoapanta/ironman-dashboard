@@ -223,6 +223,21 @@ button:disabled {
   50% { opacity: 1; }
 }
 
+/* Wide tables on phones: right-edge fade while columns are hidden, first column pinned. */
+.scroll-table.scroll-more {
+  mask-image: linear-gradient(to left, transparent, #000 32px);
+}
+.sticky-first :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #0a0b0f;
+  box-shadow: 1px 0 0 rgb(179 212 242 / 0.12);
+}
+.sticky-first tr.bg-surface-3 > :first-child {
+  background: var(--color-surface-3);
+}
+
 /* Grows a small control's tap area to ~44px without changing how it looks. */
 .tap {
   position: relative;

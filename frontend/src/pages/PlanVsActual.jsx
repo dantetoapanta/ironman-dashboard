@@ -5,6 +5,7 @@ import { disciplineMeta } from "../lib/discipline";
 import { BikeSwimChart, KindLegend, WeeklyVolumeChart } from "../components/PlanCharts";
 import WeeklyRings from "../components/WeeklyRings";
 import ProgressChart from "../components/ProgressChart";
+import ScrollTable from "../components/ScrollTable";
 import { PageSkeleton } from "../components/Skeleton";
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -102,8 +103,8 @@ export default function PlanVsActual() {
       <WeeklyVolumeChart weeks={weeks} actualByWeek={actualByWeek} />
       <BikeSwimChart weeks={weeks} actualByWeek={actualByWeek} />
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-xs border-collapse min-w-[640px]">
+      <ScrollTable className="hidden sm:block">
+        <table className="sticky-first w-full text-xs border-collapse min-w-[640px]">
           <thead>
             <tr className="text-left text-gray-500 border-b border-border">
               <th className="py-2 pr-3">Wk</th>
@@ -134,10 +135,47 @@ export default function PlanVsActual() {
             })}
           </tbody>
         </table>
+      </ScrollTable>
+
+      {/* Phones: one card per week instead of a 640px-wide table. Tap a week to open its day-by-day below. */}
+      <div className="space-y-2 sm:hidden">
+        {rows.map((r) => {
+          const future = !r.actual;
+          return (
+            <button
+              key={r.weekNumber}
+              onClick={() => {
+                setSelected(r.weekNumber);
+                // The day-by-day sits far below 47 cards: bring it into view so the tap visibly does something.
+                const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                requestAnimationFrame(() => document.getElementById("week-detail")?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));
+              }}
+              className={`card w-full p-3 text-left ${selected === r.weekNumber ? "!border-usa-red/60" : ""}`}
+            >
+              <div className="mb-2 flex items-baseline justify-between">
+                <span className="display text-sm font-semibold text-white">Week {r.weekNumber}</span>
+                <span className="text-xs text-gray-400">{fmtUTC(r.startDate, { month: "short", day: "numeric" })}</span>
+              </div>
+              <div className="grid grid-cols-4 gap-2 text-xs">
+                {[
+                  ["Run mi", r.planned.runMi, r.actual?.runMi],
+                  ["Bike h", r.planned.bikeHours, r.actual?.bikeHours],
+                  ["Swim yd", r.planned.swimYd, r.actual?.swimYd],
+                  ["Strength", r.planned.strength, r.actual?.lifts],
+                ].map(([label, planned, actual]) => (
+                  <div key={label}>
+                    <div className="text-[11px] text-gray-400">{label}</div>
+                    <Cell planned={planned} actual={actual} unit="" future={future} />
+                  </div>
+                ))}
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {detail && (
-        <div className="space-y-2">
+        <div id="week-detail" className="scroll-mt-20 space-y-2">
           <h2 className="display text-sm font-semibold text-white">
             Week {detail.weekNumber} · {fmtUTC(detail.startDate, { month: "short", day: "numeric" })} – {fmtUTC(detail.endDate, { month: "short", day: "numeric" })}
           </h2>

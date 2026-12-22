@@ -39,7 +39,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
   }
 
   return (
-    <div className={`rounded-xl border p-4 space-y-3 ${isActive ? "border-usa-red bg-usa-red/5" : "border-border bg-surface-2"}`}>
+    <div className={`min-w-0 rounded-xl border p-4 space-y-3 ${isActive ? "border-usa-red bg-usa-red/5" : "border-border bg-surface-2"}`}>
       <div className="flex items-center justify-between">
         <h2 className="display font-semibold text-white">{form.name}</h2>
         {isActive && <span className="text-[10px] font-bold uppercase tracking-wider bg-usa-red text-white rounded-full px-2 py-0.5">Active Now</span>}
@@ -72,7 +72,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
         </label>
         <div className="space-y-1.5">
           {form.blocks.map((b, i) => (
-            <div key={i} className="flex items-center gap-1.5">
+            <div key={i} className="flex flex-wrap items-center gap-1.5">
               <select
                 value={b.day}
                 onChange={(e) => updateBlock(i, "day", e.target.value)}
@@ -97,7 +97,7 @@ function ProfileEditor({ profile, isActive, onSave }) {
                 type="text"
                 value={b.label}
                 onChange={(e) => updateBlock(i, "label", e.target.value)}
-                className="flex-1 bg-surface-3 border border-border rounded-lg px-1.5 py-1 text-xs text-white min-w-0"
+                className="basis-full sm:basis-0 sm:flex-1 bg-surface-3 border border-border rounded-lg px-1.5 py-1 text-xs text-white min-w-0"
               />
               <button onClick={() => removeBlock(i)} className="tap text-gray-500 hover:text-red-400 text-xs shrink-0 px-1">✕</button>
             </div>
@@ -151,7 +151,7 @@ export default function Settings() {
           <CardSkeleton className="h-64" lines={5} label="Loading" />
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {profiles.map((p) => (
             <ProfileEditor key={p.id} profile={p} isActive={p.id === activeId} onSave={handleSave} />
           ))}
