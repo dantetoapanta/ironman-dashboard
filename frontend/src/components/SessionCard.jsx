@@ -151,7 +151,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
             disabled={busy}
             aria-label={completed ? "Mark incomplete" : "Mark complete"}
             className={`tap mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-xs font-bold transition-[transform,background-color,border-color,box-shadow] duration-150 hover:scale-110 ${
-              completed ? "bg-usa-red border-usa-red text-white shadow-glow-red" : "border-gray-500 text-transparent hover:border-usa-red"
+              completed ? "bg-powder border-powder text-raven shadow-glow-blue" : "border-gray-500 text-transparent hover:border-powder"
             }`}
           >
             ✓

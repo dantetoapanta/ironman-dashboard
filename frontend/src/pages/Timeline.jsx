@@ -157,7 +157,7 @@ export default function Timeline() {
           )}
         </div>
         {provisionalFrom && (
-          <p className="text-xs text-yellow-300/90 mb-2">Weeks {provisionalFrom}+ are provisional: the fall 2027 class schedule and the Jacksonville result will reshape them.</p>
+          <p className="text-xs text-status-partial mb-2">Weeks {provisionalFrom}+ are provisional: the fall 2027 class schedule and the Jacksonville result will reshape them.</p>
         )}
         <ScrollTable>
           <table className="sticky-first w-full text-xs border-collapse min-w-[700px]">

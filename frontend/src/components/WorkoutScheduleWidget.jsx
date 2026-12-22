@@ -54,7 +54,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-medium text-white truncate">{item.session.title}</div>
-                  {item.tooLate && <div className="text-xs text-yellow-400">Runs later than usual today — plan accordingly.</div>}
+                  {item.tooLate && <div className="text-xs text-status-partial">Runs later than usual today — plan accordingly.</div>}
                 </div>
               </div>
             );

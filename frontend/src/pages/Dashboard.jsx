@@ -4,9 +4,8 @@ import SessionCard from "../components/SessionCard";
 import PrintButton from "../components/PrintButton";
 import ReadinessBanner from "../components/ReadinessBanner";
 import RecommendationsList from "../components/RecommendationsList";
-import { localTodayKey, greeting } from "../lib/date";
+import { localTodayKey } from "../lib/date";
 import { EmptyState, ErrorState } from "../components/StateCards";
-import { useAthleteName } from "../lib/athlete";
 import { PageSkeleton } from "../components/Skeleton";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -40,7 +39,6 @@ function ComplianceRing({ pct }) {
 }
 
 export default function Dashboard() {
-  const name = useAthleteName();
   const [week, setWeek] = useState(null);
   const [todaySessions, setTodaySessions] = useState([]);
   const [metrics, setMetrics] = useState([]);
@@ -113,9 +111,9 @@ export default function Dashboard() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">
-            {greeting(name)}
-            <span className="text-usa-red">.</span>
+          <div className="eyebrow !text-usa-red">Session list</div>
+          <h1 className="display gradient-text mt-1 text-3xl sm:text-4xl font-semibold">
+            Today<span className="text-usa-red">.</span>
           </h1>
           <div className="text-xs uppercase tracking-wider text-gray-500 mt-1">
             {DAY_NAMES[new Date().getDay()]}, {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })} · Week {week.weekNumber}{week.totalWeeks ? ` of ${week.totalWeeks}` : ""} · {week.phase.name}

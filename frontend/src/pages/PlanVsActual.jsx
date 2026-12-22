@@ -11,11 +11,11 @@ import { PageSkeleton } from "../components/Skeleton";
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const STATUS = {
-  hit: { label: "Done", cls: "text-green-400" },
-  partial: { label: "Partial", cls: "text-yellow-300" },
-  missed: { label: "Missed", cls: "text-red-400" },
-  extra: { label: "Extra", cls: "text-usa-blue" },
-  upcoming: { label: "Upcoming", cls: "text-gray-500" },
+  hit: { label: "Done", cls: "text-status-done", icon: "✓" },
+  partial: { label: "Partial", cls: "text-status-partial", icon: "◐" },
+  missed: { label: "Missed", cls: "text-status-missed", icon: "✕" },
+  extra: { label: "Extra", cls: "text-status-extra", icon: "+" },
+  upcoming: { label: "Upcoming", cls: "text-gray-500", icon: "·" },
 };
 
 function pct(actual, planned) {
@@ -26,7 +26,7 @@ function pct(actual, planned) {
 function Cell({ planned, actual, unit, future }) {
   if (future || actual == null) return <span className="text-gray-500">{planned ?? "—"}{planned != null && unit}</span>;
   const p = pct(actual, planned);
-  const color = p == null ? "text-gray-300" : p >= 90 ? "text-green-400" : p >= 70 ? "text-yellow-300" : "text-red-400";
+  const color = p == null ? "text-gray-300" : p >= 90 ? "text-status-done" : p >= 70 ? "text-status-partial" : "text-status-missed";
   return (
     <span>
       <span className={color}>{actual}{unit}</span> <span className="text-gray-500">/ {planned ?? "—"}{unit}</span>
@@ -84,8 +84,26 @@ export default function PlanVsActual() {
         </p>
       </div>
 
-      <WeeklyRings rows={rows} />
-      <ProgressChart rows={rows} />
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 no-print">
+        {[
+          ["recap-week", "This week"],
+          ["recap-progress", "Progress"],
+          ["recap-plan", "Plan vs actual"],
+          ["recap-weeks", "Week by week"],
+          ["week-detail", "Day by day"],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            onClick={() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+            className="tap shrink-0 rounded-full border border-powder/25 bg-powder/[0.07] px-3.5 py-1.5 text-xs font-medium text-powder"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div id="recap-week" className="scroll-mt-20"><WeeklyRings rows={rows} /></div>
+      <div id="recap-progress" className="scroll-mt-20"><ProgressChart rows={rows} /></div>
 
       {completed.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
@@ -103,10 +121,12 @@ export default function PlanVsActual() {
         </div>
       )}
 
+      <h2 id="recap-plan" className="section-title scroll-mt-20">Plan vs actual</h2>
       <KindLegend />
       <WeeklyVolumeChart weeks={weeks} actualByWeek={actualByWeek} />
       <BikeSwimChart weeks={weeks} actualByWeek={actualByWeek} />
 
+      <h2 id="recap-weeks" className="section-title scroll-mt-20">Week by week</h2>
       <ScrollTable className="hidden sm:block">
         <table className="sticky-first w-full text-xs border-collapse min-w-[640px]">
           <thead>
@@ -195,7 +215,7 @@ export default function PlanVsActual() {
                     <div key={row.discipline} className="text-xs py-1 border-t border-border/50 first:border-t-0">
                       <div className="flex items-center justify-between">
                         <span className={`font-bold uppercase text-[11px] ${meta.color}`}>{meta.label}</span>
-                        <span className={`text-xs font-semibold ${st.cls}`}>{st.label}</span>
+                        <span className={`text-xs font-semibold ${st.cls}`}>{st.icon} {st.label}</span>
                       </div>
                       {row.planned && <div className="text-gray-400">Plan: {row.planned.titles.join(" + ")} · {row.planned.minutes}min{row.planned.miles ? ` · ${row.planned.miles}mi` : ""}</div>}
                       {row.actual && (

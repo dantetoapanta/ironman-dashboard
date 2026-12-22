@@ -32,6 +32,12 @@
   --color-gray-500: #7089a6;
   --color-gray-600: #4d6280;
 
+  /* Plan-adherence status colours, kept apart from the brand red so "missed" never reads as "run" or "selected". */
+  --color-status-done: #b3d4f2;
+  --color-status-partial: #f2c66d;
+  --color-status-missed: #e58aa0;
+  --color-status-extra: #f1f6fc;
+
   --color-surface: #0a0b0f;
   --color-surface-2: #12141a;
   --color-surface-3: #1b1e27;

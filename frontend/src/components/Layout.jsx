@@ -3,6 +3,7 @@ import { NavLink, useLocation, useOutlet } from "react-router-dom";
 import { getNextRace } from "../api/client";
 import { fmtUTC } from "../lib/date";
 import StarIcon from "./StarIcon";
+import { Skeleton } from "./Skeleton";
 
 // Stroke icons (24px grid), drawn inline so there is no icon dependency.
 const ICONS = {
@@ -51,11 +52,13 @@ function mobileNavClass({ isActive }) {
 
 // Header title follows the next upcoming race (falls back to the original text if the races API is unavailable).
 function useNextRace() {
-  const [race, setRace] = useState(null);
+  const [state, setState] = useState({ race: null, loaded: false });
   useEffect(() => {
-    getNextRace().then(setRace).catch(() => {});
+    getNextRace()
+      .then((race) => setState({ race, loaded: true }))
+      .catch(() => setState({ race: null, loaded: true }));
   }, []);
-  return race;
+  return state;
 }
 
 function navIndex(pathname) {
@@ -147,7 +150,7 @@ function MobileDock() {
 }
 
 export default function Layout() {
-  const next = useNextRace();
+  const { race: next, loaded } = useNextRace();
   return (
     <div className="min-h-svh flex flex-col overflow-x-clip">
       <header className="no-print sticky top-0 z-30 bg-gradient-to-r from-powder/[0.14] via-surface/80 to-usa-red/[0.22] backdrop-blur-xl">
@@ -157,7 +160,12 @@ export default function Layout() {
               <StarIcon className="h-4 w-4 text-white" />
             </div>
             <div className="whitespace-nowrap leading-tight">
-              {next ? (
+              {!loaded ? (
+                <div className="space-y-1.5" aria-hidden="true">
+                  <Skeleton className="h-4 w-40" />
+                  <Skeleton className="hidden h-3 w-52 sm:block" />
+                </div>
+              ) : next ? (
                 <>
                   <div className="display text-[15px] font-semibold text-white">
                     {next.name}

@@ -34,6 +34,7 @@ function WelcomeCard() {
 export default function Home() {
   const name = useAthleteName();
   const welcomeDismissed = useWelcomeDismissed();
+  const [week, setWeek] = useState(null);
   const [todaySessions, setTodaySessions] = useState([]);
   const [metrics, setMetrics] = useState([]);
   const [vo2Metrics, setVo2Metrics] = useState([]);
@@ -48,7 +49,10 @@ export default function Home() {
     setLoading(true);
     setTodayError(false);
     Promise.all([getCurrentWeek(), getTodaySessions()])
-      .then(([, t]) => setTodaySessions(t))
+      .then(([w, t]) => {
+        setWeek(w);
+        setTodaySessions(t);
+      })
       .catch(() => setTodayError(true))
       .finally(() => setLoading(false));
   }, []);
@@ -95,6 +99,12 @@ export default function Home() {
             {greeting(name)}
             <span className="text-usa-red">.</span>
           </h1>
+          {week && (
+            <Link to="/today" className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-gray-300 hover:text-white">
+              <span className="whitespace-nowrap">Week {week.weekNumber}{week.totalWeeks ? ` of ${week.totalWeeks}` : ""} · {week.phase?.name}</span>
+              <span className="whitespace-nowrap"><b className="text-white">{week.completedCount}/{week.totalCount}</b> sessions done <span aria-hidden="true" className="text-usa-red">→</span></span>
+            </Link>
+          )}
         </div>
       </div>
 
