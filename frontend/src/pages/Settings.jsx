@@ -98,11 +98,11 @@ function ProfileEditor({ profile, isActive, onSave }) {
                 onChange={(e) => updateBlock(i, "label", e.target.value)}
                 className="flex-1 bg-surface-3 border border-border rounded-lg px-1.5 py-1 text-xs text-white min-w-0"
               />
-              <button onClick={() => removeBlock(i)} className="text-gray-600 hover:text-red-400 text-xs shrink-0">✕</button>
+              <button onClick={() => removeBlock(i)} className="tap text-gray-500 hover:text-red-400 text-xs shrink-0 px-1">✕</button>
             </div>
           ))}
         </div>
-        <button onClick={addBlock} className="mt-2 text-xs text-gray-400 hover:text-white">+ Add class block</button>
+        <button onClick={addBlock} className="tap mt-2 text-xs text-gray-400 hover:text-white">+ Add class block</button>
       </div>
 
       {dirty && (

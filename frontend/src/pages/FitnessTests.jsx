@@ -141,7 +141,7 @@ export default function FitnessTests() {
               <span className="text-gray-500 ml-2">{fmtUTC(t.date, { month: "short", day: "numeric", year: "numeric" })}</span>
               {t.notes && <span className="text-gray-500 ml-2">· {t.notes}</span>}
             </div>
-            <button onClick={() => handleDelete(t.id)} className="text-gray-500 hover:text-red-400 text-xs">Delete</button>
+            <button onClick={() => handleDelete(t.id)} className="tap text-gray-500 hover:text-red-400 text-xs">Delete</button>
           </div>
         ))}
       </div>

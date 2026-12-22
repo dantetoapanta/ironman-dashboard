@@ -116,15 +116,24 @@ export default function SessionCard({ session, onChange, compact = false, readOn
   const meta = disciplineMeta(session.discipline);
   const details = parseDetails(session.details);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const completed = !!session.completion?.completed;
   const isRace = session.discipline === "RACE" || readOnly;
 
   async function toggle() {
     if (isRace || busy) return;
+    const previous = session.completion ?? null;
     setBusy(true);
+    setFailed(false);
+    // Optimistic: flip immediately, then reconcile with the server's answer (or roll back if the save fails).
+    onChange?.(session.id, { ...(previous || {}), completed: !completed });
     try {
       const updated = await setSessionCompletion(session.id, !completed);
       onChange?.(session.id, updated);
+    } catch {
+      onChange?.(session.id, previous);
+      setFailed(true);
+      setTimeout(() => setFailed(false), 4000);
     } finally {
       setBusy(false);
     }
@@ -141,7 +150,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
             onClick={toggle}
             disabled={busy}
             aria-label={completed ? "Mark incomplete" : "Mark complete"}
-            className={`mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all hover:scale-110 ${
+            className={`tap mt-0.5 h-5 w-5 shrink-0 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all hover:scale-110 ${
               completed ? "bg-usa-red border-usa-red text-white shadow-glow-red" : "border-gray-500 text-transparent hover:border-usa-red"
             }`}
           >
@@ -170,6 +179,7 @@ export default function SessionCard({ session, onChange, compact = false, readOn
           {!compact && <p className="text-[13px] text-gray-400 mt-1.5 leading-relaxed">{session.description}</p>}
           {!compact && <DetailBody discipline={session.discipline} details={details} />}
           {!compact && <PlanExtras details={details} />}
+          {failed && <div role="alert" className="mt-2 text-xs text-usa-red">Couldn't save that. Check your connection and try again.</div>}
         </div>
       </div>
     </div>

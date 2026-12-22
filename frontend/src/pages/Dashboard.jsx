@@ -126,13 +126,13 @@ export default function Dashboard() {
         <div className="flex gap-1 bg-surface-2 border border-border rounded-lg p-1 w-fit">
           <button
             onClick={() => setView("today")}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md ${view === "today" ? "bg-surface-3 text-white" : "text-gray-500"}`}
+            className={`px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium rounded-md ${view === "today" ? "bg-surface-3 text-white" : "text-gray-500"}`}
           >
             Today
           </button>
           <button
             onClick={() => setView("week")}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md ${view === "week" ? "bg-surface-3 text-white" : "text-gray-500"}`}
+            className={`px-3.5 py-2 sm:px-3 sm:py-1.5 text-xs font-medium rounded-md ${view === "week" ? "bg-surface-3 text-white" : "text-gray-500"}`}
           >
             This Week
           </button>

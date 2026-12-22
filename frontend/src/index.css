@@ -41,6 +41,9 @@
   --shadow-glow-blue: 0 0 40px -8px rgb(179 212 242 / 0.4);
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.05) inset, 0 12px 32px -16px rgb(0 0 0 / 0.7);
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   --animate-rise: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -177,10 +180,46 @@ body::after {
   background: linear-gradient(90deg, transparent, rgb(255 68 51 / 0.85), transparent);
 }
 
-.card-hover:hover {
-  border-color: rgb(255 68 51 / 0.55);
-  box-shadow: var(--shadow-card), 0 0 28px -8px rgb(255 68 51 / 0.4);
-  transform: translateY(-2px);
+/* Hover lift only where there is a real hover (mouse/trackpad): on touch it sticks after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover {
+    border-color: rgb(255 68 51 / 0.55);
+    box-shadow: var(--shadow-card), 0 0 28px -8px rgb(255 68 51 / 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+/* Press feedback: anything pressable acknowledges the tap immediately. */
+button,
+.pressable {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform, filter;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+button:not(:disabled):active,
+.pressable:active {
+  transform: scale(0.97);
+}
+button.card:not(:disabled):active {
+  transform: scale(0.985);
+}
+button:disabled {
+  cursor: default;
+}
+
+/* Phone dock edge fades: only on the side that still has tabs scrolled out of view. */
+.dock-fade-start { mask-image: linear-gradient(to right, transparent, #000 26px); }
+.dock-fade-end { mask-image: linear-gradient(to left, transparent, #000 26px); }
+.dock-fade-start.dock-fade-end { mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent); }
+
+/* Grows a small control's tap area to ~44px without changing how it looks. */
+.tap {
+  position: relative;
+}
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
 }
 
 /* Softer inset panel for things nested inside a card. */

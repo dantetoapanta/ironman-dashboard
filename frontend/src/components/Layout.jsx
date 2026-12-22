@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useOutlet } from "react-router-dom";
 import { getNextRace } from "../api/client";
 import { fmtUTC } from "../lib/date";
@@ -36,7 +36,7 @@ const NAV_ITEMS = [
 ];
 
 function navClass({ isActive }) {
-  return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all duration-200 ${
+  return `flex items-center gap-2 px-3 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition-all duration-200 active:scale-[0.97] ${
     isActive
       ? "bg-powder text-raven font-semibold shadow-glow-blue [&_svg]:text-usa-red"
       : "text-gray-300 hover:text-white hover:bg-powder/10"
@@ -44,7 +44,7 @@ function navClass({ isActive }) {
 }
 
 function mobileNavClass({ isActive }) {
-  return `flex min-w-[54px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[9.5px] font-medium transition-colors ${
+  return `flex min-w-[58px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10.5px] font-medium transition-[color,background-color,transform] duration-150 active:scale-[0.95] ${
     isActive ? "text-raven bg-powder font-semibold [&_svg]:text-usa-red" : "text-gray-400"
   }`;
 }
@@ -107,6 +107,45 @@ function PageTransition() {
   );
 }
 
+// Phone dock: keeps the active tab in view and fades whichever edge has more tabs hidden behind it.
+function MobileDock() {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const measure = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    const active = el?.querySelector('[aria-current="page"]');
+    if (el && active) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ left: active.offsetLeft - (el.clientWidth - active.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    measure();
+  }, [pathname, measure]);
+
+  const mask = `${edge.start ? "" : "dock-fade-start "}${edge.end ? "" : "dock-fade-end"}`;
+  return (
+    <nav
+      ref={ref}
+      onScroll={measure}
+      className={`no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-powder/25 bg-surface-2/85 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl ${mask}`}
+    >
+      {NAV_ITEMS.map((item) => (
+        <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavClass}>
+          <Icon name={item.icon} />
+          <span>{item.label.replace("Weekly Recap", "Recap")}</span>
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
 export default function Layout() {
   const next = useNextRace();
   return (
@@ -156,14 +195,7 @@ export default function Layout() {
         <PageTransition />
       </main>
 
-      <nav className="no-print lg:hidden fixed bottom-3 inset-x-3 z-30 flex gap-0.5 overflow-x-auto rounded-2xl border border-powder/25 bg-surface-2/85 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-        {NAV_ITEMS.map((item) => (
-          <NavLink key={item.to} to={item.to} end={item.end} className={mobileNavClass}>
-            <Icon name={item.icon} />
-            <span>{item.label.replace("Weekly Recap", "Recap")}</span>
-          </NavLink>
-        ))}
-      </nav>
+      <MobileDock />
     </div>
   );
 }

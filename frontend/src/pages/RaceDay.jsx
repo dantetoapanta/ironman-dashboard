@@ -34,7 +34,7 @@ function RaceProfileCard({ profile, onSave }) {
           <p className="text-sm text-gray-400">{profile.location} · {fmtUTC(profile.raceDate, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}</p>
           <p className="text-xs text-usa-red font-semibold mt-1">{calendarDaysUntil(profile.raceDate)} days to go</p>
         </div>
-        <button onClick={() => setEditing((e) => !e)} className="text-xs text-gray-400 hover:text-white no-print">
+        <button onClick={() => setEditing((e) => !e)} className="tap text-xs text-gray-400 hover:text-white no-print">
           {editing ? "Cancel" : "Edit"}
         </button>
       </div>
@@ -179,7 +179,7 @@ function GearChecklist({ items, onToggle, onAdd, onDelete }) {
                     <input type="checkbox" checked={item.packed} onChange={() => onToggle(item)} />
                     <span className={`text-sm ${item.packed ? "text-gray-500 line-through" : "text-gray-200"}`}>{item.name}</span>
                   </label>
-                  <button onClick={() => onDelete(item.id)} className="text-gray-600 hover:text-red-400 text-xs opacity-0 group-hover:opacity-100 no-print">
+                  <button onClick={() => onDelete(item.id)} className="tap text-gray-500 hover:text-red-400 text-xs px-1 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 no-print">
                     ✕
                   </button>
                 </div>
