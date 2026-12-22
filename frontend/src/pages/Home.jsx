@@ -95,12 +95,12 @@ export default function Home() {
       <div className="order-1 lg:order-none flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="eyebrow !text-usa-red">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</div>
-          <h1 className="display gradient-text mt-1 text-4xl sm:text-5xl font-semibold">
+          <h1 className="display gradient-text mt-1 pb-1 text-4xl sm:text-5xl font-semibold leading-[1.12]">
             {greeting(name)}
             <span className="text-usa-red">.</span>
           </h1>
           {week && (
-            <Link to="/today" className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm text-gray-300 hover:text-white">
+            <Link to="/today" className="relative z-10 mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-5 text-gray-300 hover:text-white">
               <span className="whitespace-nowrap">Week {week.weekNumber}{week.totalWeeks ? ` of ${week.totalWeeks}` : ""} · {week.phase?.name}</span>
               <span className="whitespace-nowrap"><b className="text-white">{week.completedCount}/{week.totalCount}</b> sessions done <span aria-hidden="true" className="text-usa-red">→</span></span>
             </Link>
