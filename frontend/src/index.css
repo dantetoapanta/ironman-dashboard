@@ -166,6 +166,18 @@ body::after {
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Phones and tablets: a blur behind ~30 stacked cards is the costliest thing on the page for scrolling and battery.
+   Drop it there and make the glass a touch more opaque so the look holds. */
+@media (max-width: 1023.98px) {
+  .card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background:
+      linear-gradient(180deg, rgb(179 212 242 / 0.09), rgb(179 212 242 / 0.02)),
+      rgb(14 18 26 / 0.9);
+  }
+}
+
 /* Top sheen: a powder-blue hairline across the top edge of every card. */
 .card::before {
   content: "";
