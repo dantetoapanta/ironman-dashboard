@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getScheduleProfiles, getActiveScheduleProfile, updateScheduleProfile } from "../api/client";
+import { CardSkeleton } from "../components/Skeleton";
 
 const DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
@@ -145,7 +146,10 @@ export default function Settings() {
       </div>
 
       {loading ? (
-        <div className="text-gray-500 text-sm py-12 text-center">Loading...</div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <CardSkeleton className="h-64" lines={5} label="Loading" />
+          <CardSkeleton className="h-64" lines={5} label="Loading" />
+        </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {profiles.map((p) => (

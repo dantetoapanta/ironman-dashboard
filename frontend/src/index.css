@@ -212,6 +212,17 @@ button:disabled {
 .dock-fade-end { mask-image: linear-gradient(to left, transparent, #000 26px); }
 .dock-fade-start.dock-fade-end { mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent); }
 
+/* Loading placeholders: opacity-only pulse (runs on the compositor, calm, skipped under reduced motion). */
+.skeleton {
+  border-radius: 0.5rem;
+  background: rgb(179 212 242 / 0.11);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
 /* Grows a small control's tap area to ~44px without changing how it looks. */
 .tap {
   position: relative;

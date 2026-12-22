@@ -4,6 +4,7 @@ import { getPhases, getPlans, getRaces } from "../api/client";
 import { fmtUTC, localTodayAsUTCDate } from "../lib/date";
 import { phaseColor } from "../lib/planKinds";
 import { BikeSwimChart, HoursChart, KindLegend, TaperView, WeeklyVolumeChart } from "../components/PlanCharts";
+import { PageSkeleton } from "../components/Skeleton";
 
 export default function Timeline() {
   const [plans, setPlans] = useState([]);
@@ -43,7 +44,7 @@ export default function Timeline() {
       .map((r) => ({ ...r, pct: ((new Date(r.date) - startDate) / (endDate - startDate)) * 100 }));
   }, [races, startDate, endDate]);
 
-  if (loading && !phases.length) return <div className="text-gray-500 text-sm py-12 text-center">Loading timeline...</div>;
+  if (loading && !phases.length) return <PageSkeleton label="Loading timeline" />;
 
   const has2027Columns = allWeeks.some((w) => w.totalHours != null);
   const provisionalFrom = allWeeks.find((w) => w.provisional)?.weekNumber;

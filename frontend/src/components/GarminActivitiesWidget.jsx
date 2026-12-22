@@ -1,4 +1,5 @@
 import SportBadge from "./SportBadge";
+import { CardSkeleton } from "./Skeleton";
 import { useEffect, useState } from "react";
 import { getGarminActivities } from "../api/client";
 import { fmtUTC } from "../lib/date";
@@ -45,11 +46,7 @@ export default function GarminActivitiesWidget() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="card p-4">
-        <div className="text-sm text-gray-500">Loading Garmin activities...</div>
-      </div>
-    );
+    return <CardSkeleton className="h-56" lines={5} label="Loading Garmin activities" />;
   }
 
   return (

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCompareHistory } from "../api/client";
+import { CardSkeleton } from "./Skeleton";
 import { Area, Bar, BarChart, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const DISC = {
@@ -47,6 +48,7 @@ export default function ProgressChart({ rows }) {
     return { series, weekly, total: cum, avg, thisWeek: get(history[lastIdx]), lastWeek: get(history[lastIdx - 1]) };
   }, [history, rows, d]);
 
+  if (!history) return <CardSkeleton className="h-[26rem]" lines={5} label="Loading progress" />;
   if (!model) return null;
   const { series, weekly, total, avg, thisWeek, lastWeek } = model;
   const delta = thisWeek - lastWeek;

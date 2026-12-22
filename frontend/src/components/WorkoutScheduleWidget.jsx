@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getActiveScheduleProfile } from "../api/client";
 import { buildDayTimeline, formatMinutes } from "../lib/scheduler";
 import { disciplineMeta } from "../lib/discipline";
+import { CardSkeleton } from "./Skeleton";
 
 export default function WorkoutScheduleWidget({ sessions }) {
   const [profile, setProfile] = useState(null);
@@ -15,11 +16,7 @@ export default function WorkoutScheduleWidget({ sessions }) {
   }, []);
 
   if (loading) {
-    return (
-      <div className="card p-4">
-        <div className="text-sm text-gray-500">Loading today's schedule...</div>
-      </div>
-    );
+    return <CardSkeleton className="h-44" lines={3} label="Loading today's schedule" />;
   }
 
   const relevantSessions = sessions.filter((s) => s.discipline !== "RACE");

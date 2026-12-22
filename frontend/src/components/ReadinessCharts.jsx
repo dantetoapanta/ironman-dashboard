@@ -1,5 +1,6 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fmtUTC } from "../lib/date";
+import { CardSkeleton } from "./Skeleton";
 
 function TrendChart({ title, data, dataKey, color, unit = "", domain }) {
   const points = data.filter((d) => d[dataKey] != null);
@@ -24,7 +25,13 @@ function TrendChart({ title, data, dataKey, color, unit = "", domain }) {
 }
 
 export default function ReadinessCharts({ metrics, loading }) {
-  if (loading) return <div className="text-sm text-gray-500">Loading trends...</div>;
+  if (loading) {
+    return (
+      <div className="grid gap-4 md:grid-cols-2">
+        {[0, 1, 2, 3].map((i) => <CardSkeleton key={i} className="h-72" lines={5} label="Loading trends" />)}
+      </div>
+    );
+  }
   if (!metrics.length) {
     return (
       <div className="bg-surface-3 border border-border rounded-xl p-4 text-sm text-gray-500">

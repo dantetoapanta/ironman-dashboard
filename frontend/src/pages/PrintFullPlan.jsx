@@ -4,6 +4,7 @@ import { getWeeks, getPlans } from "../api/client";
 import SessionCard from "../components/SessionCard";
 import PrintButton from "../components/PrintButton";
 import { fmtUTC } from "../lib/date";
+import { PageSkeleton } from "../components/Skeleton";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -19,7 +20,7 @@ export default function PrintFullPlan() {
     getPlans().then((ps) => setPlanName((ps.find((p) => (planKey ? p.key === planKey : p.status === "ACTIVE")) || {}).name || "")).catch(() => {});
   }, [planKey]);
 
-  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading full plan...</div>;
+  if (loading) return <PageSkeleton label="Loading full plan" />;
 
   return (
     <div className="space-y-8">

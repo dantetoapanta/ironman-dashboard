@@ -5,6 +5,7 @@ import { disciplineMeta } from "../lib/discipline";
 import { BikeSwimChart, KindLegend, WeeklyVolumeChart } from "../components/PlanCharts";
 import WeeklyRings from "../components/WeeklyRings";
 import ProgressChart from "../components/ProgressChart";
+import { PageSkeleton } from "../components/Skeleton";
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const STATUS = {
@@ -60,7 +61,7 @@ export default function PlanVsActual() {
   );
   const actualByWeek = useMemo(() => Object.fromEntries(rows.filter((r) => r.actual && (r.complete || r.actual.count)).map((r) => [r.weekNumber, r.actual])), [rows]);
 
-  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading weekly recap...</div>;
+  if (loading) return <PageSkeleton label="Loading weekly recap" />;
   if (!rows.length) return <div className="text-gray-500 text-sm py-12 text-center">No active plan to compare.</div>;
 
   const completed = rows.filter((r) => r.complete);

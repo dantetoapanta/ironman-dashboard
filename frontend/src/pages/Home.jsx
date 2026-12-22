@@ -13,6 +13,7 @@ import RaceCountdowns from "../components/RaceCountdowns";
 import WeeklyRings from "../components/WeeklyRings";
 import RecentRoutes from "../components/RecentRoutes";
 import { greeting } from "../lib/date";
+import { CardSkeleton } from "../components/Skeleton";
 
 const ATHLETE_NAME = "Dante";
 
@@ -81,7 +82,10 @@ export default function Home() {
         <div className="order-3 lg:order-none lg:col-span-2 lg:row-start-1 space-y-4">
           <h2 className="section-title">Today's Training</h2>
           {loading ? (
-            <div className="text-sm text-gray-500">Loading today's plan...</div>
+            <div className="space-y-2">
+              <CardSkeleton className="h-44" lines={3} label="Loading today's plan" />
+              <CardSkeleton className="h-36" lines={2} label="Loading today's plan" />
+            </div>
           ) : (
             <div className="space-y-2">
               {todaySessions.length > 0 && <WorkoutScheduleWidget sessions={todaySessions} />}

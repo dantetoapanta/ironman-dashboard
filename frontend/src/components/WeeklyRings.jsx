@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCompareWeeks } from "../api/client";
 import { localTodayAsUTCDate } from "../lib/date";
+import { CardSkeleton } from "./Skeleton";
 
 const DISC = {
   swim: { label: "Swim", color: "#f1f6fc", unit: "yd" },
@@ -49,7 +50,8 @@ export default function WeeklyRings({ rows: given }) {
     getCompareWeeks().then(setFetched).catch(() => setFetched([]));
   }, [given]);
   const rows = given || fetched;
-  if (!rows?.length) return null;
+  if (!rows) return <CardSkeleton className="h-72" lines={4} label="Loading this week" />;
+  if (!rows.length) return null;
   const w = currentWeekRow(rows);
   if (!w) return null;
   const a = w.actual || { runMi: 0, bikeMi: 0, swimYd: 0 };

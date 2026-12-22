@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getGarminActivities, getRecentRoutes } from "../api/client";
 import RouteMap from "./RouteMap";
 import SportBadge, { sportKind } from "./SportBadge";
+import { CardSkeleton } from "./Skeleton";
 
 const MI = 1609.344;
 const COLOR = { run: "#ff4433", bike: "#b3d4f2" };
@@ -117,6 +118,18 @@ export default function RecentRoutes() {
     );
   }
 
+  // Still fetching (routes, or the fallback list when there are none): hold the section's space.
+  if (routes === null || (routes.length === 0 && fallback === null)) {
+    return (
+      <div>
+        <h2 className="section-title mb-3">Recent routes</h2>
+        <CardSkeleton className="mb-3 h-[22rem] sm:h-[26rem]" lines={2} label="Loading routes" />
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => <CardSkeleton key={i} className="h-44" lines={2} label="Loading routes" />)}
+        </div>
+      </div>
+    );
+  }
   if (!fallback?.length) return null;
   return (
     <div>

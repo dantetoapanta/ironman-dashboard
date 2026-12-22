@@ -11,6 +11,7 @@ import {
 } from "../api/client";
 import { fmtUTC, calendarDaysUntil } from "../lib/date";
 import RaceCountdowns from "../components/RaceCountdowns";
+import { PageSkeleton } from "../components/Skeleton";
 
 function RaceProfileCard({ profile, onSave }) {
   const [editing, setEditing] = useState(false);
@@ -246,7 +247,7 @@ export default function RaceDay() {
     setGear((prev) => prev.filter((i) => i.id !== id));
   }
 
-  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading race day info...</div>;
+  if (loading) return <PageSkeleton label="Loading race day info" />;
 
   return (
     <div className="space-y-5">

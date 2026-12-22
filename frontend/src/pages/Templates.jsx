@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPhases, getPhaseTemplate } from "../api/client";
 import SessionCard from "../components/SessionCard";
+import { CardSkeleton } from "../components/Skeleton";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -66,7 +67,10 @@ export default function Templates() {
       )}
 
       {loading ? (
-        <div className="text-gray-500 text-sm py-12 text-center">Loading template...</div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <CardSkeleton className="h-64" lines={5} label="Loading template" />
+          <CardSkeleton className="h-64" lines={5} label="Loading template" />
+        </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {byDay.map(([dayOfWeek, sessions]) => (

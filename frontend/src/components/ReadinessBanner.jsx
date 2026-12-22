@@ -1,8 +1,9 @@
+import { CardSkeleton } from "./Skeleton";
 import { readinessBanner } from "../lib/wearables";
 import { localTodayKey } from "../lib/date";
 
 export default function ReadinessBanner({ metrics, loading }) {
-  if (loading) return <div className="text-sm text-gray-500">Loading readiness...</div>;
+  if (loading) return <CardSkeleton className="h-28" lines={2} label="Loading readiness" />;
 
   if (!metrics.length) {
     return (

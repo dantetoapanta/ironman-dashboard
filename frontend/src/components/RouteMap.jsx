@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { decodePolyline } from "../lib/polyline";
 import { mapStyle } from "../lib/mapStyle";
@@ -7,6 +7,7 @@ import { mapStyle } from "../lib/mapStyle";
 // Thumbnails are static; pass `interactive` for a pan/zoom map. MapLibre loads lazily on first use.
 export default function RouteMap({ polyline, color = "#ff4433", interactive = false, className = "h-28" }) {
   const el = useRef(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (!el.current || !polyline) return undefined;
@@ -38,6 +39,7 @@ export default function RouteMap({ polyline, color = "#ff4433", interactive = fa
       const bounds = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0]));
       map.fitBounds(bounds, { padding: interactive ? 44 : 16, duration: 0 });
 
+      map.once("idle", () => setReady(true));
       map.on("load", () => {
         map.addSource("route", { type: "geojson", data: { type: "Feature", geometry: { type: "LineString", coordinates: pts } } });
         map.addSource("ends", {
@@ -66,5 +68,10 @@ export default function RouteMap({ polyline, color = "#ff4433", interactive = fa
     };
   }, [polyline, color, interactive]);
 
-  return <div ref={el} className={`route-map ${interactive ? "" : "map-thumb"} ${className}`} />;
+  return (
+    <div className={`route-map relative ${interactive ? "" : "map-thumb"} ${className}`}>
+      <div ref={el} className="h-full w-full" />
+      <div className={`skeleton !rounded-none pointer-events-none absolute inset-0 transition-opacity duration-300 ${ready ? "opacity-0" : ""}`} aria-hidden="true" />
+    </div>
+  );
 }

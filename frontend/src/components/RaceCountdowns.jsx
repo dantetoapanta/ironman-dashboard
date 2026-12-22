@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getRaces, getWeather } from "../api/client";
 import { fmtUTC } from "../lib/date";
+import { CardSkeleton } from "./Skeleton";
 
 function Goal({ goals, recommended, pill = false }) {
   const a = goals?.A;
@@ -44,7 +45,8 @@ export default function RaceCountdowns({ compact = false }) {
   useEffect(() => {
     getRaces().then(setRaces).catch(() => setRaces([]));
   }, []);
-  if (!races?.length) return null;
+  if (!races) return compact ? null : <CardSkeleton className="h-56 sm:h-64" lines={3} label="Loading races" />;
+  if (!races.length) return null;
   const upcoming = races.filter((r) => r.daysUntil >= 0);
   const next = upcoming[0];
 

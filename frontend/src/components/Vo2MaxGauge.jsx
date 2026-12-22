@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { fmtUTC } from "../lib/date";
 import { NORM_LABEL, ordinal, vo2Percentile } from "../lib/vo2Norms";
+import { CardSkeleton } from "./Skeleton";
 
 // USA palette from index.css: blue = the measurement, red = the personal-best marker,
 // white = the "you are here" dot and numbers.
@@ -254,11 +255,7 @@ export default function Vo2MaxGauge({ rows = [], loading }) {
     [rows],
   );
   if (loading) {
-    return (
-      <div className={shell}>
-        <div className="text-sm text-gray-500">Loading VO2 max...</div>
-      </div>
-    );
+    return <CardSkeleton className="h-64" lines={4} label="Loading VO2 max" />;
   }
   return <Vo2Gauge readings={readings} />;
 }

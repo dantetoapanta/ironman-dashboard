@@ -5,6 +5,7 @@ import PrintButton from "../components/PrintButton";
 import ReadinessBanner from "../components/ReadinessBanner";
 import RecommendationsList from "../components/RecommendationsList";
 import { localTodayKey, greeting } from "../lib/date";
+import { PageSkeleton } from "../components/Skeleton";
 
 const ATHLETE_NAME = "Dante";
 
@@ -95,7 +96,7 @@ export default function Dashboard() {
 
   const todayKey = localTodayKey();
 
-  if (loading) return <div className="text-gray-500 text-sm py-12 text-center">Loading today's plan...</div>;
+  if (loading) return <PageSkeleton label="Loading today's plan" />;
   if (!week) return <div className="text-gray-500 text-sm py-12 text-center">No week found for today's date.</div>;
 
   return (

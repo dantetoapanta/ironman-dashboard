@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getWhoopWorkouts } from "../api/client";
 import SportBadge from "./SportBadge";
+import { CardSkeleton } from "./Skeleton";
 
 function sportLabel(sportName) {
   if (!sportName) return "Activity";
@@ -19,11 +20,7 @@ export default function WhoopWorkoutsWidget() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="card p-4">
-        <div className="text-sm text-gray-500">Loading Whoop activities...</div>
-      </div>
-    );
+    return <CardSkeleton className="h-56" lines={5} label="Loading Whoop activities" />;
   }
 
   return (

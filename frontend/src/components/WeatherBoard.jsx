@@ -1,15 +1,10 @@
 import { weatherIcon } from "../lib/weatherIcon";
+import { CardSkeleton } from "./Skeleton";
 
 const DAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 export default function WeatherBoard({ weather, loading }) {
-  if (loading) {
-    return (
-      <div className="card p-4">
-        <div className="text-sm text-gray-500">Loading weather...</div>
-      </div>
-    );
-  }
+  if (loading) return <CardSkeleton className="h-48" lines={3} label="Loading weather" />;
   if (!weather?.current) {
     return (
       <div className="card p-4">
