@@ -119,7 +119,7 @@ export default function Home() {
       </div>
 
       <div className="order-5 lg:order-none">
-        <RaceCountdowns />
+        <RaceCountdowns featured />
       </div>
 
       <div className="contents lg:grid lg:gap-4 lg:grid-cols-3 lg:grid-rows-[auto_1fr] lg:items-start">
