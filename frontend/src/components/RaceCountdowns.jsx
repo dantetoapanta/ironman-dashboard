@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getRaces, getWeather } from "../api/client";
 import { fmtUTC } from "../lib/date";
 import { CardSkeleton } from "./Skeleton";
+import { ErrorState } from "./StateCards";
 
 function Goal({ goals, recommended, pill = false }) {
   const a = goals?.A;
@@ -42,11 +43,15 @@ function RaceForecast({ race }) {
 // All target races with live day counts. `compact` renders one line per race for headers.
 export default function RaceCountdowns({ compact = false }) {
   const [races, setRaces] = useState(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    getRaces().then(setRaces).catch(() => setRaces([]));
-  }, []);
+    getRaces().then(setRaces).catch(() => { setRaces([]); setError(true); });
+  }, [attempt]);
   if (!races) return compact ? null : <CardSkeleton className="h-56 sm:h-64" lines={3} label="Loading races" />;
-  if (!races.length) return null;
+  if (!races.length) {
+    return error && !compact ? <ErrorState what="your races" onRetry={() => { setError(false); setRaces(null); setAttempt((n) => n + 1); }} /> : null;
+  }
   const upcoming = races.filter((r) => r.daysUntil >= 0);
   const next = upcoming[0];
 

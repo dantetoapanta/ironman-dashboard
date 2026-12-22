@@ -37,5 +37,5 @@ export function localTodayAsUTCDate() {
 export function greeting(name) {
   const hour = new Date().getHours();
   const part = hour < 5 ? "night" : hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
-  return `Good ${part}, ${name}`;
+  return name ? `Good ${part}, ${name}` : `Good ${part}`;
 }

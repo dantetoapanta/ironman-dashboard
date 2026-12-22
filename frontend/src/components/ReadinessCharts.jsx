@@ -1,6 +1,7 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fmtUTC } from "../lib/date";
 import { CardSkeleton } from "./Skeleton";
+import { EmptyState } from "./StateCards";
 
 function TrendChart({ title, data, dataKey, color, unit = "", domain }) {
   const points = data.filter((d) => d[dataKey] != null);
@@ -33,11 +34,7 @@ export default function ReadinessCharts({ metrics, loading }) {
     );
   }
   if (!metrics.length) {
-    return (
-      <div className="bg-surface-3 border border-border rounded-xl p-4 text-sm text-gray-500">
-        No Whoop data yet — connect it on the Fitness page to see trends here.
-      </div>
-    );
+    return <EmptyState title="No trends yet" to="/fitness" action="Connect Whoop">Recovery, strain, HRV and sleep charts appear after your first sync.</EmptyState>;
   }
 
   const trendData = metrics.map((m) => ({

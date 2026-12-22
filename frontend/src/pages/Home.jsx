@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { getCurrentWeek, getTodaySessions, getDailyMetrics, getHomeWeather } from "../api/client";
 import SessionCard from "../components/SessionCard";
 import ReadinessBanner from "../components/ReadinessBanner";
@@ -14,10 +15,25 @@ import WeeklyRings from "../components/WeeklyRings";
 import RecentRoutes from "../components/RecentRoutes";
 import { greeting } from "../lib/date";
 import { CardSkeleton } from "../components/Skeleton";
+import { EmptyState, ErrorState } from "../components/StateCards";
+import { dismissWelcome, useAthleteName, useWelcomeDismissed } from "../lib/athlete";
 
-const ATHLETE_NAME = "Dante";
+function WelcomeCard() {
+  return (
+    <div className="card relative border-powder/30 bg-gradient-to-br from-powder/[0.16] to-usa-red/[0.12] p-4">
+      <button onClick={dismissWelcome} aria-label="Dismiss welcome" className="tap absolute right-3 top-3 text-xs text-gray-400 hover:text-white">✕</button>
+      <div className="display text-[15px] font-semibold text-white">Welcome. Two quick steps make this yours.</div>
+      <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <Link to="/settings" className="tap rounded-lg bg-usa-red px-3 py-1.5 text-white shadow-glow-red">Add your name</Link>
+        <Link to="/fitness" className="tap rounded-lg border border-powder/30 bg-powder/10 px-3 py-1.5 text-powder">Connect Whoop and Garmin</Link>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
+  const name = useAthleteName();
+  const welcomeDismissed = useWelcomeDismissed();
   const [todaySessions, setTodaySessions] = useState([]);
   const [metrics, setMetrics] = useState([]);
   const [vo2Metrics, setVo2Metrics] = useState([]);
@@ -25,17 +41,26 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [metricsLoading, setMetricsLoading] = useState(true);
   const [weatherLoading, setWeatherLoading] = useState(true);
+  const [todayError, setTodayError] = useState(false);
+  const [metricsError, setMetricsError] = useState(false);
 
-  useEffect(() => {
+  const loadToday = useCallback(() => {
+    setLoading(true);
+    setTodayError(false);
     Promise.all([getCurrentWeek(), getTodaySessions()])
       .then(([, t]) => setTodaySessions(t))
+      .catch(() => setTodayError(true))
       .finally(() => setLoading(false));
+  }, []);
 
+  const loadMetrics = useCallback(() => {
+    setMetricsLoading(true);
+    setMetricsError(false);
     const end = new Date().toISOString().slice(0, 10);
     const start = new Date(Date.now() - 13 * 86400000).toISOString().slice(0, 10);
     getDailyMetrics(start, end)
       .then(setMetrics)
-      .catch(() => {})
+      .catch(() => setMetricsError(true))
       .finally(() => setMetricsLoading(false));
 
     // VO2 max moves slowly, so it gets a longer window than the 2-week readiness charts.
@@ -43,12 +68,16 @@ export default function Home() {
     getDailyMetrics(vo2Start, end)
       .then((rows) => setVo2Metrics(rows.filter((r) => r.garminVo2Max != null)))
       .catch(() => {});
+  }, []);
 
+  useEffect(() => {
+    loadToday();
+    loadMetrics();
     getHomeWeather()
       .then(setWeather)
       .catch(() => {})
       .finally(() => setWeatherLoading(false));
-  }, []);
+  }, [loadToday, loadMetrics]);
 
   function handleSessionChange(sessionId, completion) {
     setTodaySessions((prev) => prev.map((s) => (s.id === sessionId ? { ...s, completion } : s)));
@@ -63,14 +92,20 @@ export default function Home() {
         <div>
           <div className="eyebrow !text-usa-red">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</div>
           <h1 className="display gradient-text mt-1 text-4xl sm:text-5xl font-semibold">
-            {greeting(ATHLETE_NAME)}
+            {greeting(name)}
             <span className="text-usa-red">.</span>
           </h1>
         </div>
       </div>
 
+      {!name && !welcomeDismissed && (
+        <div className="order-2 lg:order-none">
+          <WelcomeCard />
+        </div>
+      )}
+
       <div className="order-2 lg:hidden">
-        <ReadinessBanner metrics={metrics} loading={metricsLoading} />
+        {metricsError ? <ErrorState what="readiness" onRetry={loadMetrics} /> : <ReadinessBanner metrics={metrics} loading={metricsLoading} />}
       </div>
 
       <div className="order-5 lg:order-none">
@@ -81,7 +116,9 @@ export default function Home() {
         {/* Main column: today's workouts + recommendations. */}
         <div className="order-3 lg:order-none lg:col-span-2 lg:row-start-1 space-y-4">
           <h2 className="section-title">Today's Training</h2>
-          {loading ? (
+          {todayError ? (
+            <ErrorState what="today's plan" onRetry={loadToday} />
+          ) : loading ? (
             <div className="space-y-2">
               <CardSkeleton className="h-44" lines={3} label="Loading today's plan" />
               <CardSkeleton className="h-36" lines={2} label="Loading today's plan" />
@@ -89,7 +126,7 @@ export default function Home() {
           ) : (
             <div className="space-y-2">
               {todaySessions.length > 0 && <WorkoutScheduleWidget sessions={todaySessions} />}
-              {todaySessions.length === 0 && <div className="text-sm text-gray-500">No sessions scheduled today. Rest up.</div>}
+              {todaySessions.length === 0 && <EmptyState icon="rest" title="Rest day">Nothing is scheduled today. Recovery is training too.</EmptyState>}
               {todaySessions.map((s) => (
                 <SessionCard key={s.id} session={s} onChange={handleSessionChange} />
               ))}
@@ -101,7 +138,7 @@ export default function Home() {
         {/* Sidebar: readiness (desktop only; phones show it at the top), VO2, weather, whoop + garmin activities. */}
         <div className="order-7 lg:order-none lg:col-span-1 lg:row-start-1 lg:row-span-2 space-y-4">
           <div className="hidden lg:block">
-            <ReadinessBanner metrics={metrics} loading={metricsLoading} />
+            {metricsError ? <ErrorState what="readiness" onRetry={loadMetrics} /> : <ReadinessBanner metrics={metrics} loading={metricsLoading} />}
           </div>
           <Vo2MaxGauge rows={vo2Metrics} loading={metricsLoading} />
           <WeatherBoard weather={weather} loading={weatherLoading} />
@@ -118,7 +155,7 @@ export default function Home() {
           </div>
           <div className="order-8 lg:order-none space-y-4">
             <h2 className="section-title">Readiness Trends</h2>
-            <ReadinessCharts metrics={metrics} loading={metricsLoading} />
+            {metricsError ? <ErrorState what="readiness trends" onRetry={loadMetrics} /> : <ReadinessCharts metrics={metrics} loading={metricsLoading} />}
           </div>
         </div>
       </div>

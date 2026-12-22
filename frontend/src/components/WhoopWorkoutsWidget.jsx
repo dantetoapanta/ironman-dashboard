@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getWhoopWorkouts } from "../api/client";
 import SportBadge from "./SportBadge";
 import { CardSkeleton } from "./Skeleton";
+import { EmptyState, ErrorState } from "./StateCards";
 
 function sportLabel(sportName) {
   if (!sportName) return "Activity";
@@ -11,26 +12,35 @@ function sportLabel(sportName) {
 export default function WhoopWorkoutsWidget() {
   const [workouts, setWorkouts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setLoading(true);
+    setError(false);
     getWhoopWorkouts(10)
       .then(setWorkouts)
-      .catch(() => {})
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
+  useEffect(load, [load]);
 
   if (loading) {
     return <CardSkeleton className="h-56" lines={5} label="Loading Whoop activities" />;
   }
 
+  if (error) return <ErrorState what="Whoop activities" onRetry={load} />;
+  if (workouts.length === 0) {
+    return (
+      <EmptyState title="No Whoop activities yet" to="/fitness" action="Open Fitness">
+        Connect Whoop and hit Sync Now. If you connected before workouts were added, disconnect and reconnect once to grant access.
+      </EmptyState>
+    );
+  }
+
   return (
     <div className="card p-4">
       <h3 className="display font-semibold text-white text-sm mb-3">Whoop Activities</h3>
-      {workouts.length === 0 ? (
-        <div className="text-sm text-gray-500">
-          No logged Whoop activities synced yet. If you've connected Whoop before this feature was added, disconnect and reconnect on the Fitness page to grant workout access, then hit Sync Now.
-        </div>
-      ) : (
+      {(
         <div className="space-y-2">
           {workouts.map((w) => (
             <div key={w.id} className="flex items-center gap-3 inset px-3 py-2.5">

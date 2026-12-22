@@ -6,6 +6,7 @@ import { BikeSwimChart, KindLegend, WeeklyVolumeChart } from "../components/Plan
 import WeeklyRings from "../components/WeeklyRings";
 import ProgressChart from "../components/ProgressChart";
 import ScrollTable from "../components/ScrollTable";
+import { EmptyState, ErrorState } from "../components/StateCards";
 import { PageSkeleton } from "../components/Skeleton";
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -38,6 +39,8 @@ export default function PlanVsActual() {
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     getCompareWeeks()
@@ -47,9 +50,9 @@ export default function PlanVsActual() {
         const cur = r.find((w) => new Date(w.startDate) <= today && new Date(w.endDate) >= today) || r.find((w) => new Date(w.startDate) > today) || r[0];
         if (cur) setSelected(cur.weekNumber);
       })
-      .catch(() => {})
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     if (selected == null) return;
@@ -63,7 +66,8 @@ export default function PlanVsActual() {
   const actualByWeek = useMemo(() => Object.fromEntries(rows.filter((r) => r.actual && (r.complete || r.actual.count)).map((r) => [r.weekNumber, r.actual])), [rows]);
 
   if (loading) return <PageSkeleton label="Loading weekly recap" />;
-  if (!rows.length) return <div className="text-gray-500 text-sm py-12 text-center">No active plan to compare.</div>;
+  if (error) return <ErrorState what="your weekly recap" onRetry={() => { setError(false); setLoading(true); setAttempt((n) => n + 1); }} />;
+  if (!rows.length) return <EmptyState title="No active plan to compare yet" to="/timeline" action="Open Timeline">Once a plan is active, this page lines it up against what your watch recorded.</EmptyState>;
 
   const completed = rows.filter((r) => r.complete);
   const totals = completed.reduce(

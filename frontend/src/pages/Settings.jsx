@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getScheduleProfiles, getActiveScheduleProfile, updateScheduleProfile } from "../api/client";
 import { CardSkeleton } from "../components/Skeleton";
+import { setAthleteName, useAthleteName } from "../lib/athlete";
 
 const DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
@@ -115,6 +116,25 @@ function ProfileEditor({ profile, isActive, onSave }) {
   );
 }
 
+function AthleteCard() {
+  const name = useAthleteName();
+  return (
+    <div className="card max-w-md p-4">
+      <label htmlFor="athlete-name" className="eyebrow">Your name</label>
+      <input
+        id="athlete-name"
+        type="text"
+        value={name}
+        maxLength={40}
+        onChange={(e) => setAthleteName(e.target.value)}
+        placeholder="Used in the greeting on Home and Today"
+        className="mt-2 w-full rounded-lg border border-border bg-surface-3 px-3 py-2 text-sm text-white placeholder:text-gray-500"
+      />
+      <p className="mt-1.5 text-xs text-gray-400">Saved on this device.</p>
+    </div>
+  );
+}
+
 export default function Settings() {
   const [profiles, setProfiles] = useState([]);
   const [activeId, setActiveId] = useState(null);
@@ -138,9 +158,13 @@ export default function Settings() {
 
   return (
     <div className="space-y-5">
+      <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Settings</h1>
+
+      <AthleteCard />
+
       <div>
-        <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">Schedule Profiles</h1>
-        <p className="text-sm text-gray-400 mt-1">
+        <h2 className="section-title">Schedule profiles</h2>
+        <p className="text-sm text-gray-400 mt-3">
           The app auto-detects School Year vs. Summer/Break based on today's date and each profile's date range. Update these each semester.
         </p>
       </div>

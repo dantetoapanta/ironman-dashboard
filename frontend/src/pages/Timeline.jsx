@@ -6,6 +6,7 @@ import { phaseColor } from "../lib/planKinds";
 import { BikeSwimChart, HoursChart, KindLegend, TaperView, WeeklyVolumeChart } from "../components/PlanCharts";
 import { PageSkeleton } from "../components/Skeleton";
 import ScrollTable from "../components/ScrollTable";
+import { ErrorState } from "../components/StateCards";
 
 export default function Timeline() {
   const [plans, setPlans] = useState([]);
@@ -13,6 +14,8 @@ export default function Timeline() {
   const [phases, setPhases] = useState([]);
   const [races, setRaces] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     getPlans().then(setPlans).catch(() => {});
@@ -21,8 +24,9 @@ export default function Timeline() {
 
   useEffect(() => {
     setLoading(true);
-    getPhases(planKey).then(setPhases).finally(() => setLoading(false));
-  }, [planKey]);
+    setError(false);
+    getPhases(planKey).then(setPhases).catch(() => setError(true)).finally(() => setLoading(false));
+  }, [planKey, attempt]);
 
   const plan = plans.find((p) => (planKey ? p.key === planKey : p.status === "ACTIVE"));
   const allWeeks = useMemo(() => phases.flatMap((p) => p.weeks.map((w) => ({ ...w, phaseName: p.name }))), [phases]);
@@ -45,6 +49,7 @@ export default function Timeline() {
       .map((r) => ({ ...r, pct: ((new Date(r.date) - startDate) / (endDate - startDate)) * 100 }));
   }, [races, startDate, endDate]);
 
+  if (error && !phases.length) return <ErrorState what="the timeline" onRetry={() => setAttempt((n) => n + 1)} />;
   if (loading && !phases.length) return <PageSkeleton label="Loading timeline" />;
 
   const has2027Columns = allWeeks.some((w) => w.totalHours != null);

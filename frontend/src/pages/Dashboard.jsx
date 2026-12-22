@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getCurrentWeek, getTodaySessions, getHomeWeather, getDailyMetrics } from "../api/client";
 import SessionCard from "../components/SessionCard";
 import PrintButton from "../components/PrintButton";
 import ReadinessBanner from "../components/ReadinessBanner";
 import RecommendationsList from "../components/RecommendationsList";
 import { localTodayKey, greeting } from "../lib/date";
+import { EmptyState, ErrorState } from "../components/StateCards";
+import { useAthleteName } from "../lib/athlete";
 import { PageSkeleton } from "../components/Skeleton";
-
-const ATHLETE_NAME = "Dante";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -40,6 +40,7 @@ function ComplianceRing({ pct }) {
 }
 
 export default function Dashboard() {
+  const name = useAthleteName();
   const [week, setWeek] = useState(null);
   const [todaySessions, setTodaySessions] = useState([]);
   const [metrics, setMetrics] = useState([]);
@@ -48,14 +49,22 @@ export default function Dashboard() {
   const [metricsLoading, setMetricsLoading] = useState(true);
   const [weatherLoading, setWeatherLoading] = useState(true);
   const [view, setView] = useState("today");
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const loadPlan = useCallback(() => {
+    setLoading(true);
+    setError(false);
     Promise.all([getCurrentWeek(), getTodaySessions()])
       .then(([w, t]) => {
         setWeek(w);
         setTodaySessions(t);
       })
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    loadPlan();
 
     const end = new Date().toISOString().slice(0, 10);
     const start = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
@@ -70,7 +79,7 @@ export default function Dashboard() {
       .then(setWeather)
       .catch(() => {})
       .finally(() => setWeatherLoading(false));
-  }, []);
+  }, [loadPlan]);
 
   function handleSessionChange(sessionId, completion) {
     setTodaySessions((prev) => prev.map((s) => (s.id === sessionId ? { ...s, completion } : s)));
@@ -97,18 +106,19 @@ export default function Dashboard() {
   const todayKey = localTodayKey();
 
   if (loading) return <PageSkeleton label="Loading today's plan" />;
-  if (!week) return <div className="text-gray-500 text-sm py-12 text-center">No week found for today's date.</div>;
+  if (error) return <ErrorState what="today's plan" onRetry={loadPlan} />;
+  if (!week) return <EmptyState icon="rest" title="No plan week for today">Your active plan doesn't cover today's date. Check the Timeline for its start and end.</EmptyState>;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="display gradient-text text-3xl sm:text-4xl font-semibold">
-            {greeting(ATHLETE_NAME)}
+            {greeting(name)}
             <span className="text-usa-red">.</span>
           </h1>
           <div className="text-xs uppercase tracking-wider text-gray-500 mt-1">
-            {DAY_NAMES[new Date().getDay()]}, {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })} · Week {week.weekNumber} of {week.totalWeeks || 21} · {week.phase.name}
+            {DAY_NAMES[new Date().getDay()]}, {new Date().toLocaleDateString("en-US", { month: "long", day: "numeric" })} · Week {week.weekNumber}{week.totalWeeks ? ` of ${week.totalWeeks}` : ""} · {week.phase.name}
           </div>
           {week.focus && <p className="text-sm text-gray-400 mt-1 max-w-xl">{week.focus}</p>}
         </div>
@@ -143,7 +153,7 @@ export default function Dashboard() {
 
       {view === "today" ? (
         <div className="space-y-2">
-          {todaySessions.length === 0 && <div className="text-sm text-gray-500">No sessions scheduled today. Rest up.</div>}
+          {todaySessions.length === 0 && <EmptyState icon="rest" title="Rest day">Nothing is scheduled today. Recovery is training too.</EmptyState>}
           {todaySessions.map((s) => (
             <SessionCard key={s.id} session={s} onChange={handleSessionChange} />
           ))}

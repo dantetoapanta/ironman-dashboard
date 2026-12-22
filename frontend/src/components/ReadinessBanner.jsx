@@ -1,4 +1,5 @@
 import { CardSkeleton } from "./Skeleton";
+import { EmptyState } from "./StateCards";
 import { readinessBanner } from "../lib/wearables";
 import { localTodayKey } from "../lib/date";
 
@@ -6,11 +7,7 @@ export default function ReadinessBanner({ metrics, loading }) {
   if (loading) return <CardSkeleton className="h-28" lines={2} label="Loading readiness" />;
 
   if (!metrics.length) {
-    return (
-      <div className="card p-4 text-sm text-gray-500">
-        No Whoop data yet — connect it on the Fitness page to see readiness here.
-      </div>
-    );
+    return <EmptyState title="No readiness data yet" to="/fitness" action="Connect Whoop">Connect Whoop to see recovery, sleep and strain here.</EmptyState>;
   }
 
   const todayKey = localTodayKey();

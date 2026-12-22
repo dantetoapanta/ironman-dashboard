@@ -172,9 +172,9 @@ export default function Layout() {
               ) : (
                 <>
                   <div className="display text-[15px] font-semibold text-white">
-                    70.3 <span className="text-usa-red">Florida</span> Build
+                    Training <span className="text-usa-red">Dashboard</span>
                   </div>
-                  <div className="text-[11px] text-gray-500 hidden sm:block">Dec 13, 2026 · Haines City, FL</div>
+                  <div className="text-[11px] text-gray-500 hidden sm:block">Plan, recovery and race countdown</div>
                 </>
               )}
             </div>

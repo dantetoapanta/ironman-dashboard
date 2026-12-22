@@ -1,6 +1,7 @@
 import SportBadge from "./SportBadge";
 import { CardSkeleton } from "./Skeleton";
-import { useEffect, useState } from "react";
+import { EmptyState, ErrorState } from "./StateCards";
+import { useCallback, useEffect, useState } from "react";
 import { getGarminActivities } from "../api/client";
 import { fmtUTC } from "../lib/date";
 
@@ -37,24 +38,35 @@ function fmtLocalDate(startLocal) {
 export default function GarminActivitiesWidget() {
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setLoading(true);
+    setError(false);
     getGarminActivities(10)
       .then(setActivities)
-      .catch(() => {})
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
+  useEffect(load, [load]);
 
   if (loading) {
     return <CardSkeleton className="h-56" lines={5} label="Loading Garmin activities" />;
   }
 
+  if (error) return <ErrorState what="Garmin activities" onRetry={load} />;
+  if (activities.length === 0) {
+    return (
+      <EmptyState title="No Garmin activities yet" to="/fitness" action="Open Fitness">
+        Hit Sync Now in the Garmin card on the Fitness page.
+      </EmptyState>
+    );
+  }
+
   return (
     <div className="card p-4">
       <h3 className="display font-semibold text-white text-sm mb-3">Garmin Activities</h3>
-      {activities.length === 0 ? (
-        <div className="text-sm text-gray-500">No Garmin activities synced yet. Hit Sync Now in the Garmin card on the Fitness page.</div>
-      ) : (
+      {(
         <div className="space-y-2">
           {activities.map((a) => {
             const hasDistance = a.distanceMeter > 0;
